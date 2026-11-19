@@ -10,13 +10,14 @@
 #   written as a MixedCoilSet.
 # Then lib/flatten_coils.py: the MixedCoilSet -> one CoilSet(NFP, sym) (CoilSetDistanceRows needs it), checked to
 #   round-off against the input (positions and field on the boundary).
-# Input:  runs/<D>/1_near_axis/state
+# Input:  runs/<D>/1_near_axis/state (first order), or with NA_STEP=1_near_axis_o2 the second-order fallback
+#         (output then in runs/<D>/2_fb12_o2/, so the two paths sit side by side)
 # Output: runs/<D>/2_fb12/{coils.h5, eq_nae_fixed.h5, eq_fb_k*.h5, eq_fb.h5, score.json, *.png}
 #         runs/<D>/2_fb12/coils_flat.h5   <- the single stage's start (step 3), with eq_fb.h5
 source "$(dirname "$0")/../common.sh"
 D=${1:?design B or F}
-NAE=$RUNS/$D/1_near_axis/state
-OUT=$RUNS/$D/2_fb12
+NAE=$RUNS/$D/${NA_STEP:-1_near_axis}/state   # NA_STEP=1_near_axis_o2: the second-order fallback
+OUT=$RUNS/$D/2_fb12$([ "${NA_STEP:-1_near_axis}" = 1_near_axis_o2 ] && echo _o2)
 [ -f "$NAE.json" ] || { echo "run step 1 first ($NAE.json missing)"; exit 1; }
 RUN_CWD=$PAPER/near_axis run_step "$OUT" \
   $PY score_fb.py "$NAE" --LMN 12 --a 0.12 --shells 2,4,6,8 --maxiter 60 --repair --out "$OUT" || exit 1

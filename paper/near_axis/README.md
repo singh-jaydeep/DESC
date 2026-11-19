@@ -31,3 +31,21 @@ solves to the GPU.
 **Not yet done (PORT_PLAN 9, stage 1):** the coil bounds (d_pc, d_cc, kappa, L, current) are still
 penalty rows of the least-squares objective (`wpen`). The plan moves them to hard constraints of
 `lsq_auglag_composite` through its function-level API; that change needs runs to validate.
+
+## What the paper uses (2026-11-19)
+
+**First order first** (EXPERIMENTS.md 2.1 step 1): `experiments/s2_designs/1_near_axis.sh` runs `run_na2.py` with
+only `--nfp --mode z0 --nc --order 1 --iota --axis0 --eta0 --seed --a --dpc --dcc --Lmax --kmax --emax --maxiter`.
+Every other flag stays at its default, which switches it off:
+
+| flags | what they add | used? |
+|---|---|---|
+| `--order 2`, `--w1`, `--w2`, `--wgg`, `--B2c0` | second-order QS (B20 rows, free B2c) and grad grad B matching | only in the fallback (`ORDER=2`, the saved states) |
+| `--mode free`, `--hzmax`, `--wlevel`, `--tiltmax` | free hinge heights and their caps | no (the designs use z = 0) |
+| `--wplanar`, `--zmax` | no-fold rows; axis height cap | no |
+| `--wlen`, `--wbend` | length and bending regularizers | no (the saved states used 1e-3) |
+| `--imax` (2.0), `--wpen` (100), `--K`/`--Kax` (5), `--nphi`/`--ntheta`, `--hessian` | current cap, penalty weight, resolution, solver | defaults |
+
+`ncchain.py` (the poster's coil-count chain: first order, then two second-order stages, then a hinge band) and
+`refs/` are provenance for the fallback; `nae2.py` is only imported for `--order 2`. Step 2 (`score_fb.py`,
+`to_desc.py`) uses first-order information only (pyQSC from the axis and eta_bar).

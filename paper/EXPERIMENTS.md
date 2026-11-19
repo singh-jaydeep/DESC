@@ -208,13 +208,30 @@ comes after this.
 
 ### 2.1 Pipeline (PORT_PLAN 9, simplified 2026-11-17; the same for both designs)
 
-1. **Near-axis state under the paper bounds** (CPU, minutes): continue the saved state with the new bounds,
-   `cd paper/near_axis; python cont.py ../inputs/near_axis/STATE runs/STATE_gil --a 0.12 --dpc 0.11952 --dcc 0.05976
-   --Lmax 3.6 --kmax 16.6667` (Gil's QA set at a = 0.12 m, the same for B and F; `cont.py` prints the `run_na2.py` command with every
-   other argument of the saved state, second order, penalty weight 100; run it). `--a` is also the radius of the
-   near-axis surface the plasma-coil clearance is measured on, so it matches the plasma placement below. States:
-   B `inputs/near_axis/li_qa2_iota0.30` (4 coils/hp, iota target 0.30); F `inputs/near_axis/nc5_s3` (5 coils/hp,
-   iota target 0.42, z = 0, no fold term). Log the coil margins before and after.
+1. **Near-axis state under the paper bounds** (CPU, minutes). **First order first (decided 2026-11-19, user)**: the
+   near-axis stage uses first-order information only, unless that fails the gate below; the second-order machinery
+   (B20 rows, grad grad B matching, B2c) is not used if first order works.
+   - Default (`experiments/s2_designs/1_near_axis.sh D`): a **cold first-order start** (the recipe's stage 1,
+     `near_axis/refs/s1_qa2_z0_s2`) straight under the paper bounds, `run_na2.py` with only `--nfp 2 --mode z0
+     --nc 4|5 --order 1 --iota 0.30|0.42 --axis0 "1,0.15;0,-0.10" --eta0 0.6 --seed 2 --a 0.12 --dpc 0.11952
+     --dcc 0.05976 --Lmax 3.6 --kmax 16.6667 --emax 6.0 --maxiter 600` (B | F; every other flag at its default, i.e.
+     off). Objective: coil B and grad B on the axis vs the first-order QS field, the iota row, the axis length;
+     coil bounds as penalties (weight 100). `--a` is also the radius of the near-axis surface the plasma-coil
+     clearance is measured on, so it matches the plasma placement below.
+   - Fallback (`ORDER=2 1_near_axis.sh D`, only if the gate fails, with the user): continue the saved second-order
+     state with the new bounds (`near_axis/cont.py`: every saved argument, second order, penalty weight 100). States:
+     B `inputs/near_axis/li_qa2_iota0.30` (4 coils/hp, iota 0.30); F `inputs/near_axis/nc5_s3` (5 coils/hp, iota
+     0.42, z = 0, no fold term). Outputs `runs/D/1_near_axis_o2/`, `2_fb12_o2/` (`NA_STEP=1_near_axis_o2
+     2_fb12.sh D`), side by side with the first-order path.
+   - Note: step 2 already uses first-order information only (pyQSC surface from the axis and eta_bar; no B2c), so in
+     the poster pipeline the second order only shaped the near-axis coils.
+   - **Gate** (after step 2, per design; report the numbers to the user before step 3): the near-axis run converged
+     with the coil margins within a few % of the bounds (penalties) and unlinked; the basis-12 free boundary
+     converged with nested surfaces to the edge (Poincare plot of `score_fb.py`); iota in the design's window (B edge
+     above 0.22, F above 0.36, or near enough for the single stage's iota floor to pull it in); A near [6.6, 7.6];
+     QS L2 at rho .25/.5/.75/1 reported (the single stage improves QS; no fixed threshold). If the gate fails, run the
+     fallback and compare the two at step 2, then decide with the user.
+   Log the coil margins before and after (`margins.txt`).
 2. **Near-axis -> DESC -> free boundary at basis 12** (`near_axis/score_fb.py`, as the poster's B and D):
    `score_fb.py runs/STATE_gil --LMN 12 --a 0.12 --shells 2,4,6,8 --maxiter 60 --repair`. pyQSC surface at
    r = 0.12 m -> fixed-boundary vacuum solve -> free-boundary shells |m|, |n| <= k (`VacuumBoundaryError`,
@@ -239,11 +256,11 @@ before the polish, and the back-offs.
 
 ### 2.2 Decisions (2026-11-17)
 
-1. **Anchors**: the saved near-axis states (B `li_qa2_iota0.30`, F `nc5_s3`; full arguments in each state's
-   `json["args"]`, lineage in `DESC2-poster/.../final/design{B,D}/REPRODUCE.md`), continued once under the paper
-   bounds (2.1 step 1; the earlier "not rerun" is reversed because the bounds changed). Near-axis coil bounds stay
-   penalties (weight 100), stated as such: the near-axis coils are only a start, and the polish restores hard
-   feasibility. (OPEN_ITEMS 4.3, hard near-axis bounds, is not pursued for the paper.)
+1. **Anchors** (changed 2026-11-19: first order first, 2.1 step 1): a cold first-order near-axis start under the
+   paper bounds; the saved second-order states (B `li_qa2_iota0.30`, F `nc5_s3`; full arguments in each state's
+   `json["args"]`, lineage in `DESC2-poster/.../final/design{B,D}/REPRODUCE.md`) are the fallback. Near-axis coil
+   bounds stay penalties (weight 100), stated as such: the near-axis coils are only a start, and the polish restores
+   hard feasibility. (OPEN_ITEMS 4.3, hard near-axis bounds, is not pursued for the paper.)
 2. **What distinguishes them**: B is the low-iota minimal design (4 coils/hp, no fold cap). F carries a **fold-cap
    ladder 60 -> 45 -> 30 deg** (how tight the fold can get). F60 runs the full pipeline. The 45 and 30 rungs are
    optional detail (decided 2026-11-17): each is a stage-2 polish at the tighter cap from the previous rung's coils on

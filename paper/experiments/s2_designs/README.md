@@ -8,8 +8,8 @@ user 2026-11-19).
 
 | step | driver | what | device | input -> output |
 |---|---|---|---|---|
-| 1 | `1_near_axis.sh D` | near-axis state continued under the paper bounds (penalties) | CPU, min | `inputs/near_axis/<state>` -> `runs/D/1_near_axis/` |
-| 2 | `2_fb12.sh D` | pyQSC -> DESC -> free boundary, basis 12, shells 2-8, repair; flatten coils | GPU | -> `runs/D/2_fb12/` (`eq_fb.h5`, `coils_flat.h5`) |
+| 1 | `1_near_axis.sh D` | near-axis state under the paper bounds: **first order, cold start** (decided 2026-11-19); `ORDER=2` = fallback, the saved second-order state continued | CPU, min | -> `runs/D/1_near_axis/` (`_o2/` for the fallback) |
+| 2 | `2_fb12.sh D` | pyQSC -> DESC -> free boundary, basis 12, shells 2-8, repair; flatten coils. **Gate** before step 3 (EXPERIMENTS.md 2.1): nested, iota window, A, QS reported to the user | GPU | -> `runs/D/2_fb12/` (`eq_fb.h5`, `coils_flat.h5`); `NA_STEP=1_near_axis_o2` -> `2_fb12_o2/` |
 | 3 | `3_single_stage.sh D [VARIANT] [flags]` | single stage k = 1..6 at basis 12; QS-vs-B.n variants side by side | A100 (TBD) | -> `runs/D/3_single_stage/VARIANT/` (`eq_k6.h5`, `coils_k6.h5`) |
 | 4 | `4_polish.sh D [VARIANT]` | stage-2 polish, hard bounds, best of 3 starts | GPU | -> `runs/RUNG/4_polish/{jac,ones,pert}/` |
 | 5 | `5_fb14.sh RUNG START` | final free boundary at basis 14 with the chosen polish | GPU, 1.5-2.5 h | -> `runs/RUNG/5_fb14/` |
@@ -25,6 +25,7 @@ then steps 5-6 with RUNG F45.
 ```
 runs/
   B/  1_near_axis/  2_fb12/  3_single_stage/<variant>/  4_polish/<start>/  5_fb14/  6_metrics/
+      (1_near_axis_o2/  2_fb12_o2/: the second-order fallback, only if the first-order gate fails)
   F/  1_near_axis/  2_fb12/  3_single_stage/<variant>/
   F60/ 4_polish/<start>/  5_fb14/  6_metrics/          (F45/, F30/ the same, if run)
 LOG.md       every launch (start, end, step, exit code) plus the notes on what was chosen and why

@@ -22,3 +22,6 @@ chosen and why.
   the single stage the open choice is the gap (to the user, 2026-11-19).
 - Decided (user, 2026-11-19): single stage with `--pc-gap 0.002` on 40 x 40 (the poster's setting), in
   `3_single_stage.sh` and EXPERIMENTS.md 2.3.
+- Decided (user, 2026-11-19): **first-order near-axis first.** Step 1 is now a cold first-order start under the paper
+  bounds with a minimal flag set (`1_near_axis.sh`); the saved second-order states are the fallback (`ORDER=2`),
+  used only if the gate after step 2 fails (EXPERIMENTS.md 2.1). Step 2 already used first-order information only.
