@@ -40,7 +40,8 @@ runs/faces.csv                                (table.py)
 
 ## To-dos before launch
 
-- Compute: 360 runs, ~70 A100-h at RR-02's rate. Modal or a cluster is not decided, and there is no submit wrapper
-  on this branch yet. `run_sweep.sh` runs locally, one job at a time.
+- Compute: 360 runs, ~70 A100-h at RR-02's rate, on Modal (decided 2026-11-19): `../cloud/`, groups `s1_QA` (120
+  jobs) and `s1_QH` (240), one container per run, then `python paper/experiments/cloud/harvest.py s1_faces` and
+  `table.py`. `run_sweep.sh` also runs locally, one job at a time.
 - Build the perturbed seeds (`build_starts.sh`, running 2026-11-19) and look at `starts_figs/`.
 - Figure layout: deferred (user).

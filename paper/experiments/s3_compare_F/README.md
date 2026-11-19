@@ -29,5 +29,4 @@ runs/summary.json
 - Hinged starts: built with both hinges on z = 0 (each coil's z = 0 crossings, `../z0_hinges.py`), so the
   `--fix-hinge-z 0` snap moves nothing; on the poster's F they start on curvature (1.38 of the bound, the M 5 fit
   of a tilted circle split unevenly) rather than d_pc (LOG.md). No lens builder needed.
-- Trace offsets (not in the spec): proposal 0.01-0.15 m outboard from the axis.
 - Design point (F60's own coils on this equilibrium): reported from s2, not run here.

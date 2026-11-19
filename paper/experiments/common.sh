@@ -13,26 +13,37 @@
 #        the problem, prints and saves its card, problem.json, and the start's dense check, then exits), outputs go
 #        to $EXP/runs/_dry/, and no LOG.md rows are written. Then: python paper/experiments/problems.py $EXP
 #        writes $EXP/PROBLEMS.md from the cards.
+# Cloud (cloud/app.py sets these): RUNS_ROOT (outputs on the Modal Volume), LOGFILE (launch rows, merged into LOG.md
+#        by cloud/harvest.py), COMMIT and DIRTY (the shipped code's git state), WHERE (modal:<gpu>); no memory cap
+#        there (no systemd-run).
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 PAPER=$REPO/paper
 IN=$PAPER/inputs
 EXP=$(cd "$(dirname "${BASH_SOURCE[1]}")" && pwd)
-RUNS=$EXP/runs
+RUNS=${RUNS_ROOT:-$EXP/runs}   # RUNS_ROOT: the cloud wrapper points it at the Modal Volume (cloud/app.py)
+LOGFILE=${LOGFILE:-$EXP/LOG.md}
 DRYX=""
 if [ "${DRY:-0}" = 1 ]; then
-  RUNS=$EXP/runs/_dry
+  RUNS=$RUNS/_dry
   DRYX="--maxiter 0"   # appended last to every stage2.py call, so it wins
 fi
 PY=${PY:-python}
 export PYTHONPATH=$REPO
 export XLA_FLAGS=--xla_gpu_autotune_level=0
 
+# the laptop's memory cap (systemd scope); skipped where systemd-run does not exist (a cloud container)
+if command -v systemd-run > /dev/null && [ "${NO_CAP:-0}" != 1 ]; then
+  CAPCMD=(systemd-run --user --scope -q -p MemoryMax="${MEMMAX:-12G}" -p MemorySwapMax=0)
+else
+  CAPCMD=()
+fi
+
 run_step() {
   local dir=$1; shift
   mkdir -p "$dir"
   if [ -f "$dir/DONE" ]; then
-    echo "=== skip ${dir#$EXP/} (DONE)"
+    echo "=== skip ${dir#$RUNS/} (DONE)"
     return 0
   fi
   local t0 rc
@@ -41,17 +52,17 @@ run_step() {
     echo "date    $t0"
     echo "host    $(hostname)"
     echo "cwd     ${RUN_CWD:-$REPO}"
-    echo "commit  $(git -C "$REPO" rev-parse HEAD)"
-    echo "dirty   $(git -C "$REPO" status --short --untracked-files=no -- desc paper | tr '\n' ' ')"
-    echo "memcap  ${MEMMAX:-12G}"
+    echo "commit  ${COMMIT:-$(git -C "$REPO" rev-parse HEAD)}"
+    echo "dirty   ${DIRTY:-$(git -C "$REPO" status --short --untracked-files=no -- desc paper | tr '\n' ' ')}"
+    echo "memcap  $([ ${#CAPCMD[@]} -gt 0 ] && echo "${MEMMAX:-12G}" || echo none)"
+    echo "where   ${WHERE:-local}"
     printf 'cmd     '; printf '%q ' "$@"; echo
   } > "$dir/launch.txt"
-  echo "=== ${dir#$EXP/} start $t0"
-  (cd "${RUN_CWD:-$REPO}" && systemd-run --user --scope -q -p MemoryMax="${MEMMAX:-12G}" -p MemorySwapMax=0 \
-    "$@") > "$dir/stdout.log" 2>&1
+  echo "=== ${dir#$RUNS/} start $t0"
+  (cd "${RUN_CWD:-$REPO}" && "${CAPCMD[@]}" "$@") > "$dir/stdout.log" 2>&1
   rc=$?
-  [ "${DRY:-0}" = 1 ] || echo "| $t0 | $(date '+%T') | ${dir#$EXP/} | $rc |" >> "$EXP/LOG.md"
-  echo "=== ${dir#$EXP/} end $(date '+%T') exit $rc"
+  [ "${DRY:-0}" = 1 ] || echo "| $t0 | $(date '+%T') | ${dir#$RUNS/} | $rc |" >> "$LOGFILE"
+  echo "=== ${dir#$RUNS/} end $(date '+%T') exit $rc"
   [ $rc -eq 0 ] && touch "$dir/DONE"
   return $rc
 }

@@ -13,7 +13,9 @@
 #   B.n tau 5e-4 (GL 64 per arc, LinearGrid(25,25)); QS (1,0) at rho .25/.5/.75/1, tau 0.15 x the start's rms;
 #   A in [6.6, 7.6]; iota >= floor (B 0.22, F 0.36); volume +-2%; coil bounds gil_qa_a0p12.json (L, kappa on
 #   LinearGrid(N=300), d_cc and d_pc smooth top-k rows 40000 / 32000, select 1.6 x bound, plasma rows on
-#   LinearGrid(40,40) following the boundary); current band +-0.5; F also fold <= 60 deg (sides from the start).
+#   LinearGrid(40,40) following the boundary with --pc-gap 0.002 m (decided 2026-11-19: the computed worst-case gap
+#   is 94% of d_pc on F; measured node-minimum error <= 0.25 mm; LOG.md); current band +-0.5; F also fold <= 60 deg
+#   (sides from the start).
 # Input:  runs/<D>/2_fb12/{eq_fb.h5, coils_flat.h5}
 # Output: runs/<D>/3_single_stage/<VARIANT>/{eq_k1..6.h5, coils_k1..6.h5, anchors.json, result.json, run.log}
 # Compute: needed an A100 40 GB (~1 h) on the poster; NOT YET DECIDED where (Modal or a cluster): see README.
@@ -30,5 +32,5 @@ run_step "$OUT" $PY paper/single_stage.py --eq "$IN2/eq_fb.h5" --start "$IN2/coi
   --bounds "$IN/bounds/gil_qa_a0p12.json" --out "$OUT" \
   --fix-hinge-z 0 --current-band 0.5 --A-min 6.6 --A-max 7.6 $X \
   --qs-rho 0.25,0.5,0.75,1.0 --tau-bn 5e-4 --tau-qs-rel 0.15 \
-  --coil-grid-n 300 --cc-rows 40000 --pc-rows 32000 --rows-select 1.6 --plasma-mn 40,40 \
+  --coil-grid-n 300 --cc-rows 40000 --pc-rows 32000 --rows-select 1.6 --plasma-mn 40,40 --pc-gap 0.002 \
   --kmin 1 --kmax 6 --maxiter 50 --repair-steps "$@" $([ "${DRY:-0}" = 1 ] && echo --dry)

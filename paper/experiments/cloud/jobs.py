@@ -1,0 +1,55 @@
+"""Cloud jobs: one section driver command each, run unchanged by app.py.
+
+Names: s1_<CFG>_<class>_<cap>_s<seed> (one faces run), s2_ss_<D>[_<variant>] (a single
+stage), s4_<step>. Groups: s1_QA, s1_QH (the whole sweep per configuration),
+s1_<CFG>_<class> (one class, every cap and seed), s1_smoke (one quick QA run to test the
+plumbing), s2_ss (B and F baselines); smoke_dry: a build-only plumbing test.
+"""
+
+JOBS, GROUPS = {}, {}
+
+
+def job(name, section, cmd, what, env=None):
+    """Register one job."""
+    JOBS[name] = dict(section=section, cmd=cmd, what=what, env=env or {})
+    return name
+
+
+# ---- s1: faces sweep, one container per run (EXPERIMENTS.md 1.8) ----
+CLASSES = ["planar1", "arc2", "arc3", "arc4", "arc5", "arc6", "arc7", "arc8", "modular"]
+for cfg, seeds in (("QA", range(4)), ("QH", range(8))):
+    GROUPS[f"s1_{cfg}"] = []
+    for cls in CLASSES:
+        caps = ["nocap", "90", "60", "30"] if cls.startswith("arc") else ["nocap"]
+        GROUPS[f"s1_{cfg}_{cls}"] = []
+        for cap in caps:
+            for k in seeds:
+                n = job(
+                    f"s1_{cfg}_{cls}_{cap}_s{k}",
+                    "s1_faces",
+                    f"CLASSES={cls} CAPS={cap} SEEDS={k} "
+                    f"bash paper/experiments/s1_faces/run_sweep.sh {cfg}",
+                    f"faces {cfg} {cls} cap {cap} seed {k}",
+                )
+                GROUPS[f"s1_{cfg}"].append(n)
+                GROUPS[f"s1_{cfg}_{cls}"].append(n)
+GROUPS["s1_smoke"] = ["s1_QA_arc4_nocap_s0"]
+
+# ---- s2: single stage (needs runs/<D>/2_fb12, shipped or on the Volume) ----
+for d in ("B", "F"):
+    job(
+        f"s2_ss_{d}",
+        "s2_designs",
+        f"bash paper/experiments/s2_designs/3_single_stage.sh {d}",
+        f"design {d} single stage, baseline (step 3)",
+    )
+GROUPS["s2_ss"] = ["s2_ss_B", "s2_ss_F"]
+
+# ---- plumbing tests: build-only (DRY=1), minutes ----
+job(
+    "smoke_dry",
+    "s1_faces",
+    "DRY=1 CLASSES=arc4 CAPS=60 SEEDS=1 "
+    "bash paper/experiments/s1_faces/run_sweep.sh QA",
+    "plumbing test: one faces problem built and checked, no solve",
+)

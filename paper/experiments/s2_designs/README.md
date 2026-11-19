@@ -37,6 +37,6 @@ exited 0 (a rerun skips DONE steps; delete DONE to redo). `.h5`/`.npy` are not i
 
 ## To-dos before the later steps
 
-- Step 3 compute: the poster's single stage at basis 12 needed an A100 40 GB (~1 h). Choose Modal or a cluster,
-  and write the submit wrapper (none exists on this branch yet).
+- Step 3 on Modal (decided 2026-11-19): `modal run --detach paper/experiments/cloud/app.py --jobs s2_ss_F` (or
+  `s2_ss_B`) after steps 1-2 ran locally; then `python paper/experiments/cloud/harvest.py s2_designs`.
 - Step 4: three starts `jac`, `ones`, `pert` (1 mm perturbation, `../perturb_coils.py`).

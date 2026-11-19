@@ -31,6 +31,5 @@ files.
 
 ## Open
 
-- Objective eval grid: 25 x 25 at NFP 1 (~2 toroidal nodes per coil) kept as the poster's, unless the user prefers
-  `--eval-mn 25,64` (4.3).
+- Objective eval grid: 25 x 25 at NFP 1, kept (decided 2026-11-19).
 - Bounds by eye (starts and R0 renders) before the production chain.

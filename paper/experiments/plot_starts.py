@@ -125,5 +125,5 @@ top = 1 - 0.35 / fig.get_figheight() if a.title else 1
 if a.title:
     fig.suptitle(a.title, fontsize=10, color=INK, y=0.998)
 fig.tight_layout(rect=(0, 0, 1, top))
-fig.savefig(a.out, dpi=100)
+fig.savefig(a.out, dpi=90)  # under the 500 kB commit-hook limit
 print(f"wrote {a.out}")

@@ -298,7 +298,7 @@ moves:
 | iota floor | iota >= floor on 20 surfaces rho 0.05..1 | `--tau-iota 0.01` x floor | `LinearGrid(M_grid, N_grid)` |
 | volume | within +-2% of the start (`--vol-band 0.02`) | `--tau-V 0.005` x V0 | |
 | L, kappa | <= bounds | `--tau-L 0.01`, `--tau-kappa 0.01` | length composite GL 24 per arc; curvature `--coil-grid-n 300` (section 0; driver default 150) |
-| d_cc, d_pc | smooth top-k rows, `--rows-select 1.6`, `--cc-rows 40000 --pc-rows 32000` (starting k); plasma rows on `LinearGrid(M=40, N=40, sym)` following the boundary, gap computed at build (`--pc-gap` unset; log it) | `--tau-rows 0.01` x bound | coil-coil node grid chosen at build (gap <= 2% of d_cc) |
+| d_cc, d_pc | smooth top-k rows, `--rows-select 1.6`, `--cc-rows 40000 --pc-rows 32000` (starting k); plasma rows on `LinearGrid(M=40, N=40, sym)` following the boundary with **`--pc-gap 0.002`** (decided 2026-11-19, user: the gap computed at build is a worst case, 112 mm = 94% of d_pc on F at 40 x 40, every row violated; the measured node-minimum error on the poster's B and F coils is <= 0.25 mm; `experiments/s2_designs/LOG.md`). Gaps and active rows are logged (ROWS lines) | `--tau-rows 0.01` x bound | coil-coil node grid chosen at build (gap <= 2% of d_cc) |
 | fold (F) | cos(fold) >= cos(fold_max) | `--tau-shape 0.02`: 2% of fold_max in angle (cos tolerance 0.02 fold_max sin fold_max) | |
 | current band | each current within (1 -+ 0.5) x mean | `--tau-shape 0.02` x 0.5 | |
 
@@ -388,7 +388,8 @@ shapes. Mechanism note: `DESC2-poster/.../designE/comparison/why/WHY.md` (m = 2 
 - Recovery: the fraction of the planar-to-free gap closed in log B.n,
   `R = log(planar/hinged) / log(planar/free)` from the best-of-seeds values (poster on E: R = 0.89). Also report the
   plain ratios planar/hinged and hinged/free.
-- Field-line trace (`trace_lines.py`) of the best run of each arm: do the planar coils hold nested surfaces?
+- Field-line trace (`trace_lines.py --ntransit 150`, offsets 0.01-0.15 m outboard from the axis in 0.01 m steps,
+  decided 2026-11-19) of the best run of each arm: do the planar coils hold nested surfaces?
 - Runs in `paper/experiments/s3_compare_F/runs/<arm>/s<k>/`; summary table in a findings note.
 
 ### 3.4 Acceptance
@@ -464,9 +465,8 @@ Common (from `chain.sh` BASE): `--vacuum --current-band 0.5 --maxiter 800 --cc-g
 - Planar: as above plus the rows of 4.2. Free: FourierXYZ N 8 with the phase pin and speed bounds +-0.5.
 - Trace: `trace_lines.py --ntransit 150 --offsets 0.02,0.04,...,0.20` (axis from the coils, surface fits M 16 N 16,
   residual tolerance 5e-3), then `experiments/s4_jorge/zoom_poincare.py --band 0.15:0.20:0.005` (600 transits) at the edge.
-- Open: the objective eval grid. 25 x 25 at NFP 1 is ~2 toroidal nodes per coil; the PointwiseBn cap grid is 48 x 96
-  and the dense check 96 x 113. The poster ran 25 x 25 and its dense B.n agreed; keep (moderate grids) unless the user
-  prefers `--eval-mn 25,64`.
+- Objective eval grid (decided 2026-11-19, user): keep 25 x 25 at NFP 1 (~2 toroidal nodes per coil; the poster ran it
+  and its dense B.n agreed; the PointwiseBn cap grid is 48 x 96 and the dense check 96 x 113).
 
 ### 4.4 Starts
 4 seeds per arm (seed rule changed 2026-11-19: perturbed shapes). Seed 1 = the poster's r/a 3.6 start

@@ -6,8 +6,8 @@
 #
 # trace_lines.py COILS EQ OUT --ntransit 150 --offsets 0.01..0.15 m (axis from the coils; surface fits; traced
 #   surfaces vs the equilibrium's). Output: runs/<arm>/trace_s<k>/.
-# OPEN: the offsets are not in the spec; proposal: 0.01-0.15 m from the axis on the outboard midplane, past the
-# boundary of F (a = 0.12 m), so the last nested line is found (to confirm).
+# Offsets (decided 2026-11-19): 0.01-0.15 m from the axis on the outboard midplane, past the boundary of F
+# (a = 0.12 m), so the last nested line is found.
 source "$(dirname "$0")/../common.sh"
 EQ=$EXP/../s2_designs/runs/F60/5_fb14/eq_fb.h5
 for arm in planar hinged free; do
