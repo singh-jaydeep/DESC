@@ -2,7 +2,7 @@
 # STATUS (2026-11-17): superseded in part by paper/EXPERIMENTS.md section 1, which governs. To change before a
 # production run: turning-angle caps {none, 90, 60, 30} via stage2.py --turn-max (TURN) instead of FOLD; per-class
 # seed lists (arcs: hinge rotations; planar1/modular: r/a, 5 new QH starts); --curv-grid linear --curv-n 300;
-# --maxiter 1600 on QH. Bounds rr02_precise_{QA,QH}.json (kappa_MS in them is not enforced).
+# --maxiter 1600 on QH. Bounds faces_precise_{QA,QH}.json (per configuration: Gil's QA set on QA, QH set on QH).
 # Faces sweep (RR-02 style): field error vs number of planar faces per coil on precise_QA and precise_QH, stage 2 on
 # paper/stage2.py from the starts in paper/inputs/starts/faces, then the one scoring function per run.
 #
@@ -32,7 +32,7 @@ for cfg in ${*:-QA QH}; do
       x=""
       [[ -n "${FOLD:-}" && $cls == arc* ]] && x="--fold-max $FOLD"
       echo "=== $cfg s$s $cls start $(date +%T)"
-      $CAP $PY paper/stage2.py --eq precise_$cfg --bounds $IN/bounds/rr02_precise_$cfg.json \
+      $CAP $PY paper/stage2.py --eq precise_$cfg --bounds $IN/bounds/faces_precise_$cfg.json \
         --start $IN/starts/faces/${cfg}_s$s/$cls.h5 --vacuum --current-band 0.5 --cc-gap coils --cc-k 80000 \
         --maxiter 800 $x --out "$d" > "$d/stdout.log" 2>&1
       grep -E "^SOLVER|^RESULT" "$d/run.log" | cut -c1-250

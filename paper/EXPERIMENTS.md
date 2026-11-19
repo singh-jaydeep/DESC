@@ -19,7 +19,7 @@ Decided with the user 2026-11-17.
 | inner Hessian | `{"hessian": "secant", "finish_steps": 5}` (default; not revisited) |
 | variable scaling | `x_scale="jac"` (default). Basin sensitivity is handled by multistart where it matters, not by a new scaling |
 | run-to-run spread | report best-of-starts with the spread where the experiment's claim depends on it: the faces sweep and the Jorge QI stage 2 (comparison with planar). Each section states its starts |
-| bounds (decided 2026-11-17) | **one convention for the paper**: Gil et al., PRE 114, 025202 (2026), Table III (reactor a = 1.7 m: 160 m of coil per half period, kappa 1 /m, d_cc 0.8 m, d_pc 1.5 m) scaled by f = a / 1.7 with the plasma's own a, the length split evenly over the unique coils of a half period; kappa_MS not used. Every bound scales, d_cc included. Faces sweep: `rr02_precise_{QA,QH}.json` (DESC's a); designs B, F: `gil_a0p12_nc{4,5}.json` (a = 0.12 m, where the plasma is placed; absolute values, so the plasma's later a does not move them); Jorge: `gil_jorge_L40.json` (DESC's a, with a stated per-coil length exception, 4.2). The poster's near-axis set (`fa_qa2_a0167`, `qi_jorge2022`) is retired. **Because of this the production results are not expected to match the poster's** (the designs' coils get 28-42% less length and ~40% more coil-coil clearance); the agent confirms each bounds file with the user before the first run that uses it, and discusses any major performance regression (B.n, QS, iota, nested surfaces) with the user before going on |
+| bounds (decided 2026-11-17, **per configuration since 2026-11-19**) | **Gil et al., PRE 114, 025202 (2026) (`paper/AugLag_SIMSOPT.pdf`), the set Gil used for the same kind of configuration**, scaled by f = a / a_ref with the plasma's own a; kappa_MS (Gil's MSC) and force caps not used; every bound scales, d_cc included. Gil gives no single bound table: Table III is QH-only and lists *achieved* values (No. 1-3, Wiedman), Table I is a generic rough list. **QA set** (Sec. III A, p. 5: the Kaptanoglu thresholds for the Landreman-Paul QA at R0 = 1 m, A = 6, a_ref = 1/6 m): per-coil length 5.0 m (25 m per half period over 5 coils; also Gil's 4-coil Table II L20 run, 20 m over 4 coils, so the same per-coil value for 4 and 5 coils/hp), kappa 12 /m, d_cc 0.083 m (0.50 a), d_pc 0.166 m (1.0 a). **QH set** (Sec. III B, p. 9, Landreman-Paul QH at reactor scale, a_ref = 1.7 m): stated bounds d_cs >= 1.5 m (0.88 a) and kappa <= 1 /m; 160 m per half period (No. 1 and No. 3 both sit there), split evenly over the unique coils of a half period; d_cc 0.8 m (0.47 a) is No. 1's achieved value (Gil states no d_cc bound for QH; stated as such). **QI**: Gil's QI example (Stellaris, Table IV) gives only "thresholds similar to Proxima's coilset", so Jorge uses the QH set with a length exception (4.2). Files: faces sweep `faces_precise_QA.json` (QA set) and `faces_precise_QH.json` (QH set), DESC's a; designs B and F `gil_qa_a0p12.json` (QA set at a = 0.12 m, where the plasma is placed; absolute, so the plasma's later a does not move them); Jorge `gil_jorge_L40.json`. Retired: the poster's near-axis set (`fa_qa2_a0167`, `qi_jorge2022`), `rr02_precise_{QA,QH}.json` (RR-02 put the QH set on precise_QA), and the 2026-11-17 drafts `gil_a0p12_nc{4,5}.json` (QH set on the QA designs). Relative to the QH set, the QA set allows ~1.3-1.6x the length per coil (more slack for the 5-coil design) and ~18% more curvature, and asks ~6% more coil-coil and ~13% more plasma-coil clearance. **The production results are not expected to match the poster's**; the agent confirms each bounds file with the user before the first run that uses it, and discusses any major performance regression (B.n, QS, iota, nested surfaces) with the user before going on |
 | grids | moderate, what a practitioner would pick, not convergence-driven densities: curvature on `LinearGrid(N=300)` (`--curv-grid linear --curv-n 300`; misses interior |kappa| peaks by up to 0.12%, accepted); the dense check stays the judge of feasibility. Every section states its grids |
 | hinge turning-angle cap | **implemented 2026-11-17**: `HingeTurningAngle` (`desc/objectives/_piecewise_planar.py`): per hinge, the angle between the tangent arriving from one arc and the tangent leaving into the next, from the closed-form arc end tangents (transverse and polar arcs), bounded through its cosine; B rows per coil; no frozen orientation. `stage2.py --turn-max deg`, optional weighted term `single_stage.py --turn-max` (tolerance 2% of the cap). **Off by default**; an experiment uses it only after it has been discussed for that experiment (so far: the faces sweep). Always reported: `turn_deg` per coil in every arc run's logs and `result.json`, `corner_deg` in `faces/score.py` (equal to RR-02's corner_deg on its 98 arc optima to 6e-6 deg). Tests in `tests/test_piecewise_planar.py` |
 | coil-coil distance | `CoilSetDistanceRows` (unsigned top-k node-pair rows, each a lower bound: node distance minus a gap). Rows exist within `--cc-sel` x d_cc (2.5). `--cc-gap coils`: the node grid is chosen at build so the gap is <= 2% of d_cc (`--row-n` unused); `--cc-gap bounds`: 2 `--row-n` + 1 nodes per coil, gap from `node_gap_estimate`. Every section states `--cc-gap`, `--row-n` where used, `--cc-k` (starting k) |
@@ -40,8 +40,11 @@ compute) -> optional experiments. Sections 1 and 4 can start whenever their to-d
 | to-do | for | who |
 |---|---|---|
 | turning-angle constraint (section 0) | 1 | **done** 2026-11-17 |
-| `run_sweep.sh` loops over caps (`--turn-max`), per-class seed lists, N = 300 curvature, QH maxiter 1600 | 1 | agent |
+| `run_sweep.sh` loops over caps (`--turn-max`), per-class seed lists, N = 300 curvature, QH maxiter 1600; bounds `faces_precise_$cfg.json` (done 2026-11-19) | 1 | agent |
 | 5 new QH r/a starts (planar1, modular) | 1 | agent |
+| per-configuration bounds (section 0): `faces_precise_{QA,QH}.json`, `gil_qa_a0p12.json` written, Jorge provenance corrected | all | **done** 2026-11-19 |
+| QA faces seeds under the QA set (decided 2026-11-19, 1.3): build the r/a 3.35 planar1 + modular start, dense-check it | 1 | agent |
+| Jorge: keep the QH set (decided 2026-11-19, 4.2) | 4 | **done** |
 | `compare/run.sh` without `pQA`, on the rebuilt F; cold starts on the rebuilt equilibrium (maybe `make_z0_start.py` runnable) | 3 | agent, after 2 |
 | `jorge/chain.sh` cut to ladder -> C per seed + planar/free per seed + trace; new r/a starts | 4 | agent |
 | confirm every bounds file with the user before its first use (section 0 bounds row) | all | agent + user |
@@ -92,12 +95,15 @@ hinge corners. Both configurations are in the paper.
 - **Not enforced: kappa_MS** (decision (b), 2026-11-17). The paper uses Gil's set without kappa_MS, as in every
   other example. Consequence to state: RR-02 found kappa_MS the binding budget of the QH smooth coils (relaxing it
   x1.2 lowered their B.n 8.4%), so QH numbers are not comparable with RR-02's.
-- Bounds: convention 1 (Gil et al. PRE 114, 025202, Table III, reactor a = 1.7 m, scaled by f = a/1.7 with DESC's
-  a: QA 0.171778 m, QH 0.124334 m; 160 m of conductor per half period split over 4 coils; kappa 1 /m / f;
-  d_cc 0.8 m f (= 0.47 a); d_pc 1.5 m f). QA: L 4.0418 m, kappa 9.896 /m, d_cc 0.0808 m, d_pc 0.1516 m.
-  QH: L 2.9255 m, kappa 13.673 /m, d_cc 0.0585 m, d_pc 0.1097 m. Files `inputs/bounds/rr02_precise_{QA,QH}.json`
-  (their kappa_MS entry is ignored by the driver; consider writing `faces_precise_{QA,QH}.json` without it so the
-  file says what is enforced). To do before the paper: check the Table III values against the PRE itself.
+- Bounds: per configuration (section 0, decided 2026-11-19; checked against the PRE). **precise_QA: Gil's QA set**
+  (Sec. III A), f = a / (1/6 m) = 1.03067 with DESC's a = 0.171778 m: L 5.1534 m, kappa 11.643 /m, d_cc 0.08555 m,
+  d_pc 0.17109 m, file `inputs/bounds/faces_precise_QA.json` (the same numbers as the `sweep_910` set,
+  `precise_qa_sweep910.json`, which was this set all along). **precise_QH: Gil's QH set** (Sec. III B), f = a/1.7
+  with a = 0.124334 m, 160 m x f over 4 coils: L 2.9255 m, kappa 13.673 /m, d_cc 0.0585 m, d_pc 0.1097 m, file
+  `faces_precise_QH.json` (= `rr02_precise_QH.json` without kappa_MS). Against RR-02's precise_QA bounds (the QH
+  set put on QA: L 4.04, kappa 9.90, d_cc 0.0808, d_pc 0.1516) the QA coils get +27% length and +18% curvature,
+  but -6% coil-coil and -13% plasma-coil room: **QA numbers are not comparable with RR-02's** (nor are QH's, by
+  kappa_MS above).
 
 ### 1.3 Starts
 Rule (2026-11-17): **every class gets the same number of seeds, each from a distinct start**, even where the seeds
@@ -109,8 +115,26 @@ fit, M 5, hinges at equal parameter intervals from s = 0 (or s = f/B), flattened
 
 | config | seeds per class | arcs | planar1, modular | new starts needed |
 |---|---|---|---|---|
-| QA | 4 | s0 (f 0) + s5, s6, s7 (f 1/4, 1/2, 3/4), all r/a 3.2 | s0, s1, s2, s3 (r/a 3.2, 3.1, 3.4, 3.3), circles inside every bound | none (proposal) |
+| QA | 4 | s0 (f 0) + s5, s6, s7 (f 1/4, 1/2, 3/4), all r/a 3.2 | **decided 2026-11-19**: s0, s4, s3 (r/a 3.2, 3.25, 3.3) + one new at r/a 3.35 (replacing s1, s2: infeasible under the QA set, below) | 1 QA planar1 + modular start at r/a 3.35 (check it on the dense check first) |
 | QH | 8 | s0 (f 0) + s3-s9 (f 1/4, 1/2, 3/4, 1/8, 3/8, 5/8, 7/8), all r/a 2.5 | s0, s1, s2 (r/a 2.5, 2.4, 2.6) + 5 new | 5 QH planar1 + modular starts (proposal: r/a 2.3, 2.35, 2.45, 2.55, 2.7, each unlinked; QH has no feasible circle start at 4 coils/hp) |
+
+**QA starts against the QA set** (dense check, `faces_precise_QA.json`, 2026-11-19; margins value/bound, d_pc and
+d_cc need >= 1; L and kappa have room everywhere, L <= 0.73, kappa <= 0.82):
+
+| seed (r/a) | planar1 / modular | arc2 | arc8 |
+|---|---|---|---|
+| s1 (3.1) | FAILS d_pc 0.945 | FAILS d_pc 0.831 | FAILS d_pc 0.945 |
+| s0 (3.2) | feasible (d_pc 1.045, d_cc 1.263) | FAILS d_pc 0.926 | feasible |
+| s4 (3.25) | feasible (d_pc 1.096, d_cc 1.192) | FAILS d_pc 0.973 | feasible |
+| s3 (3.3) | feasible (d_pc 1.146, d_cc 1.120) | feasible (d_pc 1.020) | feasible |
+| s2 (3.4) | FAILS d_cc 0.977 | feasible | FAILS d_cc 0.978 |
+| s5-s7 (3.2, rotated) | - | FAILS d_pc 0.90-0.95 | feasible |
+
+So the feasible circle window is r/a ~3.2-3.35 (it was wider under RR-02's bounds), and the two-face chords cut
+inward far enough that arc2 starts below r/a 3.3 violate d_pc by 3-10%. **Decided 2026-11-19 (user)**: planar1 and
+modular on s0, s4, s3 + a new r/a 3.35 start; the arc seeds stay at r/a 3.2 (hinge rotations), with arc2 starting
+infeasible on d_pc (the AL starts from infeasible points; recorded per run, as for the 30 deg cap). Alternative: rebuild
+the arc rotations at r/a 3.3, where every class starts feasible (not taken).
 
 The builders are provenance copies (`inputs/starts/faces/build_starts.sh`, `flatten.py`) that call the poster's
 `coil_sandbox/make_start.py`; new starts are built in the poster worktree with the same script, copied in, and added to
@@ -124,7 +148,8 @@ RR-02's value). Plasma-coil: hard minimum, `LinearGrid(M=32, N=32)` over the ful
 on a 128 x 128 half grid, starting `--pc-k 20000`. Link guard off (section 0).
 
 Differences from RR-02 to state in the paper: link guard off (RR-02: `--link-mu 1e8`); plasma-coil hard minimum
-(RR-02: the poster's smooth distance field, `--pc-spacing 0.02`); kappa_MS not enforced; turning-angle caps; QH maxiter.
+(RR-02: the poster's smooth distance field, `--pc-spacing 0.02`); kappa_MS not enforced; turning-angle caps; QH maxiter;
+precise_QA bounds (Gil's QA set; RR-02 used the QH set on QA).
 
 ### 1.5 Driver
 `[TURN=deg] [SEEDS=...] [CLASSES=...] bash paper/faces/run_sweep.sh QA QH` (TURN replaces FOLD); scoring by `faces/score.py`, table by
@@ -144,7 +169,8 @@ Figure: bn_mean vs N, per-seed points, best-of-seeds line, smooth floor at the b
 
 ### 1.7 Acceptance
 Per run: converged (gtol KKT, optimality and violation < 1e-6), unlinked, feasible on the dense check (within 1%). Coverage: QA >= 3 converged seeds per class, QH >= 2. Render the best run of each class. Reading against
-RR-02: QA should land near the RR-02 numbers in the free-hinge, uncapped cells; QH will differ (no kappa_MS).
+RR-02: neither configuration is a like-for-like comparison (QA: Gil's QA set instead of RR-02's QH-derived set;
+QH: no kappa_MS); compare shapes of the curves (knee, floor ratios), not B.n values.
 
 ### 1.8 Design matrix (decided 2026-11-17)
 
@@ -197,8 +223,8 @@ comes after this.
 ### 2.1 Pipeline (PORT_PLAN 9, simplified 2026-11-17; the same for both designs)
 
 1. **Near-axis state under the paper bounds** (CPU, minutes): continue the saved state with the new bounds,
-   `cd paper/near_axis; python cont.py ../inputs/near_axis/STATE runs/STATE_gil --a 0.12 --dpc 0.10588 --dcc 0.05647
-   --Lmax L --kmax 14.1667` (L 2.82353 for B, 2.25882 for F; `cont.py` prints the `run_na2.py` command with every
+   `cd paper/near_axis; python cont.py ../inputs/near_axis/STATE runs/STATE_gil --a 0.12 --dpc 0.11952 --dcc 0.05976
+   --Lmax 3.6 --kmax 16.6667` (Gil's QA set at a = 0.12 m, the same for B and F; `cont.py` prints the `run_na2.py` command with every
    other argument of the saved state, second order, penalty weight 100; run it). `--a` is also the radius of the
    near-axis surface the plasma-coil clearance is measured on, so it matches the plasma placement below. States:
    B `inputs/near_axis/li_qa2_iota0.30` (4 coils/hp, iota target 0.30); F `inputs/near_axis/nc5_s3` (5 coils/hp,
@@ -209,11 +235,11 @@ comes after this.
    proximal-lsq-exact), boundary repair before every shell after the first. Coils: folded near-axis coils ->
    `PiecewisePlanarArcCoil` B = 2, M 5, saved as a MixedCoilSet: **flatten** to one CoilSet(NFP, sym) before step 3
    (`CoilSetDistanceRows` fails on a MixedCoilSet; `inputs/starts/faces/flatten.py`).
-3. **Single stage** (`single_stage.py`, 2.3), basis 12, k = 1..6.
+3. **Single stage** (`single_stage.py --bounds gil_qa_a0p12.json`, 2.3), basis 12, k = 1..6.
 4. **Stage-2 polish on the single stage's own equilibrium** (`eq_k6.h5`, basis 12, the one the coils were
    co-optimized with; `stage2.py`, 2.3), best of 3 (2.2.6).
 5. **Free boundary at basis 14** with the polished coils: `free_boundary.py EQ_k6 COILS OUT --LMN 14 --shells 14
-   --maxiter 60 --solve-tol 1e-8 --chunk 400 --bounds BOUNDS` (`--LMN 14` re-solves at basis 14 first): the final
+   --maxiter 60 --solve-tol 1e-8 --chunk 400 --bounds gil_qa_a0p12.json` (`--LMN 14` re-solves at basis 14 first): the final
    equilibrium.
 6. **Metrics and trace**: `metrics/make_metrics.py` (all stages, including the dense trace) on 5's equilibrium and
    4's coils.
@@ -238,12 +264,18 @@ before the polish, and the back-offs.
    F60's final equilibrium, then the basis-14 free boundary and metrics; a rung gets its own single stage only if
    its QS or B.n drops badly (discuss with the user first). If a rung cannot reach acceptance (2.4), the ladder
    stops there and that is the result.
-3. **Bounds** (changed 2026-11-17): `gil_a0p12_nc4.json` (B: L 2.8235 m) and `gil_a0p12_nc5.json` (F: L 2.2588 m),
-   both kappa 14.167 /m, d_cc 0.0565 m, d_pc 0.1059 m: the paper convention of section 0 at a = 0.12 m (absolute values). Compared with the poster's `fa_qa2_a0167` (Gil's set at the near-axis a = 0.167 m with
-   d_cc fixed at 0.04 m: L 3.9412, kappa 10.174, d_cc 0.04, d_pc 0.1478, in which every poster design sits at the
-   length bound with d_cc 0.041-0.045 m), length drops 28% (B) and 43% (F), d_cc rises 41%, d_pc drops 28%,
-   kappa loosens 39%. **The results are not expected to match the poster's**; confirm the files with the user
-   first, and discuss any major regression (2.4).
+3. **Bounds** (changed 2026-11-17; **per configuration since 2026-11-19**): `gil_qa_a0p12.json`, Gil's QA set
+   (section 0) at a = 0.12 m (f = 0.72; absolute values): L 3.6 m per coil (the same for B, 4 coils/hp, and F,
+   5 coils/hp: Gil's QA length is per coil), kappa 16.667 /m, d_cc 0.05976 m, d_pc 0.11952 m. The same file serves
+   every stage that takes coil bounds: the near-axis continuation (2.1 step 1, as penalties), the single stage
+   (weighted terms, 2.3), the polish and the F rungs (hard), and section 3. It replaces the 2026-11-17 drafts
+   `gil_a0p12_nc{4,5}.json` (Gil's QH set on these QA designs: L 2.82 / 2.26 m, kappa 14.17, d_cc 0.0565,
+   d_pc 0.1059), against which it gives +27% (B) / +59% (F) length, +18% curvature, +6% d_cc, +13% d_pc. Compared
+   with the poster's `fa_qa2_a0167` (Gil's QH set at the near-axis a = 0.167 m with d_cc fixed at 0.04 m: L 3.9412,
+   kappa 10.174, d_cc 0.04, d_pc 0.1478, in which every poster design sits at the length bound with d_cc
+   0.041-0.045 m): length -9%, kappa +64% (looser), d_cc +49%, d_pc -19%. So the poster coils violate the new d_cc
+   by ~25-30% and are ~9% too long; the near-axis continuation has to open the coil gaps. **The results are not
+   expected to match the poster's**; confirm the file with the user first, and discuss any major regression (2.4).
 4. **Distances**: single stage uses smooth top-k rows for both terms (weighted least squares on a moving boundary;
    the plasma rows follow the boundary): starting `--cc-rows 40000 --pc-rows 32000` (driver defaults), `--rows-select
    1.6`, `--plasma-mn 40,40`. Stage-2 polish follows section 0 (plasma-coil hard minimum first; coil-coil rows).
@@ -268,7 +300,9 @@ before the polish, and the back-offs.
 fixed Psi, p = 0, current = 0, boundary modes outside |m|, |n| <= k and R_00 fixed, sum of coil currents fixed, every
 hinge at z = 0 (exact). Per k: maxiter 50, ftol = xtol = 1e-6, gtol 1e-8; inner equilibrium solves at tol 1e-6;
 perturbation order 2; secant Hessian; `--repair-steps` (repair before every k, logged). Weighted least squares,
-each term's weight 1 / (tau x its scale), so a term whose rows all sit at their tolerance costs 1/2:
+each term's weight 1 / (tau x its scale), so a term whose rows all sit at their tolerance costs 1/2. Coil bounds
+from `--bounds gil_qa_a0p12.json` (Gil's QA set at a = 0.12 m, 2.2.3), absolute, so they stay fixed while the boundary
+moves:
 
 | term | definition | tolerance (flag, value) | grid |
 |---|---|---|---|
@@ -286,7 +320,7 @@ QS levers for 2.2.7 are `--tau-qs-rel`, `--tau-bn`, `--qs-rho` and the A window;
 start, a rung or rerun from a better start asks for proportionally better QS.
 
 **Stage-2 polish** (`stage2.py`, section 0 otherwise; on `eq_k6.h5`, or F60's final equilibrium for the 45/30 rungs):
-`--bounds gil_a0p12_nc{4,5}.json --vacuum --fix-hinge-z 0 [--fold-max 60|45|30]
+`--bounds gil_qa_a0p12.json --vacuum --fix-hinge-z 0 [--fold-max 60|45|30]
 --current-band 0.5 --maxiter 800 --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000`;
 plasma-coil hard minimum on `LinearGrid(M=32, N=32)`, 513 nodes per coil. Fold sides from the start (default). No
 bound back-offs (the poster's L x 0.9999, kappa x 0.995 are replaced by the 1% feasibility reading of section 0).
@@ -337,7 +371,7 @@ shapes. Mechanism note: `DESC2-poster/.../designE/comparison/why/WHY.md` (m = 2 
 
 ### 3.1 Problem
 - Equilibrium: final design F, fold-60 rung (section 2), vacuum, fixed.
-- Bounds: `gil_a0p12_nc5.json` (as F, section 2.2.3). Objective, constraints, grids and solver: section 0
+- Bounds: `gil_qa_a0p12.json` (Gil's QA set, as F, section 2.2.3). Objective, constraints, grids and solver: section 0
   and the stage-2 polish settings of 2.3 (current band +-0.5, maxiter 800, curvature `LinearGrid(N=300)`, plasma-coil
   hard minimum on 32 x 32 first, coil-coil rows `--cc-gap coils --cc-sel 2.5 --cc-k 80000` as starting k), identical
   for the three arms except the coil class and its own terms (hinged: `--fix-hinge-z 0 --fold-max 60`, fold sides from
@@ -406,8 +440,13 @@ PORT_PLAN 9.4 (relax_vs_cap).
   at DESC's a = 0.12498 m (kappa 13.602 /m, d_cc 0.05881 m, d_pc 0.11028 m) with one stated **exception, the
   length**: L = 40 m x f = 2.9407 m per coil, Gil's per-coil value for 4 coils per half period. The convention's
   split (160 m x f over 12 unique coils per half period = 0.98 m) cannot enclose the plasma (a coil that clears it
-  by d_pc needs >~ 1.5 m). Rationale for the paper: there is no settled bound set for QI coils; Gil's is a QA/QH
-  reactor set. Against the poster's `qi_jorge2022.json` (retired; L 2.9495, kappa 13.594, d_cc 0.04, d_pc 0.1106)
+  by d_pc needs >~ 1.5 m). Rationale for the paper: there is no settled bound set for QI coils. Provenance
+  (corrected 2026-11-19 against the PRE): this is **Gil's QH set** (section 0), not a "Table III bound set"; Gil's
+  only QI example (Stellaris, Table IV, a = 1.3 m, NFP 4) states no bounds, only "thresholds similar to Proxima's
+  coilset". **Decided 2026-11-19 (user): keep the QH set.** The alternative considered: a QI set read off
+  Stellaris No. 1's achieved values (5 coils/hp: 130 m per half period, kappa 1.57 /m, d_cc 0.8 m, d_cs 1.38 m)
+  scaled by a/1.3: at Jorge's a = 0.12498 m, kappa 16.33 /m, d_cc 0.0769 m, d_pc 0.1327 m, and the same length
+  problem (130 m x f over 12 coils = 1.04 m; Stellaris' per-coil 26 m x f = 2.50 m). Against the poster's `qi_jorge2022.json` (retired; L 2.9495, kappa 13.594, d_cc 0.04, d_pc 0.1106)
   the change is mainly d_cc 0.04 -> 0.0588 m (+47%). Confirm the file with the user before use; results are not
   expected to match the poster's; regressions are discussed with the user (section 0).
 - **No published-coil reference (decided 2026-11-17).** The Jorge 2022 paper's coil figure shows 30 coils, and the

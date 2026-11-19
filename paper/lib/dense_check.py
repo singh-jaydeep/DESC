@@ -30,7 +30,9 @@ from scipy.spatial import cKDTree
 from desc.coils import CoilSet, coil_curvature_grid, coil_quad_grid, coil_source_grid
 from desc.grid import LinearGrid
 
-# Gil et al., PRE 114, 025202, Table III (reactor with a = 1.7 m)
+# Default for non-absolute files: Gil et al., PRE 114, 025202, QH set (Sec. III B;
+# a = 1.7 m reactor). The paper's bounds files are all absolute and per configuration
+# (QA set for QA plasmas): see paper/EXPERIMENTS.md section 0.
 REACTOR_A = 1.7
 REACTOR = dict(length_per_half_period=160.0, kappa=1.0, d_cc=0.8, d_pc=1.5)
 UPPER, LOWER = ("L", "kappa"), ("dcc", "dpc")

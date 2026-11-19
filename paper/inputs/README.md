@@ -9,10 +9,14 @@ Copies, not links: these files are tedious to regenerate, and the port should ca
 
 | file | L (m) | κ (1/m) | κ_MS (1/m²) | d_cc (m) | d_pc (m) | used by |
 |---|---|---|---|---|---|---|
-| `rr02_precise_QA.json` | 4.0418 | 9.8965 | 9.794 | 0.080837 | 0.15157 | faces sweep (RR-02), precise_QA |
-| `rr02_precise_QH.json` | 2.9255 | 13.673 | 18.695 | 0.05851 | 0.10971 | faces sweep (RR-02), precise_QH |
+| `faces_precise_QA.json` | 5.1534 | 11.643 | — | 0.085546 | 0.17109 | **paper**: faces sweep, precise_QA (Gil's QA set) |
+| `faces_precise_QH.json` | 2.9255 | 13.673 | — | 0.05851 | 0.10971 | **paper**: faces sweep, precise_QH (Gil's QH set) |
+| `gil_qa_a0p12.json` | 3.6 | 16.667 | — | 0.05976 | 0.11952 | **paper**: designs B and F (all stages), planar/hinged/free on F (Gil's QA set at a = 0.12 m) |
+| `gil_jorge_L40.json` | 2.9407 | 13.602 | — | 0.058814 | 0.11028 | **paper**: Jorge 2022 QI (Gil's QH set, per-coil length exception) |
+| `rr02_precise_QA.json` | 4.0418 | 9.8965 | 9.794 | 0.080837 | 0.15157 | RR-02 faces sweep, precise_QA (QH set on QA; retired for the paper) |
+| `rr02_precise_QH.json` | 2.9255 | 13.673 | 18.695 | 0.05851 | 0.10971 | RR-02 faces sweep, precise_QH (retired: use `faces_precise_QH`) |
 | `precise_qh_gil.json` | 2.9255 | 13.673 | 18.695 | 0.05851 | 0.10971 | precise_QH length sweep (`sweep_qh`), × L multipliers 0.8 to 1.6. **Same numbers as `rr02_precise_QH`** |
-| `precise_qa_sweep910.json` | 5.1534 | 11.643 | 5.6482 | 0.085546 | 0.17109 | precise_QA length sweep (`sweep_910`), × L multipliers 0.8 to 1.6 |
+| `precise_qa_sweep910.json` | 5.1534 | 11.643 | 5.6482 | 0.085546 | 0.17109 | precise_QA length sweep (`sweep_910`), × L multipliers 0.8 to 1.6. **Gil's QA set; same numbers as `faces_precise_QA`** |
 | `fa_qa2_a0167.json` | 3.9412 | 10.174 | — | 0.04 | 0.1478 | designs B, D, E, F (identical to each design's `bounds.json`), and planar/hinged/free on E/F |
 | `bounds_pqa.json` | 4.0540 | 9.8907 | — | 0.041144 | 0.15202 | precise_QA planar/hinged/free control (`fa_qa2_a0167` × 1.0286, precise_QA's a) |
 | `qi_jorge2022.json` | 2.9495 | 13.594 | — | 0.04 | 0.11061 | Jorge 2022 QI stage 2 |
@@ -27,12 +31,15 @@ Single-experiment variants, kept so earlier numbers can be traced. They are not 
 | `precise_qh_gil_nc4_L125.json`, `precise_qh_gil_nc5_Lfix.json` | L × 1.25 / × 0.8 | 4 vs 5 coils at equal total conductor (2026-10-10) |
 | `precise_qa_planar.json` | L 3.2, κ 8, κ_MS 8, d_cc 0.1, d_pc 0.05 | early precise_QA coil validation, three equilibria |
 
+**Paper convention (2026-11-19): per configuration, from Gil et al., PRE 114, 025202 (`paper/AugLag_SIMSOPT.pdf`).** Gil's Table III is QH-only and lists *achieved* values, not bounds; the QA bounds are Sec. III A's (Kaptanoglu) thresholds, which are convention 2 below; QA plasmas use those, QH (and, for want of a QI set, Jorge) the QH set of convention 1. `paper/EXPERIMENTS.md` section 0 has the details. The history:
+
 **Three conventions; the paper must state which one each example uses.**
-1. **Gil et al., PRE 114, 025202, Table III (a = 1.7 m reactor), scaled by f = a/1.7** (RR-02 and `sweep_qh`): length
+1. **Gil et al., PRE 114, 025202, QH set (Sec. III B; Table III No. 1's values; a = 1.7 m reactor), scaled by f = a/1.7** (RR-02 and `sweep_qh`): length
    160 m per half period split over the coils (4 here), κ 1/m, κ_MS 0.1/m² (scales as f⁻²), d_cc 0.8 m, d_pc 1.5 m.
    d_cc is 0.47 a.
-2. **The `sweep_910` set, scaled by f = R0/1 m = 1.03067**: L 5.0, κ 12, κ_MS 6, d_cc 0.083, d_pc 0.166. It is a
-   different set from (1), so precise_QA has two incompatible bound sets: sweep_910 and RR-02.
+2. **The `sweep_910` set, scaled by f = R0/1 m = 1.03067**: L 5.0, κ 12, κ_MS 6, d_cc 0.083, d_pc 0.166. This is
+   Gil's QA set (Sec. III A, the Kaptanoglu thresholds at R0 = 1 m, A = 6), the paper's QA convention (scaled by
+   a / (1/6 m), the same factor for precise_QA). RR-02 used (1) on precise_QA instead.
 3. **The near-axis set** (designs; Jorge): the Gil set scaled by the near-axis a (QA: 0.167), with d_cc fixed at 0.04 m
    and no κ_MS. Jorge uses L 23.6 a, κ 1.699/a, d_pc 0.885 a at a = 0.125, also with d_cc 0.04.
 

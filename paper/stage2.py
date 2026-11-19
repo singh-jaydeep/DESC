@@ -5,7 +5,8 @@
 
 The equilibrium is FIXED; the coils (FourierPlanar, FourierXYZ, or arc coils) are
 optimized. Bounds come from BOUNDS.json (paper/lib/dense_check.load_bounds: absolute, or
-Gil's reactor set scaled by a / 1.7). Solver ``lsq-auglag-composite``: slack-free
+Gil's QH reactor set scaled by a / 1.7; the paper's files are all absolute). Solver
+``lsq-auglag-composite``: slack-free
 augmented Lagrangian, every constraint below exact at convergence (AL settings in
 desc/optimize/aug_lagrangian_composite.py; --gtol, --ctol, --maxiter = total inner
 iterations).
