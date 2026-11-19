@@ -1,6 +1,7 @@
 """Zoomed Poincare section (phi = 0) in bands of start offsets around suspected islands.
 
-    python paper/jorge/zoom_poincare.py TRACE_DIR --band 0.085:0.115:0.0025 [--band ...]
+    python paper/experiments/s4_jorge/zoom_poincare.py TRACE_DIR --band
+        0.085:0.115:0.0025 [--band ...]
 
 TRACE_DIR is a paper/trace_lines.py output (coils.h5, score.json with axis_R_phi0).
 Lines start on the outboard midplane at R = R_axis + offset, Z = 0. Per band: the R-Z

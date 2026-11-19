@@ -1,17 +1,16 @@
 """Score of one faces-sweep coilset: the one function for every row of the table.
 
-    python paper/faces/score.py COILS.h5 precise_QA OUT.json
+    python paper/experiments/s1_faces/score.py COILS.h5 precise_QA BOUNDS.json OUT.json
 
 The dense check (paper/lib/dense_check.evaluate, vacuum, fixed boundary) against
-paper/inputs/bounds/rr02_<cfg>.json, plus B.n on the same grid: |B.n| on one field
-period, 72 (phi) x 96 (theta), unweighted, coil field only; bn_mean = mean|B.n| /
-mean|B|, bn_max = max|B.n| / mean|B|, bn_rms = sqrt(mean (B.n)^2) / mean|B|.
-dof_per_coil counts one coil's optimizable parameters without rotmat, shift and
-arc_ref, current included.
-Arc coils also get fold_deg_max (ArcFold's plane angle) and corner_deg, the largest
-turning angle between the arc tangents at a hinge (RR-02's corner measure,
-`turning_angles`).
-Ported from coil_sandbox/from_axis/rr02/score.py (js/qa-poster).
+BOUNDS.json (the sweep's: paper/inputs/bounds/faces_precise_<cfg>.json), plus B.n on the
+same grid: |B.n| on one field period, 72 (phi) x 96 (theta), unweighted, coil field
+only; bn_mean = mean|B.n| / mean|B|, bn_max = max|B.n| / mean|B|, bn_rms = sqrt(mean
+(B.n)^2) / mean|B|. dof_per_coil counts one coil's optimizable parameters without
+rotmat, shift and arc_ref, current included. Arc coils also get fold_deg_max (ArcFold's
+plane angle) and corner_deg, the largest turning angle between the arc tangents at a
+hinge (RR-02's corner measure, `turning_angles`). Ported from
+coil_sandbox/from_axis/rr02/score.py (js/qa-poster).
 """
 
 import json
@@ -19,7 +18,7 @@ import os
 import sys
 
 sys.path.insert(
-    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib")
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "lib")
 )
 import device  # noqa: E402
 
@@ -31,9 +30,7 @@ import numpy as np  # noqa: E402
 from desc.coils import coil_source_grid  # noqa: E402
 from desc.io import load  # noqa: E402
 
-path, cfg, out = sys.argv[1:4]
-here = os.path.dirname(os.path.abspath(__file__))
-bounds = os.path.join(here, "..", "inputs", "bounds", f"rr02_{cfg}.json")
+path, cfg, bounds, out = sys.argv[1:5]
 eq, cs = D.load_equilibrium(cfg), load(path)
 leaves = D.leaf_coils(cs)
 P = D.load_bounds(bounds, eq, len(leaves))

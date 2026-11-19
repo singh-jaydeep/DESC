@@ -4,8 +4,9 @@
   unchanged from the poster-era branch (`inputs/README.md`, `inputs/MANIFEST.sha256`).
 - `PORT_SUMMARY.md`: start here. `PORT_STATUS.md`: what was ported and how it was checked; `OPEN_ITEMS.md`: the
   experimental plan; `findings/`: results of runs on this branch.
+- `experiments/`: **the production runs**, one folder per EXPERIMENTS.md section (drivers, README, LOG, runs, findings).
 - `near_axis/`, `free_boundary.py`, `single_stage.py`, `metrics/`: the design pipeline (PORT_PLAN 9);
-  `jorge/`, `faces/`, `compare/`: the other examples; `trace_lines.py`: field-line nesting check.
+  `trace_lines.py`: field-line nesting check; `jorge/reference/`: the Jorge 2022 authors' data (untracked).
 - `stage2.py`: stage-2 driver (fixed equilibrium, every engineering bound a hard constraint of
   `lsq-auglag-composite`). `python paper/stage2.py --help`.
 - `lib/dense_check.py`: bounds files, equilibrium loading, and the dense check every run reports

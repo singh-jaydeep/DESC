@@ -30,7 +30,7 @@ Decided with the user 2026-11-17.
 | B.n metrics (three, never mixed) | (i) **stage-2 / dense**: mean |B.n| / mean |B| and max |B.n| / mean |B| over one field period, unweighted, on a uniform grid of max(96, 4 M_grid + 1) theta x max(72, 4 N_grid + 1) zeta (precise_QA/QH 96 x 72; designs B, F at basis 14: 113 x 113; Jorge 96 x 113), coil source GL 24 per arc / `LinearGrid(N=400)`; (ii) **free boundary**: area-weighted rms of B.n / <|B|> on `LinearGrid(2 M_grid, 2 N_grid)`, coil source GL 64 per arc (`free_boundary.py`); (iii) the single-stage objective (`VacuumBoundaryBn`, section 2). Every table names which one it shows |
 | acceptance (every run) | solver success (gtol KKT); dense check feasible (row above); unlinked; coils rendered and judged tidy (no intertwining, leaning or crowding) before a result is called better |
 | machine | one heavy job at a time on the laptop under `systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0`; Modal only where a section says so; confirm the run list and settings with the user before launching |
-| records | each run directory keeps `cmd.txt`, `commit.txt`, `run.log`, `outer.json`, `result.h5`, `result.json`; each section names its summary table |
+| records | **layout (2026-11-19): `paper/experiments/s<N>_<name>/`**, one folder per section with its drivers, `README.md`, `LOG.md` (every launch and decision), `runs/` and `findings.md` (`experiments/README.md`). Every step folder keeps `launch.txt` (date, commit, dirty files, exact command), `stdout.log`, `DONE`; stage-2 runs also `cmd.txt`, `commit.txt`, `run.log`, `outer.json`, `result.h5`, `result.json`. Text records are tracked in git, `.h5`/`.npy` are not. Each section names its summary table |
 
 ## Order and pre-launch to-dos
 
@@ -40,13 +40,13 @@ compute) -> optional experiments. Sections 1 and 4 can start whenever their to-d
 | to-do | for | who |
 |---|---|---|
 | turning-angle constraint (section 0) | 1 | **done** 2026-11-17 |
-| `run_sweep.sh` loops over caps (`--turn-max`), per-class seed lists, N = 300 curvature, QH maxiter 1600; bounds `faces_precise_$cfg.json` (done 2026-11-19) | 1 | agent |
+| `experiments/s1_faces/run_sweep.sh` loops over caps (`--turn-max`), per-class seed lists, N = 300 curvature, QH maxiter 1600; bounds `faces_precise_$cfg.json` | 1 | **done** 2026-11-19 |
 | 5 new QH r/a starts (planar1, modular) | 1 | agent |
 | per-configuration bounds (section 0): `faces_precise_{QA,QH}.json`, `gil_qa_a0p12.json` written, Jorge provenance corrected | all | **done** 2026-11-19 |
 | QA faces seeds under the QA set (decided 2026-11-19, 1.3): build the r/a 3.35 planar1 + modular start, dense-check it | 1 | agent |
 | Jorge: keep the QH set (decided 2026-11-19, 4.2) | 4 | **done** |
-| `compare/run.sh` without `pQA`, on the rebuilt F; cold starts on the rebuilt equilibrium (maybe `make_z0_start.py` runnable) | 3 | agent, after 2 |
-| `jorge/chain.sh` cut to ladder -> C per seed + planar/free per seed + trace; new r/a starts | 4 | agent |
+| `experiments/s3_compare_F/` (`build_starts.sh`, `run.sh`, `trace.sh`) on the rebuilt F, no `pQA` (written 2026-11-19); `make_z0_start.py` runnable only if the z = 0 snap of the arc starts fails | 3 | agent, after 2 |
+| `experiments/s4_jorge/` drivers: ladder -> C per seed, planar/free per seed, trace (written 2026-11-19); build the new r/a starts (`build_starts.sh`) | 4 | drivers **done**; starts: agent |
 | confirm every bounds file with the user before its first use (section 0 bounds row) | all | agent + user |
 | near-axis continuation of B's and F's states under the new bounds (2.1 step 1) | 2 | agent |
 | render Jorge starts / R0 against the bounds; user confirms they look reasonable (4.2) | 4 | agent + user |
@@ -71,7 +71,8 @@ Status per section: DRAFT (being discussed) / READY (agent may run) / DONE (resu
 
 ## 1. Faces sweep: field error vs number of planar faces (precise_QA, precise_QH)
 
-Status: **READY once the code items of 1.5 are done** (all settings decided 2026-11-17; figure layout deferred).
+Status: **READY once the new starts are built and the compute is chosen** (all settings decided 2026-11-17; drivers
+in `experiments/s1_faces/`, 2026-11-19; figure layout deferred).
 
 **Poster reference**: `DESC2-poster/deliveries/RR-02/README.md` (request `DESC2-poster/requests/RR-02.md`):
 110 runs on Modal A100, 22.8 GPU-h, `pareto.csv`.
@@ -152,8 +153,8 @@ Differences from RR-02 to state in the paper: link guard off (RR-02: `--link-mu 
 precise_QA bounds (Gil's QA set; RR-02 used the QH set on QA).
 
 ### 1.5 Driver
-`[TURN=deg] [SEEDS=...] [CLASSES=...] bash paper/faces/run_sweep.sh QA QH` (TURN replaces FOLD); scoring by `faces/score.py`, table by
-`faces/table.py`. Compute: Modal or a cluster, chosen by the experiment agent (RR-02: QA 6-20 min, QH 7-28 min per run
+`[CAPS=...] [SEEDS=...] [CLASSES=...] bash paper/experiments/s1_faces/run_sweep.sh QA QH`; scoring by `s1_faces/score.py`, table by
+`s1_faces/table.py`. Compute: Modal or a cluster, chosen by the experiment agent (RR-02: QA 6-20 min, QH 7-28 min per run
 on an A100). Run count: QA 7 arc classes x 4 seeds x 4 caps + 2 x 4 = 120; QH 7 x 8 x 4 + 2 x 8 = 240; 360 runs,
 ~70 A100-h at RR-02's rate (the capped runs may be slower).
 
@@ -162,7 +163,7 @@ driver) and take the seed list per class (arcs and planar/modular use different 
 grid, QH maxiter. `score.py` already reports `corner_deg` (the largest turning angle) next to `fold_deg_max`.
 
 ### 1.6 Outputs and metrics
-`paper/runs/faces/<cfg>_s<seed>/<class>/` with `score.json`: B.n metric (i) of section 0 (bn_mean / bn_max, plus
+`paper/experiments/s1_faces/runs/<cfg>/<class>/<cap>/s<seed>/` with `score.json`: B.n metric (i) of section 0 (bn_mean / bn_max, plus
 bn_rms) on one field period, 72 (phi) x 96 (theta), unweighted, coil field only; margins against the bounds (L, kappa, d_cc, d_pc); `fold_deg_max`,
 `corner_deg`; dof per coil. Table: one row per run (RR-02's `pareto.csv` columns + `hinge_phase`, `corner_deg`).
 Figure: bn_mean vs N, per-seed points, best-of-seeds line, smooth floor at the best modular run.
@@ -204,7 +205,7 @@ many faces it restricts how the face planes rotate, not how sharp the corners ar
 
 ## 2. The two QA designs, B and F (rebuilt through one pipeline)
 
-Status: **READY once the bounds files are confirmed with the user** (decided 2026-11-17; bounds changed to the paper
+Status: **READY** (bounds `gil_qa_a0p12.json` confirmed by the user 2026-11-19; drivers in `experiments/s2_designs/`) (decided 2026-11-17; bounds changed to the paper
 convention, simplified pipeline). The planar/hinged/free comparison (section 3) runs on design F's equilibrium, so it
 comes after this.
 
@@ -351,7 +352,7 @@ and (ii); dense field-line trace (traced iota and surfaces vs the equilibrium's)
   edge surfaces) is reported to the user and discussed before the agent goes on; QS gains per 2.2.7 are welcome.
 
 ### 2.5 Outputs
-Per design: `paper/runs/design{B,F}/<stage>/` (F: per rung `F60`, `F45`, `F30`); `metrics/make_metrics.py` output
+Per design: `paper/experiments/s2_designs/runs/{B,F}/<step>/` and per rung `runs/{B,F60,F45,F30}/<step>/` (s2_designs/README.md); `metrics/make_metrics.py` output
 next to the poster's `METRICS.md`; a findings note with the QS-vs-B.n trade-off table.
 
 ---
@@ -401,7 +402,7 @@ shapes. Mechanism note: `DESC2-poster/.../designE/comparison/why/WHY.md` (m = 2 
   `R = log(planar/hinged) / log(planar/free)` from the best-of-seeds values (poster on E: R = 0.89). Also report the
   plain ratios planar/hinged and hinged/free.
 - Field-line trace (`trace_lines.py`) of the best run of each arm: do the planar coils hold nested surfaces?
-- Runs in `paper/runs/compare_F/<arm>/s<k>/`; summary table in a findings note.
+- Runs in `paper/experiments/s3_compare_F/runs/<arm>/s<k>/`; summary table in a findings note.
 
 ### 3.4 Acceptance
 Every run KKT, feasible on the dense check, unlinked, rendered; >= 3 converged seeds per arm. The poster ratios are a
@@ -416,7 +417,7 @@ Status: **READY once the bounds file is confirmed with the user and the starts a
 
 Equilibrium `inputs/equilibria/jorge_vac.h5` (Jorge 2022 one-period QI, vacuum, NFP 1), 12 unique coils per half period (24 in all), bounds
 bounds `gil_jorge_L40.json` (4.2). Driver
-`paper/jorge/chain.sh` (to be cut down to the path below). Poster record: memory `paper-scope-decisions` and
+`paper/experiments/s4_jorge/` (drivers per step, README). Poster record: memory `paper-scope-decisions` and
 PORT_PLAN 9.4 (relax_vs_cap).
 
 ### 4.1 Path (decided 2026-11-17)
@@ -475,7 +476,7 @@ Common (from `chain.sh` BASE): `--vacuum --current-band 0.5 --maxiter 800 --cc-g
   `XLA_PYTHON_CLIENT_MEM_FRACTION=0.92`.
 - Planar: as above plus the rows of 4.2. Free: FourierXYZ N 8 with the phase pin and speed bounds +-0.5.
 - Trace: `trace_lines.py --ntransit 150 --offsets 0.02,0.04,...,0.20` (axis from the coils, surface fits M 16 N 16,
-  residual tolerance 5e-3), then `jorge/zoom_poincare.py --band 0.15:0.20:0.005` (600 transits) at the edge.
+  residual tolerance 5e-3), then `experiments/s4_jorge/zoom_poincare.py --band 0.15:0.20:0.005` (600 transits) at the edge.
 - Open: the objective eval grid. 25 x 25 at NFP 1 is ~2 toroidal nodes per coil; the PointwiseBn cap grid is 48 x 96
   and the dense check 96 x 113. The poster ran 25 x 25 and its dense B.n agreed; keep (moderate grids) unless the user
   prefers `--eval-mn 25,64`.
@@ -488,9 +489,10 @@ broke L by 8-56% on Jorge, so arcs are fitted to circles). Per seed with the pos
 planar and arc (`inputs/starts/jorge/`); the rest are new, copied to `inputs/starts/jorge/` and added to
 `MANIFEST.sha256`.
 
-### 4.5 Driver (to do before launch)
-Cut `jorge/chain.sh` down to: ladder -> C (tilt + 2% cap directly) per seed; planar and free per seed; trace of the
-best hinged run. Drop A3, the 4% step and the P cap ladder.
+### 4.5 Driver (written 2026-11-19)
+`paper/experiments/s4_jorge/`: `build_starts.sh`, `render.sh`, `1_ladder.sh`, `2_C.sh` (tilt + 2% cap directly),
+`3_controls.sh` (planar and free per seed, then the summary), `4_trace.sh`. The poster's A3, 4% step and P cap ladder
+are dropped (`jorge/chain.sh` removed; in git history).
 
 ### 4.6 Metrics and acceptance
 Per arm: best-of-4 mean and max B.n with the spread, margins; recovery `R = log(planar/hinged) / log(planar/free)`

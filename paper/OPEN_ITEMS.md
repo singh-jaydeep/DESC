@@ -1,3 +1,6 @@
+
+> 2026-11-19: the drivers moved to `paper/experiments/` (one folder per EXPERIMENTS.md section); `jorge/chain.sh`, `compare/run.sh` and `faces/run_sweep.sh` named below are the poster-era versions, kept in git history.
+
 # Experimental plan (open items after the port)
 
 The port (library in `desc/`, scripts in `paper/`) is complete (`PORT_SUMMARY.md`, `PORT_STATUS.md`). What

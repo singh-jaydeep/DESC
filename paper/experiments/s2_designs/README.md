@@ -1,0 +1,42 @@
+# s2_designs: the two QA designs, B and F, rebuilt through one pipeline
+
+Spec: `paper/EXPERIMENTS.md` section 2 (it governs; this folder only runs it). Status: **RUNNING** (step 1).
+Bounds for every stage: `paper/inputs/bounds/gil_qa_a0p12.json` (Gil's QA set at a = 0.12 m; confirmed with the
+user 2026-11-19).
+
+## Steps (one driver each, run from anywhere; each takes the design B or F)
+
+| step | driver | what | device | input -> output |
+|---|---|---|---|---|
+| 1 | `1_near_axis.sh D` | near-axis state continued under the paper bounds (penalties) | CPU, min | `inputs/near_axis/<state>` -> `runs/D/1_near_axis/` |
+| 2 | `2_fb12.sh D` | pyQSC -> DESC -> free boundary, basis 12, shells 2-8, repair; flatten coils | GPU | -> `runs/D/2_fb12/` (`eq_fb.h5`, `coils_flat.h5`) |
+| 3 | `3_single_stage.sh D [VARIANT] [flags]` | single stage k = 1..6 at basis 12; QS-vs-B.n variants side by side | A100 (TBD) | -> `runs/D/3_single_stage/VARIANT/` (`eq_k6.h5`, `coils_k6.h5`) |
+| 4 | `4_polish.sh D [VARIANT]` | stage-2 polish, hard bounds, best of 3 starts | GPU | -> `runs/RUNG/4_polish/{jac,ones,pert}/` |
+| 5 | `5_fb14.sh RUNG START` | final free boundary at basis 14 with the chosen polish | GPU, 1.5-2.5 h | -> `runs/RUNG/5_fb14/` |
+| 6 | `6_metrics.sh RUNG START` | metrics, figures, dense trace | GPU | -> `runs/RUNG/6_metrics/` (`METRICS.md`) |
+
+RUNG is `B`, or for F the fold-cap rung `F60` (full pipeline), then optionally `F45`, `F30` (2.2.2): a stage-2
+polish at the tighter cap from the previous rung's coils on F60's final equilibrium, e.g.
+`FOLD=45 FROM=runs/F60/4_polish/<best>/result.h5 EQ=runs/F60/5_fb14/eq_fb.h5 bash 4_polish.sh F`,
+then steps 5-6 with RUNG F45.
+
+## Where things are
+
+```
+runs/
+  B/  1_near_axis/  2_fb12/  3_single_stage/<variant>/  4_polish/<start>/  5_fb14/  6_metrics/
+  F/  1_near_axis/  2_fb12/  3_single_stage/<variant>/
+  F60/ 4_polish/<start>/  5_fb14/  6_metrics/          (F45/, F30/ the same, if run)
+LOG.md       every launch (start, end, step, exit code) plus the notes on what was chosen and why
+findings.md  the summary: per design and rung, QS L2 at 4 radii, B.n (metrics i and ii), iota, A, eps_eff, margins,
+             next to the poster's; the QS-vs-B.n trade-off taken (2.2.7)
+```
+
+Every step folder has `launch.txt` (date, commit, dirty files, exact command), `stdout.log`, and `DONE` when it
+exited 0 (a rerun skips DONE steps; delete DONE to redo). `.h5`/`.npy` are not in git; everything else is.
+
+## To-dos before the later steps
+
+- Step 3 compute: the poster's single stage at basis 12 needed an A100 40 GB (~1 h). Choose Modal or a cluster,
+  and write the submit wrapper (none exists on this branch yet).
+- Step 4, third start `pert` (starts perturbed by ~1 mm): not built yet; `jac` and `ones` run now.

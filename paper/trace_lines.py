@@ -3,8 +3,8 @@
     python paper/trace_lines.py COILS.h5 EQ.h5 OUT [--offsets 0.02,...] [--ntransit 150]
 
 Coil field only; Biot-Savart source composite Gauss-Legendre --gl (32) nodes per arc;
-integration rtol = atol = --rtol (1e-10), --nplane (160) samples per toroidal turn.
-1. Magnetic axis at phi = 0 (Z = 0 by stellarator symmetry): start at the equilibrium's
+integration rtol = atol = --rtol (1e-10), --nplane (160) samples per toroidal turn. 1.
+Magnetic axis at phi = 0 (Z = 0 by stellarator symmetry): start at the equilibrium's
    axis R, trace 40 toroidal turns, replace R by the mean R of the phi = 0 punctures;
    up to 4 times, stopping when R moves < 1e-6 m.
 2. Lines from the outboard midplane at R = R_axis + offset, Z = 0, phi = 0, for each
@@ -20,8 +20,9 @@ integration rtol = atol = --rtol (1e-10), --nplane (160) samples per toroidal tu
    Also per line: the winding-number iota and the mirror ratio (Bmax - Bmin) / (Bmax +
    Bmin) of |B| along its first 40 turns.
 Writes OUT/score.json (axis, per-line iota, residual, nested, mirror ratio, the largest
-nested offset) and OUT/lines.png. Zoomed sections: paper/jorge/zoom_poincare.py.
-Ported from the --trace-only path of coil_sandbox/1012_QI/score_trace.py (js/qa-poster).
+nested offset) and OUT/lines.png. Zoomed sections:
+paper/experiments/s4_jorge/zoom_poincare.py. Ported from the --trace-only path of
+coil_sandbox/1012_QI/score_trace.py (js/qa-poster).
 """
 
 import argparse
