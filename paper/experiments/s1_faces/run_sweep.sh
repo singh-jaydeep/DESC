@@ -15,24 +15,18 @@
 #   turning-angle cap per hinge (HingeTurningAngle) in CAP.
 # Solver (1.4): lsq-auglag-composite, section 0 defaults, --maxiter 800 (QA) / 1600 (QH). Link guard off.
 # Design matrix (1.8): arcs = seeds x caps {nocap, 90, 60, 30} deg; planar1 and modular = seeds only (nocap).
-# Seeds (1.3), folders of inputs/starts/faces/<CFG>_s<k>:
-#   QA arcs       0 5 6 7        (r/a 3.2; hinge rotation f = 0, 1/4, 1/2, 3/4)
-#   QA planar/mod 0 4 3 8        (r/a 3.2, 3.25, 3.3, 3.35; s8 is new: build_starts.sh)
-#   QH arcs       0 3 4 5 6 7 8 9    (r/a 2.5; f = 0, 1/4, 1/2, 3/4, 1/8, 3/8, 5/8, 7/8)
-#   QH planar/mod 0 1 2 10 11 12 13 14  (r/a 2.5, 2.4, 2.6 + new 2.3, 2.35, 2.45, 2.55, 2.7: build_starts.sh)
-# Each run: stage2.py, then score.py (dense check + B.n metric (i) on 96 x 72, fold_deg_max, corner_deg).
+# Seeds (1.3; perturbed shapes, decided 2026-11-19): inputs/starts/faces_pert/<CFG>_s<k>/, QA k = 0..3, QH
+#   k = 0..7, the same seeds for every class. s0 = the base circles (r/a 3.2 QA, 2.5 QH); k >= 1 = those circles
+#   with a seeded in-plane low-mode shape perturbation; every class of a seed is fitted from that seed's planar1,
+#   arcs with the seed's hinge rotation (build_starts.sh, seed.json in each folder).
+# Each run: stage2.py, then score_coils.py (dense check + B.n metric (i) on 96 x 72, fold_deg_max, corner_deg).
 # Output: runs/<CFG>/<class>/<cap>/s<seed>/ (stage2 records + score.json); table: table.py -> runs/faces.csv
 # Compute: 360 runs, ~70 A100-h at RR-02's rate; where it runs is NOT YET DECIDED (see README). This script runs
 #   one job at a time locally under the 12 GB cap; a finished run (DONE) is skipped.
 source "$(dirname "$0")/../common.sh"
 
-seeds() {  # seeds CFG CLASS
-  case $1/$2 in
-    QA/planar1 | QA/modular) echo "0 4 3 8" ;;
-    QA/*) echo "0 5 6 7" ;;
-    QH/planar1 | QH/modular) echo "0 1 2 10 11 12 13 14" ;;
-    QH/*) echo "0 3 4 5 6 7 8 9" ;;
-  esac
+seeds() {  # seeds CFG
+  [ "$1" = QA ] && echo "0 1 2 3" || echo "0 1 2 3 4 5 6 7"
 }
 
 for cfg in ${*:-QA QH}; do
@@ -44,17 +38,17 @@ for cfg in ${*:-QA QH}; do
       [[ $cls != arc* && $cap != nocap ]] && continue
       capdir=$([ "$cap" = nocap ] && echo nocap || echo turn$cap)
       x=$([ "$cap" = nocap ] && echo "" || echo "--turn-max $cap")
-      for s in $(seeds $cfg $cls); do
+      for s in $(seeds $cfg); do
         [[ -n "${SEEDS:-}" && " $SEEDS " != *" $s "* ]] && continue
-        start=$IN/starts/faces/${cfg}_s$s/$cls.h5
+        start=$IN/starts/faces_pert/${cfg}_s$s/$cls.h5
         d=$RUNS/$cfg/$cls/$capdir/s$s
         [ -f "$start" ] || { echo "=== MISSING start $start (build_starts.sh)"; continue; }
         run_step "$d" $PY paper/stage2.py --eq precise_$cfg --bounds "$BND" --start "$start" --out "$d" \
           --vacuum --current-band 0.5 --maxiter $maxiter --curv-grid linear --curv-n 300 --eval-mn 25,25 \
-          --field-n 50 --cc-gap coils --cc-sel 2.5 --cc-k 80000 $x
+          --field-n 50 --cc-gap coils --cc-sel 2.5 --cc-k 80000 $x $DRYX
         grep -E "^SOLVER|^RESULT" "$d/run.log" 2>/dev/null | cut -c1-250
         [ -f "$d/result.h5" ] && [ ! -f "$d/score.json" ] &&
-          systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 $PY "$EXP/score.py" "$d/result.h5" precise_$cfg "$BND" "$d/score.json" \
+          systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 $PY "$EXP/../score_coils.py" "$d/result.h5" precise_$cfg "$BND" "$d/score.json" \
             > "$d/score.log" 2>&1
         tail -1 "$d/score.log" 2>/dev/null | cut -c1-250
       done

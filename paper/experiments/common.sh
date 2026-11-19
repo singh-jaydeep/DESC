@@ -9,12 +9,21 @@
 #            $EXP/LOG.md       one table row per launch: start, end, step, exit code
 #        RUN_CWD=dir run_step ...  runs the command from that directory (near_axis/ scripts need their own folder).
 #        MEMMAX=8G ...             a different memory cap.
+# DRY=1 bash <driver>  build-only check of every run the driver would launch: stage2.py gets --maxiter 0 (builds
+#        the problem, prints and saves its card, problem.json, and the start's dense check, then exits), outputs go
+#        to $EXP/runs/_dry/, and no LOG.md rows are written. Then: python paper/experiments/problems.py $EXP
+#        writes $EXP/PROBLEMS.md from the cards.
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 PAPER=$REPO/paper
 IN=$PAPER/inputs
 EXP=$(cd "$(dirname "${BASH_SOURCE[1]}")" && pwd)
 RUNS=$EXP/runs
+DRYX=""
+if [ "${DRY:-0}" = 1 ]; then
+  RUNS=$EXP/runs/_dry
+  DRYX="--maxiter 0"   # appended last to every stage2.py call, so it wins
+fi
 PY=${PY:-python}
 export PYTHONPATH=$REPO
 export XLA_FLAGS=--xla_gpu_autotune_level=0
@@ -41,7 +50,7 @@ run_step() {
   (cd "${RUN_CWD:-$REPO}" && systemd-run --user --scope -q -p MemoryMax="${MEMMAX:-12G}" -p MemorySwapMax=0 \
     "$@") > "$dir/stdout.log" 2>&1
   rc=$?
-  echo "| $t0 | $(date '+%T') | ${dir#$EXP/} | $rc |" >> "$EXP/LOG.md"
+  [ "${DRY:-0}" = 1 ] || echo "| $t0 | $(date '+%T') | ${dir#$EXP/} | $rc |" >> "$EXP/LOG.md"
   echo "=== ${dir#$EXP/} end $(date '+%T') exit $rc"
   [ $rc -eq 0 ] && touch "$dir/DONE"
   return $rc
@@ -73,6 +82,7 @@ flatten() {
 manifest_add() {
   local f rel
   for f in "$@"; do
+    [[ $f == "$IN"/* ]] || continue   # only files under paper/inputs are registered
     rel=${f#$IN/}
     sed -i "\|  $rel\$|d" "$IN/MANIFEST.sha256"
     (cd "$IN" && sha256sum "$rel") >> "$IN/MANIFEST.sha256"
@@ -104,4 +114,19 @@ if r["result"]["linked"]:
 if not r["solver"]["success"]:
     print("=== did NOT converge (flagged)"); sys.exit(1)
 PY
+}
+
+# ---- seeds (rule decided 2026-11-19: perturbed shapes) ----
+# minor_radius EQ                        DESC's a of an equilibrium (.h5 or desc.examples name), printed
+# perturb_planar BASE.h5 OUT.h5 SEED AMP  the seed's coils: BASE's FourierPlanar coils with a seeded in-plane, low-mode
+#                                        shape change (../perturb_coils.py --params r_n --modes 3), largest point
+#                                        displacement AMP metres; log in OUT.log
+minor_radius() {
+  (cd "$REPO" && $PY -c "
+import sys; sys.path.insert(0, 'paper/lib'); import device; device.setup('cpu')
+from dense_check import load_equilibrium; print(float(load_equilibrium('$1').compute('a')['a']))" 2>/dev/null | tail -1)
+}
+perturb_planar() {
+  (cd "$REPO" && $PY "$PAPER/experiments/perturb_coils.py" "$1" "$2" --params r_n --modes 3 --seed "$3" \
+    --amp "$4") > "${2%.h5}.log" 2>&1
 }

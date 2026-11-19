@@ -19,6 +19,7 @@ Decided with the user 2026-11-17.
 | inner Hessian | `{"hessian": "secant", "finish_steps": 5}` (default; not revisited) |
 | variable scaling | `x_scale="jac"` (default). Basin sensitivity is handled by multistart where it matters, not by a new scaling |
 | run-to-run spread | report best-of-starts with the spread where the experiment's claim depends on it: the faces sweep and the Jorge QI stage 2 (comparison with planar). Each section states its starts |
+| seeds (decided 2026-11-19) | **perturbed shapes**, the same rule in every experiment: seed 0 (faces) / seed 1 (s3, s4) is the base circle start; every other seed is that start's FourierPlanar coils with a seeded, in-plane, low-mode shape change (`experiments/perturb_coils.py --params r_n --modes 3`: every unique coil's r_n in modes \|n\| <= 3 along one random normal direction, scaled so the largest point displacement is exactly 0.5 a), and every class of a seed (FourierXYZ, arcs) is fitted from that seed's planar coils. Faces arcs also keep their hinge rotation per seed. Reason: r/a steps of a few percent gave near-identical starts (plotted 2026-11-19; RR-02's r/a seeds reached the same coils within mm). In-plane only, because tilting or shifting coils swings neighbours into each other (d_cc 0.2 at 0.5 a) and links them at 1 a. At 0.5 a on precise_QA: unlinked, d_pc 0.92-1.03 of the bound (comparable to the arc2 starts' 0.93); 1 a cut d_pc to 0.75. Starts need only be unlinked; feasibility is reported. Figures: `experiments/*/starts_figs/` (`plot_starts.py`) |
 | bounds (decided 2026-11-17, **per configuration since 2026-11-19**) | **Gil et al., PRE 114, 025202 (2026) (`paper/AugLag_SIMSOPT.pdf`), the set Gil used for the same kind of configuration**, scaled by f = a / a_ref with the plasma's own a; kappa_MS (Gil's MSC) and force caps not used; every bound scales, d_cc included. Gil gives no single bound table: Table III is QH-only and lists *achieved* values (No. 1-3, Wiedman), Table I is a generic rough list. **QA set** (Sec. III A, p. 5: the Kaptanoglu thresholds for the Landreman-Paul QA at R0 = 1 m, A = 6, a_ref = 1/6 m): per-coil length 5.0 m (25 m per half period over 5 coils; also Gil's 4-coil Table II L20 run, 20 m over 4 coils, so the same per-coil value for 4 and 5 coils/hp), kappa 12 /m, d_cc 0.083 m (0.50 a), d_pc 0.166 m (1.0 a). **QH set** (Sec. III B, p. 9, Landreman-Paul QH at reactor scale, a_ref = 1.7 m): stated bounds d_cs >= 1.5 m (0.88 a) and kappa <= 1 /m; 160 m per half period (No. 1 and No. 3 both sit there), split evenly over the unique coils of a half period; d_cc 0.8 m (0.47 a) is No. 1's achieved value (Gil states no d_cc bound for QH; stated as such). **QI**: Gil's QI example (Stellaris, Table IV) gives only "thresholds similar to Proxima's coilset", so Jorge uses the QH set with a length exception (4.2). Files: faces sweep `faces_precise_QA.json` (QA set) and `faces_precise_QH.json` (QH set), DESC's a; designs B and F `gil_qa_a0p12.json` (QA set at a = 0.12 m, where the plasma is placed; absolute, so the plasma's later a does not move them); Jorge `gil_jorge_L40.json`. Retired: the poster's near-axis set (`fa_qa2_a0167`, `qi_jorge2022`), `rr02_precise_{QA,QH}.json` (RR-02 put the QH set on precise_QA), and the 2026-11-17 drafts `gil_a0p12_nc{4,5}.json` (QH set on the QA designs). Relative to the QH set, the QA set allows ~1.3-1.6x the length per coil (more slack for the 5-coil design) and ~18% more curvature, and asks ~6% more coil-coil and ~13% more plasma-coil clearance. **The production results are not expected to match the poster's**; the agent confirms each bounds file with the user before the first run that uses it, and discusses any major performance regression (B.n, QS, iota, nested surfaces) with the user before going on |
 | grids | moderate, what a practitioner would pick, not convergence-driven densities: curvature on `LinearGrid(N=300)` (`--curv-grid linear --curv-n 300`; misses interior |kappa| peaks by up to 0.12%, accepted); the dense check stays the judge of feasibility. Every section states its grids |
 | hinge turning-angle cap | **implemented 2026-11-17**: `HingeTurningAngle` (`desc/objectives/_piecewise_planar.py`): per hinge, the angle between the tangent arriving from one arc and the tangent leaving into the next, from the closed-form arc end tangents (transverse and polar arcs), bounded through its cosine; B rows per coil; no frozen orientation. `stage2.py --turn-max deg`, optional weighted term `single_stage.py --turn-max` (tolerance 2% of the cap). **Off by default**; an experiment uses it only after it has been discussed for that experiment (so far: the faces sweep). Always reported: `turn_deg` per coil in every arc run's logs and `result.json`, `corner_deg` in `faces/score.py` (equal to RR-02's corner_deg on its 98 arc optima to 6e-6 deg). Tests in `tests/test_piecewise_planar.py` |
@@ -107,39 +108,23 @@ hinge corners. Both configurations are in the paper.
   kappa_MS above).
 
 ### 1.3 Starts
-Rule (2026-11-17): **every class gets the same number of seeds, each from a distinct start**, even where the seeds
-are expected to reach one optimum (planar, modular). Arcs vary by hinge rotation f (r/a seeds of the arcs reached the
-same coils in RR-02: 0.06-4 mm); planar and modular, which have no hinges, vary by r/a.
+Rule (2026-11-17): **every class gets the same number of seeds, each from a distinct start**. **Changed 2026-11-19
+(user): perturbed shapes** (section 0 seeds row). `inputs/starts/faces_pert/<CFG>_s<k>/`, built by
+`experiments/s1_faces/build_starts.sh`, QA k = 0..3, QH k = 0..7, the same seeds for every class:
 
-Existing starts (`inputs/starts/faces/`): per seed the circles once, every class converted from them; arcs by chord
-fit, M 5, hinges at equal parameter intervals from s = 0 (or s = f/B), flattened to one CoilSet.
+- s0: the base circles (QA r/a 3.2, QH r/a 2.5; 4 per half period, FourierPlanar N 8), every class as before
+  (copied from `inputs/starts/faces/<CFG>_s0/`).
+- k >= 1: s0's planar1 with an in-plane low-mode shape change of 0.5 a (perturb seed k), then modular (FourierXYZ
+  N 8) and arc2-arc8 (chord fit, M 5) fitted from it.
+- Arcs: hinges at equal parameter intervals from s = f/B, f the seed's hinge rotation: QA 0, 1/4, 1/2, 3/4; QH 0, 1/4,
+  1/2, 3/4, 1/8, 3/8, 5/8, 7/8 (as RR-02's rotation seeds).
+- Each seed folder: `seed.json` (r/a, amplitude, perturb seed, hinge phase) and `score_<class>.json` (dense check
+  against `faces_precise_<CFG>.json`). Registered in `MANIFEST.sha256`.
 
-| config | seeds per class | arcs | planar1, modular | new starts needed |
-|---|---|---|---|---|
-| QA | 4 | s0 (f 0) + s5, s6, s7 (f 1/4, 1/2, 3/4), all r/a 3.2 | **decided 2026-11-19**: s0, s4, s3 (r/a 3.2, 3.25, 3.3) + one new at r/a 3.35 (replacing s1, s2: infeasible under the QA set, below) | 1 QA planar1 + modular start at r/a 3.35 (check it on the dense check first) |
-| QH | 8 | s0 (f 0) + s3-s9 (f 1/4, 1/2, 3/4, 1/8, 3/8, 5/8, 7/8), all r/a 2.5 | s0, s1, s2 (r/a 2.5, 2.4, 2.6) + 5 new | 5 QH planar1 + modular starts (proposal: r/a 2.3, 2.35, 2.45, 2.55, 2.7, each unlinked; QH has no feasible circle start at 4 coils/hp) |
-
-**QA starts against the QA set** (dense check, `faces_precise_QA.json`, 2026-11-19; margins value/bound, d_pc and
-d_cc need >= 1; L and kappa have room everywhere, L <= 0.73, kappa <= 0.82):
-
-| seed (r/a) | planar1 / modular | arc2 | arc8 |
-|---|---|---|---|
-| s1 (3.1) | FAILS d_pc 0.945 | FAILS d_pc 0.831 | FAILS d_pc 0.945 |
-| s0 (3.2) | feasible (d_pc 1.045, d_cc 1.263) | FAILS d_pc 0.926 | feasible |
-| s4 (3.25) | feasible (d_pc 1.096, d_cc 1.192) | FAILS d_pc 0.973 | feasible |
-| s3 (3.3) | feasible (d_pc 1.146, d_cc 1.120) | feasible (d_pc 1.020) | feasible |
-| s2 (3.4) | FAILS d_cc 0.977 | feasible | FAILS d_cc 0.978 |
-| s5-s7 (3.2, rotated) | - | FAILS d_pc 0.90-0.95 | feasible |
-
-So the feasible circle window is r/a ~3.2-3.35 (it was wider under RR-02's bounds), and the two-face chords cut
-inward far enough that arc2 starts below r/a 3.3 violate d_pc by 3-10%. **Decided 2026-11-19 (user)**: planar1 and
-modular on s0, s4, s3 + a new r/a 3.35 start; the arc seeds stay at r/a 3.2 (hinge rotations), with arc2 starting
-infeasible on d_pc (the AL starts from infeasible points; recorded per run, as for the 30 deg cap). Alternative: rebuild
-the arc rotations at r/a 3.3, where every class starts feasible (not taken).
-
-The builders are provenance copies (`inputs/starts/faces/build_starts.sh`, `flatten.py`) that call the poster's
-`coil_sandbox/make_start.py`; new starts are built in the poster worktree with the same script, copied in, and added to
-`MANIFEST.sha256`.
+Superseded (kept as provenance in `inputs/starts/faces/`): the r/a seeds (QA s1-s4, s8; QH s1, s2, s10-s14) and the
+rotation-only arc seeds. The 2026-11-19 dense check of the circle starts against the QA set is in
+`experiments/s1_faces/LOG.md` (the QA circle window is r/a ~3.2-3.35; QA arc2 at r/a 3.2 starts d_pc-infeasible,
+0.93).
 
 ### 1.4 Solver
 Section 0 defaults, with `--current-band 0.5 --maxiter 800` (QA) / `--maxiter 1600` (QH: 7 of RR-02's 8
@@ -382,16 +367,18 @@ shapes. Mechanism note: `DESC2-poster/.../designE/comparison/why/WHY.md` (m = 2 
   - hinged: design F's class, PiecewisePlanarArcCoil B = 2, M 5, every hinge on z = 0, fold <= 60 deg;
   - free: FourierXYZCoil N 8 with the phase pin and relative-speed bounds +-0.5.
 
-### 3.2 Starts (decided 2026-11-17: every arm cold, 4 seeds each)
-- Circles around the rebuilt plasma at 4 r/a values around 3.4 (e.g. 3.2, 3.3, 3.4, 3.5; each unlinked and inside the
-  bounds), built with the poster's `make_start --rep planar --N 8`; the free arm is fitted from the same circles
-  (`--rep xyz --N 8`).
-- Hinged arm: first try two-face arcs fitted to the same circles (`--rep arc --B 2 --M 5 --chord-angle 90`, flattened)
-  with the hinges snapped to z = 0 (`stage2.py --fix-hinge-z 0` snaps them itself and prints the largest move and the
-  START verdict); check feasibility and linking at the start. If the snap breaks feasibility
-  (as it did on precise_QA), build z = 0 lens starts instead (`make_z0_start.py`, which must first be made runnable;
-  provenance copy in `inputs/starts/F/`), one per seed.
-- New starts are copied into `inputs/starts/compare_F_rebuilt/` and added to `MANIFEST.sha256`.
+### 3.2 Starts (decided 2026-11-17: every arm cold, 4 seeds each; seed rule changed 2026-11-19: perturbed shapes)
+- Seed 1: circles around the rebuilt plasma at r/a 3.4 (poster `make_start --nc 5 --rep planar --N 8`). Seeds 2-4:
+  seed 1's circles with an in-plane low-mode shape change of 0.5 a (section 0 seeds row). The free arm is fitted from
+  each seed's planar coils (`--rep xyz --N 8`).
+- Hinged arm: two-face arcs fitted to each seed's planar coils with **both hinges on z = 0**, at each coil's z = 0
+  crossings (`experiments/z0_hinges.py` -> `make_start --rep arc --B 2 --M 5 --hinge-s`, flattened), so
+  `stage2.py --fix-hinge-z 0` moves them by ~0 (decided 2026-11-19, Claude, on a prototype on the poster's F: arcs
+  fitted inboard-outboard had hinges up to 12 cm off z = 0 and the snap broke d_pc to 0.68; the z = 0-crossing
+  arcs start at d_pc 1.31 with curvature 1.38 of the bound from the M 5 fit; `s3_compare_F/LOG.md`). The z = 0
+  lens builder (`make_z0_start.py`) is not needed.
+- Built by `experiments/s3_compare_F/build_starts.sh` into `inputs/starts/compare_F_rebuilt/` and added to
+  `MANIFEST.sha256`.
 - **Design point** (reported separately, not an arm): design F's own coils on this equilibrium (co-optimized with the
   plasma, so not a cold start).
 
@@ -482,12 +469,12 @@ Common (from `chain.sh` BASE): `--vacuum --current-band 0.5 --maxiter 800 --cc-g
   prefers `--eval-mn 25,64`.
 
 ### 4.4 Starts
-4 seeds per arm at r/a 3.4, 3.5, 3.6, 3.7 (3.6 is the poster's; each start unlinked, its margins logged; lens starts
-broke L by 8-56% on Jorge, so arcs are fitted to circles). Per seed with the poster's `make_start`: circles
-`--eq jorge_vac.h5 --nc 12 --r-over-a R --rep planar --N 8 --vacuum --bounds gil_jorge_L40.json`; arcs `--from-coils
-... --rep arc --B 2 --M 5 --chord-angle 90`, flattened; free `--from-coils ... --rep xyz --N 8`. Existing: r/a 3.6
-planar and arc (`inputs/starts/jorge/`); the rest are new, copied to `inputs/starts/jorge/` and added to
-`MANIFEST.sha256`.
+4 seeds per arm (seed rule changed 2026-11-19: perturbed shapes). Seed 1 = the poster's r/a 3.6 start
+(`J_planar_r3.6.h5`, `J_arc90.h5`), so the poster's R0 lineage is seed 1. Seeds 2-4: seed 1's circles with an
+in-plane low-mode shape change of 0.5 a (section 0 seeds row); hinged = two-face arcs fitted to them (`--rep arc --B 2
+--M 5 --chord-angle 90`, flattened; lens starts broke L by 8-56% on Jorge, so arcs are fitted); free = FourierXYZ N 8
+fitted to them. Each start unlinked, its margins logged (`score_<arm>.json`). Built by
+`experiments/s4_jorge/build_starts.sh` into `inputs/starts/jorge/s<k>/`, added to `MANIFEST.sha256`.
 
 ### 4.5 Driver (written 2026-11-19)
 `paper/experiments/s4_jorge/`: `build_starts.sh`, `render.sh`, `1_ladder.sh`, `2_C.sh` (tilt + 2% cap directly),

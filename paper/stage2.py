@@ -313,11 +313,12 @@ if arc:
 jcs = a.jac_chunk
 eM, eN = (int(v) for v in a.eval_mn.split(","))
 field_grid = coil_source_grid(cs0, N=a.field_n)
+eval_grid = LinearGrid(M=eM, N=eN, NFP=eq.NFP, sym=eq.sym)
 obj = ObjectiveFunction(
     QuadraticFlux(
         eq,
         field=cs0,
-        eval_grid=LinearGrid(M=eM, N=eN, NFP=eq.NFP, sym=eq.sym),
+        eval_grid=eval_grid,
         field_grid=field_grid,
         vacuum=a.vacuum,
         bs_chunk_size=10,
@@ -325,11 +326,35 @@ obj = ObjectiveFunction(
     ),
     deriv_mode="blocked",
 )
-cons = [FixSumCoilCurrent(cs0)]
+# the problem card: every term, its bound (physical units), grid and size; printed after
+# the build (PROBLEM lines) and saved to problem.json
+card = [
+    dict(
+        term="objective QuadraticFlux (weight 1)",
+        what="area-weighted B.n on rho = 1, normalized by B R0 a; "
+        + ("coil field only" if a.vacuum else "coils + plasma (virtual casing)"),
+        grid=f"LinearGrid(M={eM}, N={eN}, NFP={eq.NFP}, sym={eq.sym})",
+        nodes=eval_grid.num_nodes,
+        source=(
+            f"composite GL 24 per arc ({field_grid.num_nodes} nodes per coil)"
+            if arc
+            else f"LinearGrid(N={a.field_n}) ({field_grid.num_nodes} nodes per coil)"
+        ),
+    )
+]
+
+
+def term(c, name, bound, grid=""):
+    """Record a constraint on the card and return it."""
+    card.append(dict(term=name, bound=bound, grid=grid, obj=c))
+    return c
+
+
+cons = [term(FixSumCoilCurrent(cs0), "sum of coil currents", "fixed at the start")]
 info = dict(kind=kind, field_grid=field_grid.num_nodes)
 if isinstance(coils[0], FourierPlanarCoil):  # scaling the normal is an exact gauge
     pins = [{"normal": np.array([np.argmax(np.abs(c.normal))])} for c in coils]
-    cons.append(FixParameters(cs0, pins))
+    cons.append(term(FixParameters(cs0, pins), "gauge", "largest normal comp. fixed"))
     info["gauge"] = "largest normal component pinned"
 if xyz:  # s -> s + c is a gauge: pin the n = +-1 coefficient most aligned with it
 
@@ -355,19 +380,29 @@ if xyz:  # s -> s + c is a gauge: pin the n = +-1 coefficient most aligned with 
             key=lambda ki: abs(t[ki[0]][ki[1]]),
         )
         pins.append({k: np.array([i])})
-    cons.append(FixParameters(cs0, pins))
+    cons.append(term(FixParameters(cs0, pins), "gauge", "phase (one n = 1 coef.)"))
     st_ = a.speed_tol
     cons.append(
-        CoilArclengthResidual(
-            cs0, relative=True, bounds=(-st_, st_), grid=LinearGrid(N=100)
+        term(
+            CoilArclengthResidual(
+                cs0, relative=True, bounds=(-st_, st_), grid=LinearGrid(N=100)
+            ),
+            "relative speed (CoilArclengthResidual)",
+            f"|speed / mean - 1| <= {st_}",
+            "LinearGrid(N=100)",
         )
     )
     a.speed_ratio = 1 + st_
     info["gauge"] = f"phase pinned, relative speed within +-{st_}"
 if P["L"] is not None:
+    lg = coil_quad_grid(cs0)
     cons.append(
-        CoilLength(
-            cs0, bounds=(0, P["L"]), grid=coil_quad_grid(cs0), jac_chunk_size=jcs
+        term(
+            CoilLength(cs0, bounds=(0, P["L"]), grid=lg, jac_chunk_size=jcs),
+            "coil length",
+            f"<= {P['L']:.6g} m",
+            ("composite GL 24 per arc" if arc else "LinearGrid(N=400)")
+            + f" ({lg.num_nodes} nodes)",
         )
     )
 if P["kappa"] is not None:
@@ -376,7 +411,19 @@ if P["kappa"] is not None:
         if a.curv_grid == "arc"
         else LinearGrid(N=a.curv_n)
     )
-    cons.append(CoilCurvature(cs0, bounds=(0, P["kappa"]), grid=cg, jac_chunk_size=jcs))
+    cons.append(
+        term(
+            CoilCurvature(cs0, bounds=(0, P["kappa"]), grid=cg, jac_chunk_size=jcs),
+            "|curvature|",
+            f"<= {P['kappa']:.6g} /m",
+            (
+                f"{a.curv_n} nodes per arc"
+                if a.curv_grid == "arc"
+                else f"LinearGrid(N={a.curv_n})"
+            )
+            + f" ({cg.num_nodes} nodes)",
+        )
+    )
     info["curvature_nodes"] = cg.num_nodes
 
 # distances
@@ -418,6 +465,22 @@ else:
         max_active_rows=a.pc_k,
         jac_chunk_size=jcs,
     )
+term(
+    cc,
+    "coil-coil distance (CoilSetDistanceRows, top-k node pairs)",
+    f">= {P['dcc']:.6g} m",
+    f"--cc-gap {a.cc_gap}, rows within {a.cc_sel} d_cc, k = {a.cc_k}",
+)
+term(
+    pc,
+    "plasma-coil distance ("
+    + ("PlasmaCoilSetMinDistance, hard minimum" if a.pc_mode == "min" else "top-k rows")
+    + ")",
+    f">= {P['dpc']:.6g} m",
+    f"plasma LinearGrid(M={pM}, N={pN}) {a.pc_plasma_sym} surface "
+    f"({pc_plasma.num_nodes} nodes) x {pc_grid.num_nodes} coil nodes"
+    + (f", rows within {a.pc_sel} d_pc, k = {a.pc_k}" if a.pc_mode == "rows" else ""),
+)
 cons += [cc, pc]
 if a.exp_pair_rows:
     from experimental import PairClosestRows
@@ -428,39 +491,85 @@ if a.exp_pair_rows:
 
 # piecewise-planar constraints
 if a.fix_hinge_z is not None:
-    cons.append(FixHingeHeight(cs0, height=a.fix_hinge_z))
+    cons.append(
+        term(
+            FixHingeHeight(cs0, height=a.fix_hinge_z),
+            "hinge height",
+            f"z = {a.fix_hinge_z}",
+        )
+    )
     info["joint_plane"] = f"every hinge at z = {a.fix_hinge_z}"
 if a.horizontal_hinges:
-    cons.append(HingeLevel(cs0))
+    cons.append(term(HingeLevel(cs0), "hinges level per coil", "equal heights"))
     info["joint_plane"] = "hinges level per coil, heights free"
 if a.hinge_zmax_rel is not None:
-    cons.append(HingeMidHeightRelative(cs0, eq, a.hinge_zmax_rel))
+    cons.append(
+        term(
+            HingeMidHeightRelative(cs0, eq, a.hinge_zmax_rel),
+            "hinge mid-height vs axis",
+            f"|z_mid - z_axis| <= {a.hinge_zmax_rel} m",
+        )
+    )
 if a.hinge_tilt_max is not None:
     st = float(np.sin(np.radians(a.hinge_tilt_max)))
-    cons.append(HingeTilt(cs0, bounds=(-st, st)))
+    cons.append(
+        term(
+            HingeTilt(cs0, bounds=(-st, st)), "chord tilt", f"<= {a.hinge_tilt_max} deg"
+        )
+    )
 if a.polar_rmin is not None:
-    cons.append(PolarArcRadius(cs0, bounds=(a.polar_rmin, np.inf)))
+    cons.append(
+        term(
+            PolarArcRadius(cs0, bounds=(a.polar_rmin, np.inf)),
+            "polar radius",
+            f">= {a.polar_rmin} m",
+        )
+    )
 if a.fold_max is not None:
     cmin = float(np.cos(np.radians(a.fold_max)))
-    cons.append(ArcFold(cs0, bounds=(cmin, np.inf), sides=sides))
+    cons.append(
+        term(
+            ArcFold(cs0, bounds=(cmin, np.inf), sides=sides),
+            "fold (ArcFold)",
+            f"<= {a.fold_max} deg",
+            "sides from " + (a.fold_sides_from or "the start"),
+        )
+    )
 if a.turn_max is not None:
     cmin = float(np.cos(np.radians(a.turn_max)))
-    cons.append(HingeTurningAngle(cs0, bounds=(cmin, np.inf)))
+    cons.append(
+        term(
+            HingeTurningAngle(cs0, bounds=(cmin, np.inf)),
+            "turning angle at hinges",
+            f"<= {a.turn_max} deg",
+        )
+    )
 if arc:
     info["fold_sides"] = sides.tolist()
 if a.current_band is not None:
     f = a.current_band
-    cons.append(CoilCurrentBand(cs0, bounds=(1 - f, 1 + f)))
+    cons.append(
+        term(
+            CoilCurrentBand(cs0, bounds=(1 - f, 1 + f)),
+            "current band",
+            f"I / <I> in [{1 - f:g}, {1 + f:g}]",
+        )
+    )
 if a.bn_max is not None:
     bM, bN = (int(v) for v in a.bn_max_grid.split(","))
     cons.append(
-        PointwiseBn(
-            eq,
-            cs0,
-            LinearGrid(M=bM, N=bN, NFP=eq.NFP, sym=eq.sym),
-            field_grid=field_grid,
-            bounds=(-a.bn_max, a.bn_max),
-            jac_chunk_size=jcs,
+        term(
+            PointwiseBn(
+                eq,
+                cs0,
+                LinearGrid(M=bM, N=bN, NFP=eq.NFP, sym=eq.sym),
+                field_grid=field_grid,
+                bounds=(-a.bn_max, a.bn_max),
+                jac_chunk_size=jcs,
+            ),
+            "pointwise |B.n| / |B| (PointwiseBn)",
+            f"<= {a.bn_max}",
+            f"LinearGrid(M={bM}, N={bN}, NFP={eq.NFP}, sym={eq.sym})",
         )
     )
 cons = tuple(cons)
@@ -507,6 +616,38 @@ info.update(
     pc_nodes=pc_grid.num_nodes,
 )
 print(f"INFO {info}", flush=True)
+for t in card[1:]:
+    c = t.pop("obj")
+    if not c.built:
+        c.build(verbose=0)
+    t["rows"] = (
+        int(getattr(c, "num_row_ids", c.dim_f)) if not c.linear else int(c.dim_f)
+    )
+    t["kind"] = "linear (eliminated)" if c.linear else "nonlinear (AL)"
+    if hasattr(c, "active_row_count"):
+        t["rows"] = (
+            f"{t['rows']} candidates, {c.active_row_count(params0)} active at start"
+        )
+if arc:
+    card.append(
+        dict(
+            term="frozen arc frame (rotmat, shift, arc_ref)",
+            bound="fixed (Optimizer adds FixParameters)",
+            kind="linear (eliminated)",
+        )
+    )
+card.append(
+    dict(
+        term="solver lsq-auglag-composite",
+        what=f"gtol {a.gtol}, ctol {a.ctol}, ftol = xtol = 0, maxiter {a.maxiter} "
+        f"(inner, total), options {a.options}, jac_chunk {jcs}",
+    )
+)
+for t in card:
+    print(
+        "PROBLEM " + " | ".join(f"{k} {v}" for k, v in t.items() if v not in ("", None))
+    )
+json.dump(card, open(os.path.join(a.out, "problem.json"), "w"), indent=1, default=str)
 
 tree = D.surface_tree(eq)
 

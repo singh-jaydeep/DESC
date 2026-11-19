@@ -10,7 +10,7 @@ exception). Shared settings of every run: `common_jorge.sh`.
 
 | file | what | output |
 |---|---|---|
-| `build_starts.sh` | 4 seeds (r/a 3.4, 3.5, 3.6, 3.7) x {planar, hinged, free}; seed 3 = the poster's r/a 3.6 starts | `inputs/starts/jorge/s<k>/` |
+| `build_starts.sh` | 4 seeds x {planar, hinged, free}: s1 = the poster's r/a 3.6 starts, s2-s4 in-plane 0.5 a perturbations | `inputs/starts/jorge/s<k>/` |
 | `render.sh starts` | 3D renders of the starts against the bounds: **show the user, confirm the bounds by eye** | `runs/renders/starts.html` |
 | `1_ladder.sh` | hinged: level hinges, fold cap 10 -> 20 -> 30 -> 45 -> 60 per seed (F60 = R0) | `runs/hinged/s<k>/F10..F60/` |
 | `render.sh R0` | renders of R0: second bounds-by-eye check, before going on | `runs/renders/R0.html` |

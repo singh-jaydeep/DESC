@@ -11,9 +11,11 @@ source "$(dirname "$0")/../common.sh"
 source "$(dirname "$0")/common_jorge.sh"
 for k in $SEEDLIST; do
   R0=$RUNS/hinged/s$k/F60/result.h5
+  SIDES="--fold-sides-from $RUNS/hinged/s$k/F10/result.json"
+  if [ "${DRY:-0}" = 1 ]; then R0=$ST/s$k/hinged.h5; SIDES=""; fi   # dry: built on the seed start
   [ -f "$R0" ] || { echo "=== seed $k: no R0 (run 1_ladder.sh)"; continue; }
   d=$RUNS/hinged/s$k/C
   run_step "$d" $PY paper/stage2.py $BASE --start "$R0" --hinge-tilt-max 20 --hinge-zmax-rel 0.025 --fold-max 60 \
-    --fold-sides-from "$RUNS/hinged/s$k/F10/result.json" --bn-max 0.02 --bn-max-grid 48,96 --jac-chunk 16 --out "$d"
-  check_result "$d"
+    $SIDES --bn-max 0.02 --bn-max-grid 48,96 --jac-chunk 16 --out "$d" $DRYX
+  [ "${DRY:-0}" = 1 ] || check_result "$d"
 done

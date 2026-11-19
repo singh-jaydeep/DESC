@@ -39,4 +39,4 @@ exited 0 (a rerun skips DONE steps; delete DONE to redo). `.h5`/`.npy` are not i
 
 - Step 3 compute: the poster's single stage at basis 12 needed an A100 40 GB (~1 h). Choose Modal or a cluster,
   and write the submit wrapper (none exists on this branch yet).
-- Step 4, third start `pert` (starts perturbed by ~1 mm): not built yet; `jac` and `ones` run now.
+- Step 4: three starts `jac`, `ones`, `pert` (1 mm perturbation, `../perturb_coils.py`).

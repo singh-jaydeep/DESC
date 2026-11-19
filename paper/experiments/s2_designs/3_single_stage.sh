@@ -24,11 +24,11 @@ case $D in
   F) X="--iota-min 0.36 --fold-max 60" ;;
   *) echo "design B or F"; exit 1 ;;
 esac
-IN2=$RUNS/$D/2_fb12
+IN2=${FROM_FB:-$RUNS/$D/2_fb12}   # FROM_FB=dir: another eq_fb.h5 + coils_flat.h5 (e.g. a prototype with DRY=1)
 OUT=$RUNS/$D/3_single_stage/$V
 run_step "$OUT" $PY paper/single_stage.py --eq "$IN2/eq_fb.h5" --start "$IN2/coils_flat.h5" \
   --bounds "$IN/bounds/gil_qa_a0p12.json" --out "$OUT" \
   --fix-hinge-z 0 --current-band 0.5 --A-min 6.6 --A-max 7.6 $X \
   --qs-rho 0.25,0.5,0.75,1.0 --tau-bn 5e-4 --tau-qs-rel 0.15 \
   --coil-grid-n 300 --cc-rows 40000 --pc-rows 32000 --rows-select 1.6 --plasma-mn 40,40 \
-  --kmin 1 --kmax 6 --maxiter 50 --repair-steps "$@"
+  --kmin 1 --kmax 6 --maxiter 50 --repair-steps "$@" $([ "${DRY:-0}" = 1 ] && echo --dry)

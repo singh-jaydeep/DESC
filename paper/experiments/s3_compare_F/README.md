@@ -10,7 +10,7 @@ Claim: how much of the free coils' B.n the hinged coils recover against planar c
 
 | file | what |
 |---|---|
-| `build_starts.sh` | 4 cold seeds (r/a 3.2, 3.3, 3.4, 3.5) per arm on F60's equilibrium -> `inputs/starts/compare_F_rebuilt/s<k>/{planar,free,hinged}.h5` |
+| `build_starts.sh` | 4 cold seeds per arm on F60's equilibrium (s1 circles r/a 3.4; s2-s4 in-plane 0.5 a perturbations of them) -> `inputs/starts/compare_F_rebuilt/s<k>/{planar,free,hinged}.h5` |
 | `run.sh` | stage 2 for each arm and seed (identical settings apart from the coil class), then `../arm_summary.py` |
 | `trace.sh` | field-line trace of each arm's best run |
 | `LOG.md`, `findings.md` | launches and decisions; the result |
@@ -26,7 +26,8 @@ runs/summary.json
 
 ## Open before launch
 
-- Hinged starts: the arcs' hinges are snapped to z = 0 by `stage2.py --fix-hinge-z 0`; if the snap breaks
-  feasibility (it did on precise_QA), z = 0 lens starts are needed and `make_z0_start.py` must first be made runnable.
+- Hinged starts: built with both hinges on z = 0 (each coil's z = 0 crossings, `../z0_hinges.py`), so the
+  `--fix-hinge-z 0` snap moves nothing; on the poster's F they start on curvature (1.38 of the bound, the M 5 fit
+  of a tilted circle split unevenly) rather than d_pc (LOG.md). No lens builder needed.
 - Trace offsets (not in the spec): proposal 0.01-0.15 m outboard from the axis.
 - Design point (F60's own coils on this equilibrium): reported from s2, not run here.

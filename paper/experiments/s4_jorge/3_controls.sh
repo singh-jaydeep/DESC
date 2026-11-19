@@ -18,9 +18,9 @@ for arm in ${*:-planar free}; do
     d=$RUNS/$arm/s$k
     # the planar --pc-plasma-mn and --row-n come after BASE, so they override it
     run_step "$d" $PY paper/stage2.py $BASE --start "$ST/s$k/$arm.h5" $X \
-      $([ "$arm" = planar ] && echo "--row-n 384") --out "$d"
-    check_result "$d"
+      $([ "$arm" = planar ] && echo "--row-n 384") --out "$d" $DRYX
+    [ "${DRY:-0}" = 1 ] || check_result "$d"
   done
 done
-$PY "$EXP/../arm_summary.py" "$RUNS/summary.json" planar="$RUNS/planar/s*" hinged="$RUNS/hinged/s*/C" \
+[ "${DRY:-0}" = 1 ] || $PY "$EXP/../arm_summary.py" "$RUNS/summary.json" planar="$RUNS/planar/s*" hinged="$RUNS/hinged/s*/C" \
   free="$RUNS/free/s*"

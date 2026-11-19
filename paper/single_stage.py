@@ -415,9 +415,30 @@ print(f"BOUNDS {P}\nANCHORS {A}", flush=True)
 p0 = physics(eq)
 m0, line0 = coil_check(cs, eq)
 print(f"START physics {p0}\nSTART coils   {line0}", flush=True)
+rows_info = {}  # the distance rows as built on the start: gap, nodes, active rows
+for t in terms(eq, cs, A):
+    if type(t).__name__ in ("CoilSetDistanceRows", "PlasmaCoilSetDistanceRows"):
+        t.build(verbose=0)
+        gap = float(np.max(t._constants["gap"]))
+        act = t.active_row_count(*[th.params_dict for th in t.things])
+        bound = P["dcc"] if type(t).__name__ == "CoilSetDistanceRows" else P["dpc"]
+        rows_info[type(t).__name__] = dict(
+            gap_m=gap,
+            gap_over_bound=gap / bound,
+            nodes_per_coil=int(t._n_nodes),
+            active_at_start=int(act),
+            slots=int(t._max_active_rows),
+        )
+        print(
+            f"ROWS {type(t).__name__}: gap {1e3 * gap:.2f} mm "
+            f"({100 * gap / bound:.1f}% of the bound), {t._n_nodes} nodes/coil, "
+            f"active {act} of {t._max_active_rows} slots at the start",
+            flush=True,
+        )
 if rec is None:
     rec = dict(settings=vars(a), bounds=P, anchors=A, start=dict(physics=p0, coils=m0))
     rec["steps"], rec["repairs"] = [], []
+rec["rows"] = rows_info
 if a.dry:
     obj = O.ObjectiveFunction(tuple(terms(eq, cs, A)))
     obj.build(verbose=0)

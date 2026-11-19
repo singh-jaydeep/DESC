@@ -14,7 +14,8 @@ for k in $SEEDLIST; do
   start=$ST/s$k/hinged.h5; sides=""
   for f in 10 20 30 45 60; do
     d=$RUNS/hinged/s$k/F$f
-    run_step "$d" $PY paper/stage2.py $BASE --start "$start" $LEVEL --fold-max $f $sides --out "$d"
+    run_step "$d" $PY paper/stage2.py $BASE --start "$start" $LEVEL --fold-max $f $sides --out "$d" $DRYX
+    [ "${DRY:-0}" = 1 ] && continue   # dry: every rung is built from the seed start, sides from the start
     check_result "$d"; [ $? -ge 2 ] && { echo "=== seed $k stopped at F$f"; continue 2; }
     start=$d/result.h5
     sides="--fold-sides-from $RUNS/hinged/s$k/F10/result.json"

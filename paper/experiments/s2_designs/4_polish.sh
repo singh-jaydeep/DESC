@@ -12,8 +12,9 @@
 # Three starts (each its own folder):
 #   jac    x_scale "jac" (the default)
 #   ones   --options '{"x_scale": 1.0}'           (8a: the two basins were chosen by x_scale)
-#   pert   the start's hinge/face parameters perturbed by ~1 mm: NOT YET BUILT (see README to-dos); until then
-#          the third start is skipped
+#   pert   x_scale "jac" from the start perturbed by 1 mm (../perturb_coils.py --amp 1e-3 --seed 1
+#          --keep-hinge-z: every shape parameter along one seeded random direction, hinges kept on z = 0),
+#          written to runs/<RUNG>/4_polish/pert/start_pert.h5
 # Input:  runs/<D>/3_single_stage/<SS_VARIANT>/{eq_k6.h5, coils_k6.h5}
 # Output: runs/<D|F60|F45|F30>/4_polish/{jac,ones,pert}/ (stage2.py records: cmd.txt, run.log, outer.json,
 #         result.h5, result.json)
@@ -30,8 +31,13 @@ START=${FROM:-$SS/coils_k6.h5}
 BASE="--eq $EQ --start $START --bounds $IN/bounds/gil_qa_a0p12.json --vacuum --fix-hinge-z 0 $X
 --current-band 0.5 --maxiter 800 --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000"
 OUT=$RUNS/$RUNG/4_polish
-run_step "$OUT/jac" $PY paper/stage2.py $BASE --out "$OUT/jac"
-run_step "$OUT/ones" $PY paper/stage2.py $BASE --options '{"x_scale": 1.0}' --out "$OUT/ones"
+run_step "$OUT/jac" $PY paper/stage2.py $BASE --out "$OUT/jac" $DRYX
+run_step "$OUT/ones" $PY paper/stage2.py $BASE --options '{"x_scale": 1.0}' --out "$OUT/ones" $DRYX
+mkdir -p "$OUT/pert"
+[ -f "$OUT/pert/start_pert.h5" ] || (cd "$REPO" && $PY "$EXP/../perturb_coils.py" "$START" "$OUT/pert/start_pert.h5" \
+  --amp 1e-3 --seed 1 --keep-hinge-z | tee "$OUT/pert/perturb.log")
+run_step "$OUT/pert" $PY paper/stage2.py ${BASE/--start $START/--start $OUT/pert/start_pert.h5} --out "$OUT/pert" $DRYX
+[ "${DRY:-0}" = 1 ] && exit 0
 $PY - "$OUT" <<'PY'
 import glob, json, os, sys
 print(f"{'start':6s} {'success':8s} {'bn_mean':>10s} {'bn_max':>10s} {'linked':6s} margins (value/bound)")
