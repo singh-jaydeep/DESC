@@ -23,6 +23,8 @@ Rules (from the user; also in memory):
   iota, nested surfaces) to the user before going on.
 - Keep it simple: the simplest variant that passes a gate (e.g. first-order near axis), complexity only on evidence.
 - Commit the code before a Modal launch (the image ships the working tree; `meta.json` records the commit).
+- Commit run records (`runs/`) and `inputs/` with `git commit --no-verify`: the whitespace hooks would edit them;
+  code and docs go through the hooks.
 
 ## Board
 
@@ -30,7 +32,7 @@ Updated 2026-11-20. Run order (EXPERIMENTS.md): s2 -> s3 and s4 -> s1 -> optiona
 
 | section | status | done | next action | blocked on |
 |---|---|---|---|---|
-| `s2_designs/` (designs B, F) | **ready for step 1** | drivers 1-6; dry builds of steps 3-4 on the poster's F (`PROBLEMS.md`, `LOG.md`); decided: bounds `gil_qa_a0p12.json`, first-order near axis first, single stage `--pc-gap 0.002` | step 1 (first-order near axis, CPU, minutes) for B and F, then step 2 (fb12) and the **gate** report (EXPERIMENTS.md 2.1) | the user's go for step 1 |
+| `s2_designs/` (designs B, F) | **step 1 done; step 2 queued** | drivers 1-6; dry builds of steps 3-4 on the poster's F; decided: bounds `gil_qa_a0p12.json`, first-order near axis first, single stage `--pc-gap 0.002`; **step 1 (first order) for B and F, 2026-11-20**: iota on target, field fit as the poster's reference, coil bounds active, maxiter 600 reached (`LOG.md`) | step 2 (fb12, GPU) for B then F, queued 2026-11-20 behind the s1 QH dry builds; then the **gate** report to the user (EXPERIMENTS.md 2.1) | - (heavier compute, step 3 on Modal, goes to the next agent) |
 | `s3_compare_F/` (planar / hinged / free on F) | set up | drivers; starts prototyped on the poster's F: hinges at the z = 0 crossings (`LOG.md`); trace offsets decided | after s2's F60: `build_starts.sh`, `DRY=1 run.sh`, launch | s2 (F60's final equilibrium) |
 | `s4_jorge/` (Jorge QI) | seeds built, dry-built | drivers; perturbed seeds s1-s4 (`starts_figs/`); 32/32 dry builds on the new seeds clean, all unlinked, cc slots <= 10,836 of 30,000 (`PROBLEMS.md`); eval grid 25 x 25 kept | **the user looks at `runs/renders/starts.html`** (rendered 2026-11-20; local only) and confirms the bounds by eye (4.2); then the ladder (`1_ladder.sh`), `render.sh R0` after it | the user's bounds-by-eye check |
 | `s1_faces/` (faces sweep) | seeds built | perturbed seeds (`starts_figs/`), QA dry builds 64/64 (`PROBLEMS.md`); watch QH s4/s7 (d_pc 0.51/0.37 at the start) | QH dry builds (queued 2026-11-20 after s4's); then `s1_QA` (120 jobs) on Modal | the user's go (~70 A100-h in all) |
