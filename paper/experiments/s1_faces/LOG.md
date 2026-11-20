@@ -19,3 +19,11 @@ Rows are appended by `common.sh`; notes in between by hand.
 planar1 and modular agree to every digit (modular is fitted to the same circles). All unlinked, as 1.3 requires; the
 QH starts are infeasible as expected (no feasible circle start at 4 coils/hp on QH: d_cc and d_pc trade against each
 other as r/a moves). Added to inputs/MANIFEST.sha256.
+
+**2026-11-19/20, perturbed seeds built** (`build_starts.sh`, `inputs/starts/faces_pert/`, AMP_REL 0.5; figures
+`starts_figs/QA_seeds.png`, `QH_seeds.png`). 108 starts (QA 4 seeds, QH 8 seeds, 9 classes), **none linked**.
+Ranges (value / bound): L 0.67-0.72; kappa 0.16-2.88 (the arc2 fits wiggle: two M 5 faces on a smooth loop, 0.79
+already on the unperturbed QA circle); d_cc 0.56-1.98; d_pc 0.37-1.06. QA: d_pc 0.86-1.05 (arc2 lowest). QH: every
+start inside d_pc, as the unperturbed circles already are (s0 d_pc 0.86, d_cc 0.70); deepest s7 (d_pc 0.37) and s4
+(0.51). The AL starts from infeasible points; watch QH s4/s7 in the first runs.
+Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS.md`.
