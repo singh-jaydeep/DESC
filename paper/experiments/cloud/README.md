@@ -27,3 +27,10 @@ files, GPU, every attempt). Each step folder's `launch.txt` says `where modal:<g
 A job of a later step needs the earlier steps' outputs: the image ships each section's `runs/` (not `runs/_dry/`)
 and the wrapper copies it onto the Volume first without overwriting, so run step 2 locally, commit nothing more, and
 submit step 3: it finds `runs/<D>/2_fb12/`.
+
+## Smoke test (2026-11-20)
+
+`modal run --detach paper/experiments/cloud/app.py --jobs smoke_dry` at commit 1a9f8aa95: image built (~5 min, first
+time only), job on an A100-SXM4-40GB, 1.5 min, `DONE`. `harvest.py s1_faces` copied the step back
+(`runs/_dry/QA/arc4/turn60/s1/`, `launch.txt`: `where modal:NVIDIA A100-SXM4-40GB`), every `.h5` readable. The cloud
+build's start check equals the laptop's to every printed digit (bn 1.2056e-01, d_cc 1.4135, d_pc 1.0253).
