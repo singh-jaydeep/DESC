@@ -96,7 +96,7 @@ Where a bound differs between these runs, its values are listed in run order.
 
 ## Card 6
 
-Runs: `QA/arc4/turn30/s0`, `QA/arc4/turn30/s1`, `QA/arc4/turn30/s2`, `QA/arc4/turn30/s3`
+Runs: `QA/arc4/turn30/s0`, `QA/arc4/turn30/s1`, `QA/arc4/turn30/s2`, `QA/arc4/turn30/s3`, `QA/arc4/turn60/s1`
 
 Where a bound differs between these runs, its values are listed in run order.
 
@@ -108,7 +108,7 @@ Where a bound differs between these runs, its values are listed in run order.
 | |curvature| | <= 11.6429 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
 | coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0855456 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 3873024 candidates, 3979 active at start | nonlinear (AL) |
 | plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.171091 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 516 coil nodes | 16 | nonlinear (AL) |
-| turning angle at hinges | <= 30.0 deg |  | 16 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg / <= 60.0 deg |  | 16 | nonlinear (AL) |
 | current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
 | frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
 | solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
@@ -298,6 +298,302 @@ Where a bound differs between these runs, its values are listed in run order.
 | current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
 | solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
 
+## Card 17
+
+Runs: `QH/arc2/nocap/s0`, `QH/arc2/nocap/s1`, `QH/arc2/nocap/s2`, `QH/arc2/nocap/s3`, `QH/arc2/nocap/s4`, `QH/arc2/nocap/s5`, `QH/arc2/nocap/s6`, `QH/arc2/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (48 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (48 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 26615808 candidates, 39054 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 514 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 18
+
+Runs: `QH/arc2/turn30/s0`, `QH/arc2/turn30/s1`, `QH/arc2/turn30/s2`, `QH/arc2/turn30/s3`, `QH/arc2/turn30/s4`, `QH/arc2/turn30/s5`, `QH/arc2/turn30/s6`, `QH/arc2/turn30/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (48 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (48 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 26615808 candidates, 39054 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 514 coil nodes | 32 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg |  | 8 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 19
+
+Runs: `QH/arc3/nocap/s0`, `QH/arc3/nocap/s1`, `QH/arc3/nocap/s2`, `QH/arc3/nocap/s3`, `QH/arc3/nocap/s4`, `QH/arc3/nocap/s5`, `QH/arc3/nocap/s6`, `QH/arc3/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (72 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (72 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 7144200 candidates, 9556 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 514 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 20
+
+Runs: `QH/arc3/turn30/s0`, `QH/arc3/turn30/s1`, `QH/arc3/turn30/s2`, `QH/arc3/turn30/s3`, `QH/arc3/turn30/s4`, `QH/arc3/turn30/s5`, `QH/arc3/turn30/s6`, `QH/arc3/turn30/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (72 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (72 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 7144200 candidates, 9556 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 514 coil nodes | 32 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg |  | 12 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 21
+
+Runs: `QH/arc4/nocap/s0`, `QH/arc4/nocap/s1`, `QH/arc4/nocap/s2`, `QH/arc4/nocap/s3`, `QH/arc4/nocap/s4`, `QH/arc4/nocap/s5`, `QH/arc4/nocap/s6`, `QH/arc4/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (96 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (96 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 5484672 candidates, 7422 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 516 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 22
+
+Runs: `QH/arc4/turn30/s0`, `QH/arc4/turn30/s1`, `QH/arc4/turn30/s2`, `QH/arc4/turn30/s3`, `QH/arc4/turn30/s4`, `QH/arc4/turn30/s5`, `QH/arc4/turn30/s6`, `QH/arc4/turn30/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (96 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (96 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 5484672 candidates, 7422 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 516 coil nodes | 32 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg |  | 16 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 23
+
+Runs: `QH/arc5/nocap/s0`, `QH/arc5/nocap/s1`, `QH/arc5/nocap/s2`, `QH/arc5/nocap/s3`, `QH/arc5/nocap/s4`, `QH/arc5/nocap/s5`, `QH/arc5/nocap/s6`, `QH/arc5/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (120 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (120 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4500000 candidates, 6105 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 515 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 24
+
+Runs: `QH/arc5/turn30/s0`, `QH/arc5/turn30/s1`, `QH/arc5/turn30/s2`, `QH/arc5/turn30/s3`, `QH/arc5/turn30/s4`, `QH/arc5/turn30/s5`, `QH/arc5/turn30/s6`, `QH/arc5/turn30/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (120 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (120 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4500000 candidates, 6105 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 515 coil nodes | 32 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg |  | 20 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 25
+
+Runs: `QH/arc6/nocap/s0`, `QH/arc6/nocap/s1`, `QH/arc6/nocap/s2`, `QH/arc6/nocap/s3`, `QH/arc6/nocap/s4`, `QH/arc6/nocap/s5`, `QH/arc6/nocap/s6`, `QH/arc6/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (144 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (144 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4147200 candidates, 5653 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 516 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 26
+
+Runs: `QH/arc6/turn30/s0`, `QH/arc6/turn30/s1`, `QH/arc6/turn30/s2`, `QH/arc6/turn30/s3`, `QH/arc6/turn30/s4`, `QH/arc6/turn30/s5`, `QH/arc6/turn30/s6`, `QH/arc6/turn30/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (144 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (144 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4147200 candidates, 5653 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 516 coil nodes | 32 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg |  | 24 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 27
+
+Runs: `QH/arc7/nocap/s0`, `QH/arc7/nocap/s1`, `QH/arc7/nocap/s2`, `QH/arc7/nocap/s3`, `QH/arc7/nocap/s4`, `QH/arc7/nocap/s5`, `QH/arc7/nocap/s6`, `QH/arc7/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (168 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (168 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4078368 candidates, 5524 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 518 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 28
+
+Runs: `QH/arc7/turn30/s0`, `QH/arc7/turn30/s1`, `QH/arc7/turn30/s2`, `QH/arc7/turn30/s3`, `QH/arc7/turn30/s4`, `QH/arc7/turn30/s5`, `QH/arc7/turn30/s6`, `QH/arc7/turn30/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (168 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (168 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4078368 candidates, 5524 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 518 coil nodes | 32 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg |  | 28 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 29
+
+Runs: `QH/arc8/nocap/s0`, `QH/arc8/nocap/s1`, `QH/arc8/nocap/s2`, `QH/arc8/nocap/s3`, `QH/arc8/nocap/s4`, `QH/arc8/nocap/s5`, `QH/arc8/nocap/s6`, `QH/arc8/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (192 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (192 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4147200 candidates, 5623 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 520 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 30
+
+Runs: `QH/arc8/turn30/s0`, `QH/arc8/turn30/s1`, `QH/arc8/turn30/s2`, `QH/arc8/turn30/s3`, `QH/arc8/turn30/s4`, `QH/arc8/turn30/s5`, `QH/arc8/turn30/s6`, `QH/arc8/turn30/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source composite GL 24 per arc (192 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| coil length | <= 2.92551 m | composite GL 24 per arc (192 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 4147200 candidates, 5623 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 520 coil nodes | 32 | nonlinear (AL) |
+| turning angle at hinges | <= 30.0 deg |  | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| frozen arc frame (rotmat, shift, arc_ref) | fixed (Optimizer adds FixParameters) |  |  | linear (eliminated) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 31
+
+Runs: `QH/modular/nocap/s0`, `QH/modular/nocap/s1`, `QH/modular/nocap/s2`, `QH/modular/nocap/s3`, `QH/modular/nocap/s4`, `QH/modular/nocap/s5`, `QH/modular/nocap/s6`, `QH/modular/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source LinearGrid(N=50) (101 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| gauge | phase (one n = 1 coef.) |  | 4 | linear (eliminated) |
+| relative speed (CoilArclengthResidual) | |speed / mean - 1| <= 0.5 | LinearGrid(N=100) | 804 | nonlinear (AL) |
+| coil length | <= 2.92551 m | LinearGrid(N=400) (801 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 3775752 candidates, 5132 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 513 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
+## Card 32
+
+Runs: `QH/planar1/nocap/s0`, `QH/planar1/nocap/s1`, `QH/planar1/nocap/s2`, `QH/planar1/nocap/s3`, `QH/planar1/nocap/s4`, `QH/planar1/nocap/s5`, `QH/planar1/nocap/s6`, `QH/planar1/nocap/s7`
+
+Where a bound differs between these runs, its values are listed in run order.
+
+| term | bound / what | grid | size | kind |
+|---|---|---|---|---|
+| objective QuadraticFlux (weight 1) | area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | LinearGrid(M=25, N=25, NFP=4, sym=True); source LinearGrid(N=50) (101 nodes per coil) | 1326 nodes |  |
+| sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
+| gauge | largest normal comp. fixed |  | 4 | linear (eliminated) |
+| coil length | <= 2.92551 m | LinearGrid(N=400) (801 nodes) | 4 | nonlinear (AL) |
+| |curvature| | <= 13.6728 /m | LinearGrid(N=300) (601 nodes) | 2404 | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0585102 m | --cc-gap coils, rows within 2.5 d_cc, k = 80000 | 3775752 candidates, 5132 active at start | nonlinear (AL) |
+| plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.109707 m | plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 513 coil nodes | 32 | nonlinear (AL) |
+| current band | I / <I> in [0.5, 1.5] |  | 4 | nonlinear (AL) |
+| solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
+
 ## Starts (dense check at the start; margins value / bound)
 
 | run | coil-coil rows | start |
@@ -326,6 +622,7 @@ Where a bound differs between these runs, its values are listed in run order.
 | `QA/arc4/turn30/s1` | 5875776 candidates, 6096 active at start | bn 1.2056e-01 max 2.657e-01  L 0.6779  kappa 0.3036  dcc 1.4135  dpc 1.0253  linked 0 -> FEASIBLE |
 | `QA/arc4/turn30/s2` | 6843456 candidates, 6050 active at start | bn 1.1922e-01 max 2.578e-01  L 0.6930  kappa 0.3569  dcc 1.3195  dpc 0.9980  linked 0 -> FAILS dpc |
 | `QA/arc4/turn30/s3` | 5645376 candidates, 3091 active at start | bn 1.1711e-01 max 2.593e-01  L 0.6855  kappa 0.3097  dcc 1.9496  dpc 0.9300  linked 0 -> FAILS dpc |
+| `QA/arc4/turn60/s1` | 5875776 candidates, 6096 active at start | bn 1.2056e-01 max 2.657e-01  L 0.6779  kappa 0.3036  dcc 1.4135  dpc 1.0253  linked 0 -> FEASIBLE |
 | `QA/arc5/nocap/s0` | 3240000 candidates, 3331 active at start | bn 1.1912e-01 max 2.540e-01  L 0.6702  kappa 0.1975  dcc 1.2661  dpc 1.0452  linked 0 -> FEASIBLE |
 | `QA/arc5/nocap/s1` | 4536900 candidates, 4902 active at start | bn 1.2057e-01 max 2.658e-01  L 0.6779  kappa 0.2929  dcc 1.4083  dpc 1.0280  linked 0 -> FEASIBLE |
 | `QA/arc5/nocap/s2` | 5475600 candidates, 5029 active at start | bn 1.1921e-01 max 2.578e-01  L 0.6929  kappa 0.3320  dcc 1.3271  dpc 0.9925  linked 0 -> FAILS dpc |
@@ -366,3 +663,131 @@ Where a bound differs between these runs, its values are listed in run order.
 | `QA/planar1/nocap/s1` | 3261636 candidates, 3489 active at start | bn 1.2057e-01 max 2.657e-01  L 0.6779  kappa 0.2242  dcc 1.4054  dpc 1.0304  linked 0 -> FEASIBLE |
 | `QA/planar1/nocap/s2` | 3709476 candidates, 3433 active at start | bn 1.1922e-01 max 2.578e-01  L 0.6930  kappa 0.2432  dcc 1.3255  dpc 0.9945  linked 0 -> FAILS dpc |
 | `QA/planar1/nocap/s3` | 3617604 candidates, 1963 active at start | bn 1.1713e-01 max 2.594e-01  L 0.6856  kappa 0.2189  dcc 1.9521  dpc 0.9233  linked 0 -> FAILS dpc |
+| `QH/arc2/nocap/s0` | 26615808 candidates, 39054 active at start | bn 1.2012e-01 max 2.839e-01  L 0.6830  kappa 1.1870  dcc 0.5641  dpc 0.8165  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/nocap/s1` | 47941632 candidates, 54814 active at start | bn 1.2225e-01 max 3.157e-01  L 0.6954  kappa 2.2440  dcc 0.8419  dpc 0.6621  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/nocap/s2` | 72577152 candidates, 74649 active at start | bn 1.1921e-01 max 2.914e-01  L 0.7067  kappa 2.8822  dcc 0.7551  dpc 0.7001  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/nocap/s3` | 53747712 candidates, 58024 active at start | bn 1.1887e-01 max 3.068e-01  L 0.7024  kappa 2.4286  dcc 1.4528  dpc 0.5923  linked 0 -> FAILS kappa,dpc |
+| `QH/arc2/nocap/s4` | 47239200 candidates, 35531 active at start | bn 1.1987e-01 max 3.644e-01  L 0.7008  kappa 2.6574  dcc 1.3779  dpc 0.4280  linked 0 -> FAILS kappa,dpc |
+| `QH/arc2/nocap/s5` | 67187232 candidates, 46573 active at start | bn 1.1700e-01 max 3.093e-01  L 0.7135  kappa 2.4282  dcc 0.9976  dpc 0.6022  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/nocap/s6` | 74322432 candidates, 96869 active at start | bn 1.1908e-01 max 3.359e-01  L 0.7209  kappa 2.8014  dcc 1.0210  dpc 0.5565  linked 0 -> FAILS kappa,dpc |
+| `QH/arc2/nocap/s7` | 67465728 candidates, 108882 active at start | bn 1.1767e-01 max 4.609e-01  L 0.6944  kappa 2.6875  dcc 0.8050  dpc 0.3978  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/turn30/s0` | 26615808 candidates, 39054 active at start | bn 1.2012e-01 max 2.839e-01  L 0.6830  kappa 1.1870  dcc 0.5641  dpc 0.8165  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/turn30/s1` | 47941632 candidates, 54814 active at start | bn 1.2225e-01 max 3.157e-01  L 0.6954  kappa 2.2440  dcc 0.8419  dpc 0.6621  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/turn30/s2` | 72577152 candidates, 74649 active at start | bn 1.1921e-01 max 2.914e-01  L 0.7067  kappa 2.8822  dcc 0.7551  dpc 0.7001  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/turn30/s3` | 53747712 candidates, 58024 active at start | bn 1.1887e-01 max 3.068e-01  L 0.7024  kappa 2.4286  dcc 1.4528  dpc 0.5923  linked 0 -> FAILS kappa,dpc |
+| `QH/arc2/turn30/s4` | 47239200 candidates, 35531 active at start | bn 1.1987e-01 max 3.644e-01  L 0.7008  kappa 2.6574  dcc 1.3779  dpc 0.4280  linked 0 -> FAILS kappa,dpc |
+| `QH/arc2/turn30/s5` | 67187232 candidates, 46573 active at start | bn 1.1700e-01 max 3.093e-01  L 0.7135  kappa 2.4282  dcc 0.9976  dpc 0.6022  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc2/turn30/s6` | 74322432 candidates, 96869 active at start | bn 1.1908e-01 max 3.359e-01  L 0.7209  kappa 2.8014  dcc 1.0210  dpc 0.5565  linked 0 -> FAILS kappa,dpc |
+| `QH/arc2/turn30/s7` | 67465728 candidates, 108882 active at start | bn 1.1767e-01 max 4.609e-01  L 0.6944  kappa 2.6875  dcc 0.8050  dpc 0.3978  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc3/nocap/s0` | 7144200 candidates, 9556 active at start | bn 1.1975e-01 max 2.838e-01  L 0.6677  kappa 0.3725  dcc 0.7090  dpc 0.8462  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/nocap/s1` | 9963648 candidates, 13317 active at start | bn 1.2159e-01 max 3.186e-01  L 0.6779  kappa 0.5863  dcc 0.8426  dpc 0.7470  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/nocap/s2` | 15635232 candidates, 20896 active at start | bn 1.2085e-01 max 2.947e-01  L 0.6991  kappa 0.9192  dcc 0.9118  dpc 0.7584  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/nocap/s3` | 16796808 candidates, 14338 active at start | bn 1.1912e-01 max 3.058e-01  L 0.6900  kappa 0.6883  dcc 1.5404  dpc 0.7061  linked 0 -> FAILS dpc |
+| `QH/arc3/nocap/s4` | 22257792 candidates, 19336 active at start | bn 1.1800e-01 max 3.405e-01  L 0.6917  kappa 1.1591  dcc 0.9825  dpc 0.5235  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc3/nocap/s5` | 12400200 candidates, 15420 active at start | bn 1.1773e-01 max 3.201e-01  L 0.6928  kappa 0.7097  dcc 0.9089  dpc 0.6837  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/nocap/s6` | 18727200 candidates, 23210 active at start | bn 1.2051e-01 max 3.310e-01  L 0.6893  kappa 0.8587  dcc 1.1430  dpc 0.6169  linked 0 -> FAILS dpc |
+| `QH/arc3/nocap/s7` | 21307392 candidates, 23352 active at start | bn 1.1860e-01 max 4.797e-01  L 0.6717  kappa 1.2109  dcc 0.7012  dpc 0.3721  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc3/turn30/s0` | 7144200 candidates, 9556 active at start | bn 1.1975e-01 max 2.838e-01  L 0.6677  kappa 0.3725  dcc 0.7090  dpc 0.8462  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/turn30/s1` | 9963648 candidates, 13317 active at start | bn 1.2159e-01 max 3.186e-01  L 0.6779  kappa 0.5863  dcc 0.8426  dpc 0.7470  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/turn30/s2` | 15635232 candidates, 20896 active at start | bn 1.2085e-01 max 2.947e-01  L 0.6991  kappa 0.9192  dcc 0.9118  dpc 0.7584  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/turn30/s3` | 16796808 candidates, 14338 active at start | bn 1.1912e-01 max 3.058e-01  L 0.6900  kappa 0.6883  dcc 1.5404  dpc 0.7061  linked 0 -> FAILS dpc |
+| `QH/arc3/turn30/s4` | 22257792 candidates, 19336 active at start | bn 1.1800e-01 max 3.405e-01  L 0.6917  kappa 1.1591  dcc 0.9825  dpc 0.5235  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc3/turn30/s5` | 12400200 candidates, 15420 active at start | bn 1.1773e-01 max 3.201e-01  L 0.6928  kappa 0.7097  dcc 0.9089  dpc 0.6837  linked 0 -> FAILS dcc,dpc |
+| `QH/arc3/turn30/s6` | 18727200 candidates, 23210 active at start | bn 1.2051e-01 max 3.310e-01  L 0.6893  kappa 0.8587  dcc 1.1430  dpc 0.6169  linked 0 -> FAILS dpc |
+| `QH/arc3/turn30/s7` | 21307392 candidates, 23352 active at start | bn 1.1860e-01 max 4.797e-01  L 0.6717  kappa 1.2109  dcc 0.7012  dpc 0.3721  linked 0 -> FAILS kappa,dcc,dpc |
+| `QH/arc4/nocap/s0` | 5484672 candidates, 7422 active at start | bn 1.1979e-01 max 2.839e-01  L 0.6676  kappa 0.3130  dcc 0.6989  dpc 0.8638  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/nocap/s1` | 9539712 candidates, 12777 active at start | bn 1.2157e-01 max 3.196e-01  L 0.6777  kappa 0.5076  dcc 0.8178  dpc 0.7373  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/nocap/s2` | 11520000 candidates, 14722 active at start | bn 1.2085e-01 max 2.934e-01  L 0.6989  kappa 0.6132  dcc 0.9040  dpc 0.7530  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/nocap/s3` | 8921088 candidates, 8417 active at start | bn 1.1917e-01 max 3.063e-01  L 0.6890  kappa 0.5157  dcc 1.5468  dpc 0.6872  linked 0 -> FAILS dpc |
+| `QH/arc4/nocap/s4` | 14193792 candidates, 13174 active at start | bn 1.1803e-01 max 3.447e-01  L 0.6894  kappa 0.7138  dcc 1.0276  dpc 0.5151  linked 0 -> FAILS dpc |
+| `QH/arc4/nocap/s5` | 8520192 candidates, 10400 active at start | bn 1.1773e-01 max 3.203e-01  L 0.6925  kappa 0.4982  dcc 0.9209  dpc 0.6916  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/nocap/s6` | 11985408 candidates, 14624 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6876  kappa 0.6070  dcc 1.1326  dpc 0.6168  linked 0 -> FAILS dpc |
+| `QH/arc4/nocap/s7` | 9539712 candidates, 11249 active at start | bn 1.1863e-01 max 4.821e-01  L 0.6711  kappa 0.6872  dcc 0.6857  dpc 0.3672  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/turn30/s0` | 5484672 candidates, 7422 active at start | bn 1.1979e-01 max 2.839e-01  L 0.6676  kappa 0.3130  dcc 0.6989  dpc 0.8638  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/turn30/s1` | 9539712 candidates, 12777 active at start | bn 1.2157e-01 max 3.196e-01  L 0.6777  kappa 0.5076  dcc 0.8178  dpc 0.7373  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/turn30/s2` | 11520000 candidates, 14722 active at start | bn 1.2085e-01 max 2.934e-01  L 0.6989  kappa 0.6132  dcc 0.9040  dpc 0.7530  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/turn30/s3` | 8921088 candidates, 8417 active at start | bn 1.1917e-01 max 3.063e-01  L 0.6890  kappa 0.5157  dcc 1.5468  dpc 0.6872  linked 0 -> FAILS dpc |
+| `QH/arc4/turn30/s4` | 14193792 candidates, 13174 active at start | bn 1.1803e-01 max 3.447e-01  L 0.6894  kappa 0.7138  dcc 1.0276  dpc 0.5151  linked 0 -> FAILS dpc |
+| `QH/arc4/turn30/s5` | 8520192 candidates, 10400 active at start | bn 1.1773e-01 max 3.203e-01  L 0.6925  kappa 0.4982  dcc 0.9209  dpc 0.6916  linked 0 -> FAILS dcc,dpc |
+| `QH/arc4/turn30/s6` | 11985408 candidates, 14624 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6876  kappa 0.6070  dcc 1.1326  dpc 0.6168  linked 0 -> FAILS dpc |
+| `QH/arc4/turn30/s7` | 9539712 candidates, 11249 active at start | bn 1.1863e-01 max 4.821e-01  L 0.6711  kappa 0.6872  dcc 0.6857  dpc 0.3672  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/nocap/s0` | 4500000 candidates, 6105 active at start | bn 1.1980e-01 max 2.839e-01  L 0.6676  kappa 0.2975  dcc 0.7072  dpc 0.8580  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/nocap/s1` | 7144200 candidates, 9692 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4901  dcc 0.8202  dpc 0.7343  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/nocap/s2` | 9073800 candidates, 11082 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.5676  dcc 0.9032  dpc 0.7549  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/nocap/s3` | 7840800 candidates, 7673 active at start | bn 1.1918e-01 max 3.063e-01  L 0.6890  kappa 0.4716  dcc 1.5470  dpc 0.6939  linked 0 -> FAILS dpc |
+| `QH/arc5/nocap/s4` | 8080200 candidates, 7388 active at start | bn 1.1803e-01 max 3.434e-01  L 0.6891  kappa 0.5783  dcc 1.0282  dpc 0.5142  linked 0 -> FAILS dpc |
+| `QH/arc5/nocap/s5` | 7840800 candidates, 9766 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6924  kappa 0.4933  dcc 0.9230  dpc 0.6930  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/nocap/s6` | 7840800 candidates, 9347 active at start | bn 1.2046e-01 max 3.307e-01  L 0.6875  kappa 0.5196  dcc 1.1361  dpc 0.6153  linked 0 -> FAILS dpc |
+| `QH/arc5/nocap/s7` | 9073800 candidates, 10486 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.6094  dcc 0.6708  dpc 0.3661  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/turn30/s0` | 4500000 candidates, 6105 active at start | bn 1.1980e-01 max 2.839e-01  L 0.6676  kappa 0.2975  dcc 0.7072  dpc 0.8580  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/turn30/s1` | 7144200 candidates, 9692 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4901  dcc 0.8202  dpc 0.7343  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/turn30/s2` | 9073800 candidates, 11082 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.5676  dcc 0.9032  dpc 0.7549  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/turn30/s3` | 7840800 candidates, 7673 active at start | bn 1.1918e-01 max 3.063e-01  L 0.6890  kappa 0.4716  dcc 1.5470  dpc 0.6939  linked 0 -> FAILS dpc |
+| `QH/arc5/turn30/s4` | 8080200 candidates, 7388 active at start | bn 1.1803e-01 max 3.434e-01  L 0.6891  kappa 0.5783  dcc 1.0282  dpc 0.5142  linked 0 -> FAILS dpc |
+| `QH/arc5/turn30/s5` | 7840800 candidates, 9766 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6924  kappa 0.4933  dcc 0.9230  dpc 0.6930  linked 0 -> FAILS dcc,dpc |
+| `QH/arc5/turn30/s6` | 7840800 candidates, 9347 active at start | bn 1.2046e-01 max 3.307e-01  L 0.6875  kappa 0.5196  dcc 1.1361  dpc 0.6153  linked 0 -> FAILS dpc |
+| `QH/arc5/turn30/s7` | 9073800 candidates, 10486 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.6094  dcc 0.6708  dpc 0.3661  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/nocap/s0` | 4147200 candidates, 5653 active at start | bn 1.1980e-01 max 2.839e-01  L 0.6676  kappa 0.2909  dcc 0.7045  dpc 0.8603  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/nocap/s1` | 5725728 candidates, 7565 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4678  dcc 0.8203  dpc 0.7330  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/nocap/s2` | 7558272 candidates, 9393 active at start | bn 1.2084e-01 max 2.932e-01  L 0.6988  kappa 0.4978  dcc 0.9012  dpc 0.7563  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/nocap/s3` | 6566688 candidates, 6478 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.4513  dcc 1.5462  dpc 0.6971  linked 0 -> FAILS dpc |
+| `QH/arc6/nocap/s4` | 8128512 candidates, 7326 active at start | bn 1.1802e-01 max 3.437e-01  L 0.6891  kappa 0.5473  dcc 1.0274  dpc 0.5154  linked 0 -> FAILS dpc |
+| `QH/arc6/nocap/s5` | 7280928 candidates, 9028 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6924  kappa 0.4633  dcc 0.9222  dpc 0.6933  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/nocap/s6` | 7840800 candidates, 9608 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.4909  dcc 1.1374  dpc 0.6162  linked 0 -> FAILS dpc |
+| `QH/arc6/nocap/s7` | 7008768 candidates, 8133 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.5739  dcc 0.6763  dpc 0.3659  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/turn30/s0` | 4147200 candidates, 5653 active at start | bn 1.1980e-01 max 2.839e-01  L 0.6676  kappa 0.2909  dcc 0.7045  dpc 0.8603  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/turn30/s1` | 5725728 candidates, 7565 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4678  dcc 0.8203  dpc 0.7330  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/turn30/s2` | 7558272 candidates, 9393 active at start | bn 1.2084e-01 max 2.932e-01  L 0.6988  kappa 0.4978  dcc 0.9012  dpc 0.7563  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/turn30/s3` | 6566688 candidates, 6478 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.4513  dcc 1.5462  dpc 0.6971  linked 0 -> FAILS dpc |
+| `QH/arc6/turn30/s4` | 8128512 candidates, 7326 active at start | bn 1.1802e-01 max 3.437e-01  L 0.6891  kappa 0.5473  dcc 1.0274  dpc 0.5154  linked 0 -> FAILS dpc |
+| `QH/arc6/turn30/s5` | 7280928 candidates, 9028 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6924  kappa 0.4633  dcc 0.9222  dpc 0.6933  linked 0 -> FAILS dcc,dpc |
+| `QH/arc6/turn30/s6` | 7840800 candidates, 9608 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.4909  dcc 1.1374  dpc 0.6162  linked 0 -> FAILS dpc |
+| `QH/arc6/turn30/s7` | 7008768 candidates, 8133 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.5739  dcc 0.6763  dpc 0.3659  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/nocap/s0` | 4078368 candidates, 5524 active at start | bn 1.1980e-01 max 2.839e-01  L 0.6676  kappa 0.2875  dcc 0.7057  dpc 0.8598  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/nocap/s1` | 5644800 candidates, 7482 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4480  dcc 0.8227  dpc 0.7324  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/nocap/s2` | 7144200 candidates, 8883 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.5096  dcc 0.9009  dpc 0.7552  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/nocap/s3` | 6523272 candidates, 6420 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.4314  dcc 1.5453  dpc 0.6968  linked 0 -> FAILS dpc |
+| `QH/arc7/nocap/s4` | 7465248 candidates, 6721 active at start | bn 1.1802e-01 max 3.438e-01  L 0.6891  kappa 0.5388  dcc 1.0226  dpc 0.5143  linked 0 -> FAILS dpc |
+| `QH/arc7/nocap/s5` | 7144200 candidates, 8952 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6925  kappa 0.4499  dcc 0.9216  dpc 0.6933  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/nocap/s6` | 7465248 candidates, 9177 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.4773  dcc 1.1388  dpc 0.6154  linked 0 -> FAILS dpc |
+| `QH/arc7/nocap/s7` | 6830208 candidates, 7895 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.5336  dcc 0.6767  dpc 0.3661  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/turn30/s0` | 4078368 candidates, 5524 active at start | bn 1.1980e-01 max 2.839e-01  L 0.6676  kappa 0.2875  dcc 0.7057  dpc 0.8598  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/turn30/s1` | 5644800 candidates, 7482 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4480  dcc 0.8227  dpc 0.7324  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/turn30/s2` | 7144200 candidates, 8883 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.5096  dcc 0.9009  dpc 0.7552  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/turn30/s3` | 6523272 candidates, 6420 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.4314  dcc 1.5453  dpc 0.6968  linked 0 -> FAILS dpc |
+| `QH/arc7/turn30/s4` | 7465248 candidates, 6721 active at start | bn 1.1802e-01 max 3.438e-01  L 0.6891  kappa 0.5388  dcc 1.0226  dpc 0.5143  linked 0 -> FAILS dpc |
+| `QH/arc7/turn30/s5` | 7144200 candidates, 8952 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6925  kappa 0.4499  dcc 0.9216  dpc 0.6933  linked 0 -> FAILS dcc,dpc |
+| `QH/arc7/turn30/s6` | 7465248 candidates, 9177 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.4773  dcc 1.1388  dpc 0.6154  linked 0 -> FAILS dpc |
+| `QH/arc7/turn30/s7` | 6830208 candidates, 7895 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.5336  dcc 0.6767  dpc 0.3661  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/nocap/s0` | 4147200 candidates, 5623 active at start | bn 1.1980e-01 max 2.838e-01  L 0.6676  kappa 0.2854  dcc 0.7063  dpc 0.8592  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/nocap/s1` | 5971968 candidates, 7922 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4318  dcc 0.8219  dpc 0.7322  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/nocap/s2` | 6653952 candidates, 8251 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.5023  dcc 0.9011  dpc 0.7563  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/nocap/s3` | 6653952 candidates, 6589 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.4286  dcc 1.5449  dpc 0.6956  linked 0 -> FAILS dpc |
+| `QH/arc8/nocap/s4` | 7008768 candidates, 6338 active at start | bn 1.1802e-01 max 3.438e-01  L 0.6891  kappa 0.5165  dcc 1.0232  dpc 0.5147  linked 0 -> FAILS dpc |
+| `QH/arc8/nocap/s5` | 7008768 candidates, 8752 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6925  kappa 0.4258  dcc 0.9205  dpc 0.6931  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/nocap/s6` | 7008768 candidates, 8576 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.4720  dcc 1.1387  dpc 0.6157  linked 0 -> FAILS dpc |
+| `QH/arc8/nocap/s7` | 6308352 candidates, 7224 active at start | bn 1.1866e-01 max 4.825e-01  L 0.6711  kappa 0.5351  dcc 0.6802  dpc 0.3664  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/turn30/s0` | 4147200 candidates, 5623 active at start | bn 1.1980e-01 max 2.838e-01  L 0.6676  kappa 0.2854  dcc 0.7063  dpc 0.8592  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/turn30/s1` | 5971968 candidates, 7922 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.4318  dcc 0.8219  dpc 0.7322  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/turn30/s2` | 6653952 candidates, 8251 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.5023  dcc 0.9011  dpc 0.7563  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/turn30/s3` | 6653952 candidates, 6589 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.4286  dcc 1.5449  dpc 0.6956  linked 0 -> FAILS dpc |
+| `QH/arc8/turn30/s4` | 7008768 candidates, 6338 active at start | bn 1.1802e-01 max 3.438e-01  L 0.6891  kappa 0.5165  dcc 1.0232  dpc 0.5147  linked 0 -> FAILS dpc |
+| `QH/arc8/turn30/s5` | 7008768 candidates, 8752 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6925  kappa 0.4258  dcc 0.9205  dpc 0.6931  linked 0 -> FAILS dcc,dpc |
+| `QH/arc8/turn30/s6` | 7008768 candidates, 8576 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.4720  dcc 1.1387  dpc 0.6157  linked 0 -> FAILS dpc |
+| `QH/arc8/turn30/s7` | 6308352 candidates, 7224 active at start | bn 1.1866e-01 max 4.825e-01  L 0.6711  kappa 0.5351  dcc 0.6802  dpc 0.3664  linked 0 -> FAILS dcc,dpc |
+| `QH/modular/nocap/s0` | 3775752 candidates, 5132 active at start | bn 1.1980e-01 max 2.838e-01  L 0.6676  kappa 0.2353  dcc 0.7045  dpc 0.8598  linked 0 -> FAILS dcc,dpc |
+| `QH/modular/nocap/s1` | 4755528 candidates, 6282 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.3693  dcc 0.8218  dpc 0.7335  linked 0 -> FAILS dcc,dpc |
+| `QH/modular/nocap/s2` | 5604552 candidates, 6908 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.4013  dcc 0.9016  dpc 0.7558  linked 0 -> FAILS dcc,dpc |
+| `QH/modular/nocap/s3` | 5445000 candidates, 5445 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.3566  dcc 1.5453  dpc 0.6959  linked 0 -> FAILS dpc |
+| `QH/modular/nocap/s4` | 5287752 candidates, 4778 active at start | bn 1.1802e-01 max 3.438e-01  L 0.6892  kappa 0.4167  dcc 1.0242  dpc 0.5147  linked 0 -> FAILS dpc |
+| `QH/modular/nocap/s5` | 5604552 candidates, 6991 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6925  kappa 0.3603  dcc 0.9207  dpc 0.6927  linked 0 -> FAILS dcc,dpc |
+| `QH/modular/nocap/s6` | 5604552 candidates, 6880 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.3916  dcc 1.1383  dpc 0.6155  linked 0 -> FAILS dpc |
+| `QH/modular/nocap/s7` | 5287752 candidates, 6048 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.4178  dcc 0.6779  dpc 0.3666  linked 0 -> FAILS dcc,dpc |
+| `QH/planar1/nocap/s0` | 3775752 candidates, 5132 active at start | bn 1.1980e-01 max 2.838e-01  L 0.6676  kappa 0.2353  dcc 0.7045  dpc 0.8598  linked 0 -> FAILS dcc,dpc |
+| `QH/planar1/nocap/s1` | 4829832 candidates, 6397 active at start | bn 1.2157e-01 max 3.197e-01  L 0.6777  kappa 0.3693  dcc 0.8218  dpc 0.7335  linked 0 -> FAILS dcc,dpc |
+| `QH/planar1/nocap/s2` | 5685192 candidates, 7029 active at start | bn 1.2085e-01 max 2.932e-01  L 0.6988  kappa 0.4013  dcc 0.9016  dpc 0.7558  linked 0 -> FAILS dcc,dpc |
+| `QH/planar1/nocap/s3` | 5445000 candidates, 5445 active at start | bn 1.1919e-01 max 3.063e-01  L 0.6890  kappa 0.3566  dcc 1.5453  dpc 0.6959  linked 0 -> FAILS dpc |
+| `QH/planar1/nocap/s4` | 5287752 candidates, 4778 active at start | bn 1.1802e-01 max 3.438e-01  L 0.6892  kappa 0.4167  dcc 1.0242  dpc 0.5147  linked 0 -> FAILS dpc |
+| `QH/planar1/nocap/s5` | 5604552 candidates, 6991 active at start | bn 1.1772e-01 max 3.201e-01  L 0.6925  kappa 0.3603  dcc 0.9207  dpc 0.6927  linked 0 -> FAILS dcc,dpc |
+| `QH/planar1/nocap/s6` | 5604552 candidates, 6880 active at start | bn 1.2048e-01 max 3.307e-01  L 0.6875  kappa 0.3916  dcc 1.1383  dpc 0.6155  linked 0 -> FAILS dpc |
+| `QH/planar1/nocap/s7` | 5366088 candidates, 6131 active at start | bn 1.1865e-01 max 4.825e-01  L 0.6711  kappa 0.4178  dcc 0.6779  dpc 0.3666  linked 0 -> FAILS dcc,dpc |
