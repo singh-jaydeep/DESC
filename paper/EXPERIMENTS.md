@@ -1,5 +1,7 @@
 # Production experiments of the piecewise-planar coil paper
 
+**Status of every experiment: `experiments/README.md` (the board).** This file is the spec: settings and decisions.
+
 One section per experiment, all in the same fields, so that (a) the paper's methods text can be written from the
 **Problem** and **Solver** fields and (b) the experiment agent can run each section as written. Sections are
 discussed with the user before they are marked READY; nothing is launched from a section that is not READY.
@@ -38,20 +40,22 @@ Decided with the user 2026-11-17.
 Run order: section 2 (designs B, F) -> section 3 (on F's fold-60 rung) and section 4 (independent) -> section 1 (largest
 compute) -> optional experiments. Sections 1 and 4 can start whenever their to-dos are done.
 
-| to-do | for | who |
+Pre-launch to-dos as of 2026-11-20 (live status: `experiments/README.md`, the board; this table is not updated
+further):
+
+| to-do | for | state |
 |---|---|---|
 | turning-angle constraint (section 0) | 1 | **done** 2026-11-17 |
-| `experiments/s1_faces/run_sweep.sh` loops over caps (`--turn-max`), per-class seed lists, N = 300 curvature, QH maxiter 1600; bounds `faces_precise_$cfg.json` | 1 | **done** 2026-11-19 |
-| 5 new QH r/a starts (planar1, modular) | 1 | agent |
-| per-configuration bounds (section 0): `faces_precise_{QA,QH}.json`, `gil_qa_a0p12.json` written, Jorge provenance corrected | all | **done** 2026-11-19 |
-| QA faces seeds under the QA set (decided 2026-11-19, 1.3): build the r/a 3.35 planar1 + modular start, dense-check it | 1 | agent |
-| Jorge: keep the QH set (decided 2026-11-19, 4.2) | 4 | **done** |
-| `experiments/s3_compare_F/` (`build_starts.sh`, `run.sh`, `trace.sh`) on the rebuilt F, no `pQA` (written 2026-11-19); `make_z0_start.py` runnable only if the z = 0 snap of the arc starts fails | 3 | agent, after 2 |
-| `experiments/s4_jorge/` drivers: ladder -> C per seed, planar/free per seed, trace (written 2026-11-19); build the new r/a starts (`build_starts.sh`) | 4 | drivers **done**; starts: agent |
-| confirm every bounds file with the user before its first use (section 0 bounds row) | all | agent + user |
-| near-axis continuation of B's and F's states under the new bounds (2.1 step 1) | 2 | agent |
-| render Jorge starts / R0 against the bounds; user confirms they look reasonable (4.2) | 4 | agent + user |
-| flatten the near-axis MixedCoilSet before the single stage (2.1 step 2) | 2 | agent |
+| `run_sweep.sh`: caps, seeds, N = 300 curvature, QH maxiter 1600, per-configuration bounds | 1 | **done** 2026-11-19 |
+| per-configuration bounds files; `gil_qa_a0p12.json` confirmed by the user | all | **done** 2026-11-19 |
+| seeds: perturbed shapes (section 0), faces and Jorge built | 1, 4 | **done** 2026-11-20 (replaced the r/a starts) |
+| s3 drivers; hinged starts at the z = 0 crossings (no lens builder) | 3 | **done** 2026-11-19; starts after 2 |
+| s4 drivers (ladder -> C, controls, trace) | 4 | **done** 2026-11-19 |
+| flatten the near-axis MixedCoilSet (`lib/flatten_coils.py`, in `2_fb12.sh`) | 2 | **done** 2026-11-19 |
+| dry builds of every driver (`DRY=1`, `PROBLEMS.md`) | all | **done**: s1 QA, s4, s2 steps 3-4 (prototype); s1 QH open |
+| Modal wrapper (`experiments/cloud/`) | 1, 2 | **done**, local test passes; Modal smoke test open |
+| near-axis step 1, first order (2.1) | 2 | open: the user's go |
+| render Jorge starts / R0 against the bounds; user confirms (4.2) | 4 | open |
 | faces figure layout | 1 | deferred (user) |
 
 ## Template (every section has these fields)

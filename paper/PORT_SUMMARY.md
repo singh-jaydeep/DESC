@@ -5,6 +5,9 @@
 `coil_sandbox/paper_min/PORT_PLAN.md` and `PORT_CHECKLIST.md` there. The branch is not meant to be merged; any
 upstream PRs are cut from it later. Done 2026-11-16/17.
 
+**For the experiments, start at `experiments/README.md`** (the status board) and `EXPERIMENTS.md` (the spec);
+this file describes the port only.
+
 Read next: `PORT_STATUS.md` (every ported piece, how it was checked, every departure from the plan),
 `OPEN_ITEMS.md` (the experiments and method decisions that remain), `findings/8a_basins.md` (the end-to-end check).
 

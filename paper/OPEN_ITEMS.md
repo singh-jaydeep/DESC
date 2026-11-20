@@ -1,4 +1,7 @@
 
+> **Superseded** (2026-11-20): the plan and its decisions are now `EXPERIMENTS.md` (the spec) and the status is
+> `experiments/README.md` (the board). Kept for the record.
+>
 > 2026-11-19: the drivers moved to `paper/experiments/` (one folder per EXPERIMENTS.md section); `jorge/chain.sh`, `compare/run.sh` and `faces/run_sweep.sh` named below are the poster-era versions, kept in git history.
 
 # Experimental plan (open items after the port)
