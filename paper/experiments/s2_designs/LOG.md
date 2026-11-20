@@ -25,3 +25,17 @@ chosen and why.
 - Decided (user, 2026-11-19): **first-order near-axis first.** Step 1 is now a cold first-order start under the paper
   bounds with a minimal flag set (`1_near_axis.sh`); the saved second-order states are the fallback (`ORDER=2`),
   used only if the gate after step 2 fails (EXPERIMENTS.md 2.1). Step 2 already used first-order information only.
+| 2026-11-20 11:57:41 | 12:04:54 | B/1_near_axis | 0 |
+| 2026-11-20 12:05:03 | 12:14:29 | F/1_near_axis | 0 |
+
+**2026-11-20, step 1 (first-order near axis, cold start, `1_near_axis.sh B|F`)**, CPU, 7 min (B) / 10 min (F):
+
+| design | iota (target) | max dB (T) | max dG/G | elongation | d_pc | d_cc | kappa | L | status |
+|---|---|---|---|---|---|---|---|---|---|
+| B (4 coils/hp) | 0.2998 (0.30) | 1.57e-3 | 1.13% | 4.04 | 1.372 | 1.000 | 1.000 | 1.000 | maxiter 600 reached |
+| F (5 coils/hp) | 0.4197 (0.42) | 1.24e-3 | 0.97% | 4.14 | 1.000 | 1.000 | 1.000 | 1.000 | maxiter 600 reached |
+
+Margins are value / bound against `gil_qa_a0p12.json` (penalties: active bounds sit at 1.000; d_pc is to the
+near-axis surface r = 0.12 m). The field fit matches the poster's first-order cold start (`refs/s1_qa2_z0_s2`:
+1.74e-3, 1.05%). Neither run met a convergence test within 600 iterations (the reference used 400); the gate after
+step 2 judges whether that matters.
