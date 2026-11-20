@@ -82,6 +82,19 @@ def git_state():
         return dict(commit=None, dirty=[], error=repr(e))
 
 
+def seed_runs(src, dst):
+    """Copy src/ into dst/ without overwriting, skipping the dry builds (runs/_dry)."""
+    import shutil
+
+    for d, dirs, files in os.walk(src):
+        dirs[:] = [x for x in dirs if x != "_dry"]
+        out = os.path.join(dst, os.path.relpath(d, src))
+        os.makedirs(out, exist_ok=True)
+        for f in files:
+            if not os.path.exists(os.path.join(out, f)):
+                shutil.copy2(os.path.join(d, f), os.path.join(out, f))
+
+
 def run_job(job, root, repo, git=None, volume=None):
     """Run one job (a dict from jobs.py) with its outputs under `root`."""
     git = git or {}
@@ -93,7 +106,7 @@ def run_job(job, root, repo, git=None, volume=None):
     # seed the Volume with the shipped runs/ of the section (no overwrite)
     shipped = os.path.join(repo, "paper", "experiments", sec, "runs")
     if os.path.isdir(shipped):
-        subprocess.run(["cp", "-rn", shipped + "/.", sroot + "/"], check=False)
+        seed_runs(shipped, sroot)
     meta_f = os.path.join(jdir, "meta.json")
     meta = (
         json.load(open(meta_f))
