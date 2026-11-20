@@ -10,3 +10,5 @@ starts; figure `starts_figs/jorge_seeds.png`). 12 starts, **none linked**. plana
 d_pc 1.33-1.64 (feasible within ~1%); hinged: L 0.98-1.05, kappa 0.82 (s1) and 1.45-1.61 (s2-s4: the M 5 fit of a
 non-circle), d_cc 2.07-2.43, d_pc 1.26-1.47. The earlier dry builds (on the superseded r/a seeds) are in PROBLEMS.md's
 cards (unchanged); its start table is regenerated with the new seeds.
+- 2026-11-20: dry builds on the new seeds, 32/32 clean (`PROBLEMS.md` regenerated): all starts unlinked; hinged starts
+  over L (up to 1.05) and kappa (up to 1.61) as built; cc rows active <= 10,836 of k = 30,000 at the start.

@@ -16,7 +16,7 @@ Where a bound differs between these runs, its values are listed in run order.
 | relative speed (CoilArclengthResidual) | |speed / mean - 1| <= 0.5 | LinearGrid(N=100) | 2412 | nonlinear (AL) |
 | coil length | <= 2.94072 m | LinearGrid(N=400) (801 nodes) | 12 | nonlinear (AL) |
 | |curvature| | <= 13.6021 /m | LinearGrid(N=300) (601 nodes) | 7212 | nonlinear (AL) |
-| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 151290000 candidates, 2410 active at start | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 151290000 candidates, 6798 active at start | nonlinear (AL) |
 | plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.110277 m | plasma LinearGrid(M=48, N=96) half surface (9457 nodes) x 257 coil nodes | 24 | nonlinear (AL) |
 | current band | I / <I> in [0.5, 1.5] |  | 12 | nonlinear (AL) |
 | solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
@@ -33,7 +33,7 @@ Where a bound differs between these runs, its values are listed in run order.
 | sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
 | coil length | <= 2.94072 m | composite GL 24 per arc (48 nodes) | 12 | nonlinear (AL) |
 | |curvature| | <= 13.6021 /m | LinearGrid(N=300) (601 nodes) | 7212 | nonlinear (AL) |
-| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 151585344 candidates, 0 active at start | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 151585344 candidates, 920 active at start | nonlinear (AL) |
 | plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.110277 m | plasma LinearGrid(M=48, N=96) half surface (9457 nodes) x 258 coil nodes | 24 | nonlinear (AL) |
 | hinge mid-height vs axis | |z_mid - z_axis| <= 0.025 m |  | 12 | nonlinear (AL) |
 | chord tilt | <= 20.0 deg |  | 12 | nonlinear (AL) |
@@ -55,7 +55,7 @@ Where a bound differs between these runs, its values are listed in run order.
 | sum of coil currents | fixed at the start |  | 1 | linear (eliminated) |
 | coil length | <= 2.94072 m | composite GL 24 per arc (48 nodes) | 12 | nonlinear (AL) |
 | |curvature| | <= 13.6021 /m | LinearGrid(N=300) (601 nodes) | 7212 | nonlinear (AL) |
-| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 151585344 candidates, 0 active at start | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 151585344 candidates, 920 active at start | nonlinear (AL) |
 | plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | >= 0.110277 m | plasma LinearGrid(M=48, N=96) half surface (9457 nodes) x 258 coil nodes | 24 | nonlinear (AL) |
 | hinges level per coil | equal heights |  | 12 | linear (eliminated) |
 | hinge mid-height vs axis | |z_mid - z_axis| <= 0.025 m |  | 12 | nonlinear (AL) |
@@ -77,7 +77,7 @@ Where a bound differs between these runs, its values are listed in run order.
 | gauge | largest normal comp. fixed |  | 12 | linear (eliminated) |
 | coil length | <= 2.94072 m | LinearGrid(N=400) (801 nodes) | 12 | nonlinear (AL) |
 | |curvature| | <= 13.6021 /m | LinearGrid(N=300) (601 nodes) | 7212 | nonlinear (AL) |
-| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 85155984 candidates, 1354 active at start | nonlinear (AL) |
+| coil-coil distance (CoilSetDistanceRows, top-k node pairs) | >= 0.0588144 m | --cc-gap bounds, rows within 2.5 d_cc, k = 30000 | 85155984 candidates, 3832 active at start | nonlinear (AL) |
 | plasma-coil distance (top-k rows) | >= 0.110277 m | plasma LinearGrid(M=128, N=512) half surface (132225 nodes) x 257 coil nodes, rows within 1.2 d_pc, k = 40000 | 815563800 candidates, 0 active at start | nonlinear (AL) |
 | current band | I / <I> in [0.5, 1.5] |  | 12 | nonlinear (AL) |
 | solver lsq-auglag-composite | gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16 |  |  |  |
@@ -86,35 +86,35 @@ Where a bound differs between these runs, its values are listed in run order.
 
 | run | coil-coil rows | start |
 |---|---|---|
-| `free/s1` | 151290000 candidates, 2410 active at start | bn 9.4335e-02 max 3.399e-01  L 0.9079  kappa 0.1730  dcc 2.3475  dpc 1.4087  linked 0 -> FEASIBLE |
-| `free/s2` | 151290000 candidates, 4495 active at start | bn 9.4529e-02 max 3.399e-01  L 0.9346  kappa 0.1681  dcc 2.2002  dpc 1.5220  linked 0 -> FEASIBLE |
-| `free/s3` | 151290000 candidates, 6798 active at start | bn 9.4855e-02 max 3.409e-01  L 0.9613  kappa 0.1634  dcc 2.0528  dpc 1.6353  linked 0 -> FEASIBLE |
-| `free/s4` | 151290000 candidates, 12387 active at start | bn 9.5278e-02 max 3.423e-01  L 0.9880  kappa 0.1590  dcc 1.9055  dpc 1.7487  linked 0 -> FEASIBLE |
-| `hinged/s1/C` | 151585344 candidates, 0 active at start | bn 9.4777e-02 max 3.441e-01  L 0.9289  kappa 0.8728  dcc 2.5176  dpc 1.2595  linked 0 -> FEASIBLE |
-| `hinged/s1/F10` | 151585344 candidates, 0 active at start | bn 9.4776e-02 max 3.441e-01  L 0.9289  kappa 0.8728  dcc 2.5176  dpc 1.2595  linked 0 -> FEASIBLE |
-| `hinged/s1/F20` | 151585344 candidates, 0 active at start | bn 9.4776e-02 max 3.441e-01  L 0.9289  kappa 0.8728  dcc 2.5176  dpc 1.2595  linked 0 -> FEASIBLE |
-| `hinged/s1/F30` | 151585344 candidates, 0 active at start | bn 9.4776e-02 max 3.441e-01  L 0.9289  kappa 0.8728  dcc 2.5176  dpc 1.2595  linked 0 -> FEASIBLE |
-| `hinged/s1/F45` | 151585344 candidates, 0 active at start | bn 9.4776e-02 max 3.441e-01  L 0.9289  kappa 0.8728  dcc 2.5176  dpc 1.2595  linked 0 -> FEASIBLE |
-| `hinged/s1/F60` | 151585344 candidates, 0 active at start | bn 9.4776e-02 max 3.441e-01  L 0.9289  kappa 0.8728  dcc 2.5176  dpc 1.2595  linked 0 -> FEASIBLE |
-| `hinged/s2/C` | 151585344 candidates, 493 active at start | bn 9.4961e-02 max 3.432e-01  L 0.9562  kappa 0.8478  dcc 2.3754  dpc 1.3669  linked 0 -> FEASIBLE |
-| `hinged/s2/F10` | 151585344 candidates, 491 active at start | bn 9.4960e-02 max 3.431e-01  L 0.9562  kappa 0.8478  dcc 2.3753  dpc 1.3669  linked 0 -> FEASIBLE |
-| `hinged/s2/F20` | 151585344 candidates, 491 active at start | bn 9.4960e-02 max 3.431e-01  L 0.9562  kappa 0.8478  dcc 2.3753  dpc 1.3669  linked 0 -> FEASIBLE |
-| `hinged/s2/F30` | 151585344 candidates, 491 active at start | bn 9.4960e-02 max 3.431e-01  L 0.9562  kappa 0.8478  dcc 2.3753  dpc 1.3669  linked 0 -> FEASIBLE |
-| `hinged/s2/F45` | 151585344 candidates, 491 active at start | bn 9.4960e-02 max 3.431e-01  L 0.9562  kappa 0.8478  dcc 2.3753  dpc 1.3669  linked 0 -> FEASIBLE |
-| `hinged/s2/F60` | 151585344 candidates, 491 active at start | bn 9.4960e-02 max 3.431e-01  L 0.9562  kappa 0.8478  dcc 2.3753  dpc 1.3669  linked 0 -> FEASIBLE |
-| `hinged/s3/C` | 151585344 candidates, 920 active at start | bn 9.5274e-02 max 3.432e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4743  linked 0 -> FEASIBLE |
-| `hinged/s3/F10` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
-| `hinged/s3/F20` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
-| `hinged/s3/F30` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
-| `hinged/s3/F45` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
-| `hinged/s3/F60` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
-| `hinged/s4/C` | 151585344 candidates, 1410 active at start | bn 9.5680e-02 max 3.442e-01  L 1.0109  kappa 0.8020  dcc 2.0910  dpc 1.5819  linked 0 -> FAILS L |
-| `hinged/s4/F10` | 151585344 candidates, 1427 active at start | bn 9.5678e-02 max 3.441e-01  L 1.0109  kappa 0.8020  dcc 2.0910  dpc 1.5819  linked 0 -> FAILS L |
-| `hinged/s4/F20` | 151585344 candidates, 1427 active at start | bn 9.5678e-02 max 3.441e-01  L 1.0109  kappa 0.8020  dcc 2.0910  dpc 1.5819  linked 0 -> FAILS L |
-| `hinged/s4/F30` | 151585344 candidates, 1427 active at start | bn 9.5678e-02 max 3.441e-01  L 1.0109  kappa 0.8020  dcc 2.0910  dpc 1.5819  linked 0 -> FAILS L |
-| `hinged/s4/F45` | 151585344 candidates, 1427 active at start | bn 9.5678e-02 max 3.441e-01  L 1.0109  kappa 0.8020  dcc 2.0910  dpc 1.5819  linked 0 -> FAILS L |
-| `hinged/s4/F60` | 151585344 candidates, 1427 active at start | bn 9.5678e-02 max 3.441e-01  L 1.0109  kappa 0.8020  dcc 2.0910  dpc 1.5819  linked 0 -> FAILS L |
-| `planar/s1` | 85155984 candidates, 1354 active at start | bn 9.4335e-02 max 3.399e-01  L 0.9079  kappa 0.1730  dcc 2.3475  dpc 1.4087  linked 0 -> FEASIBLE |
-| `planar/s2` | 85155984 candidates, 2532 active at start | bn 9.4529e-02 max 3.399e-01  L 0.9346  kappa 0.1681  dcc 2.2002  dpc 1.5220  linked 0 -> FEASIBLE |
-| `planar/s3` | 85155984 candidates, 3832 active at start | bn 9.4855e-02 max 3.409e-01  L 0.9613  kappa 0.1634  dcc 2.0528  dpc 1.6353  linked 0 -> FEASIBLE |
-| `planar/s4` | 85155984 candidates, 6969 active at start | bn 9.5278e-02 max 3.423e-01  L 0.9880  kappa 0.1590  dcc 1.9055  dpc 1.7487  linked 0 -> FEASIBLE |
+| `free/s1` | 151290000 candidates, 6798 active at start | bn 9.4855e-02 max 3.409e-01  L 0.9613  kappa 0.1634  dcc 2.0528  dpc 1.6353  linked 0 -> FEASIBLE |
+| `free/s2` | 151290000 candidates, 8153 active at start | bn 9.6919e-02 max 3.316e-01  L 1.0139  kappa 0.2404  dcc 1.9862  dpc 1.3858  linked 0 -> FAILS L |
+| `free/s3` | 151290000 candidates, 10836 active at start | bn 9.3539e-02 max 3.380e-01  L 0.9974  kappa 0.2321  dcc 1.8544  dpc 1.3903  linked 0 -> FEASIBLE |
+| `free/s4` | 151290000 candidates, 3882 active at start | bn 9.3895e-02 max 3.374e-01  L 0.9957  kappa 0.2647  dcc 2.2578  dpc 1.3287  linked 0 -> FEASIBLE |
+| `hinged/s1/C` | 151585344 candidates, 920 active at start | bn 9.5274e-02 max 3.432e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4743  linked 0 -> FEASIBLE |
+| `hinged/s1/F10` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
+| `hinged/s1/F20` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
+| `hinged/s1/F30` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
+| `hinged/s1/F45` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
+| `hinged/s1/F60` | 151585344 candidates, 920 active at start | bn 9.5272e-02 max 3.431e-01  L 0.9836  kappa 0.8243  dcc 2.2332  dpc 1.4744  linked 0 -> FEASIBLE |
+| `hinged/s2/C` | 151585344 candidates, 1032 active at start | bn 9.7013e-02 max 3.328e-01  L 1.0471  kappa 1.4605  dcc 2.1386  dpc 1.2634  linked 0 -> FAILS L,kappa |
+| `hinged/s2/F10` | 151585344 candidates, 959 active at start | bn 9.7057e-02 max 3.188e-01  L 1.0466  kappa 1.4617  dcc 2.3678  dpc 1.2877  linked 0 -> FAILS L,kappa |
+| `hinged/s2/F20` | 151585344 candidates, 959 active at start | bn 9.7057e-02 max 3.188e-01  L 1.0466  kappa 1.4617  dcc 2.3678  dpc 1.2877  linked 0 -> FAILS L,kappa |
+| `hinged/s2/F30` | 151585344 candidates, 959 active at start | bn 9.7057e-02 max 3.188e-01  L 1.0466  kappa 1.4617  dcc 2.3678  dpc 1.2877  linked 0 -> FAILS L,kappa |
+| `hinged/s2/F45` | 151585344 candidates, 959 active at start | bn 9.7057e-02 max 3.188e-01  L 1.0466  kappa 1.4617  dcc 2.3678  dpc 1.2877  linked 0 -> FAILS L,kappa |
+| `hinged/s2/F60` | 151585344 candidates, 959 active at start | bn 9.7057e-02 max 3.188e-01  L 1.0466  kappa 1.4617  dcc 2.3678  dpc 1.2877  linked 0 -> FAILS L,kappa |
+| `hinged/s3/C` | 151585344 candidates, 1286 active at start | bn 9.4067e-02 max 3.411e-01  L 1.0198  kappa 1.4495  dcc 2.0687  dpc 1.2745  linked 0 -> FAILS L,kappa |
+| `hinged/s3/F10` | 151585344 candidates, 1891 active at start | bn 9.4118e-02 max 3.367e-01  L 1.0190  kappa 1.4622  dcc 2.3745  dpc 1.2742  linked 0 -> FAILS L,kappa |
+| `hinged/s3/F20` | 151585344 candidates, 1891 active at start | bn 9.4118e-02 max 3.367e-01  L 1.0190  kappa 1.4622  dcc 2.3745  dpc 1.2742  linked 0 -> FAILS L,kappa |
+| `hinged/s3/F30` | 151585344 candidates, 1891 active at start | bn 9.4118e-02 max 3.367e-01  L 1.0190  kappa 1.4622  dcc 2.3745  dpc 1.2742  linked 0 -> FAILS L,kappa |
+| `hinged/s3/F45` | 151585344 candidates, 1891 active at start | bn 9.4118e-02 max 3.367e-01  L 1.0190  kappa 1.4622  dcc 2.3745  dpc 1.2742  linked 0 -> FAILS L,kappa |
+| `hinged/s3/F60` | 151585344 candidates, 1891 active at start | bn 9.4118e-02 max 3.367e-01  L 1.0190  kappa 1.4622  dcc 2.3745  dpc 1.2742  linked 0 -> FAILS L,kappa |
+| `hinged/s4/C` | 151585344 candidates, 292 active at start | bn 9.4448e-02 max 3.404e-01  L 1.0305  kappa 1.6115  dcc 2.4310  dpc 1.2595  linked 0 -> FAILS L,kappa |
+| `hinged/s4/F10` | 151585344 candidates, 594 active at start | bn 9.4514e-02 max 3.460e-01  L 1.0305  kappa 1.6117  dcc 2.3286  dpc 1.2609  linked 0 -> FAILS L,kappa |
+| `hinged/s4/F20` | 151585344 candidates, 594 active at start | bn 9.4514e-02 max 3.460e-01  L 1.0305  kappa 1.6117  dcc 2.3286  dpc 1.2609  linked 0 -> FAILS L,kappa |
+| `hinged/s4/F30` | 151585344 candidates, 594 active at start | bn 9.4514e-02 max 3.460e-01  L 1.0305  kappa 1.6117  dcc 2.3286  dpc 1.2609  linked 0 -> FAILS L,kappa |
+| `hinged/s4/F45` | 151585344 candidates, 594 active at start | bn 9.4514e-02 max 3.460e-01  L 1.0305  kappa 1.6117  dcc 2.3286  dpc 1.2609  linked 0 -> FAILS L,kappa |
+| `hinged/s4/F60` | 151585344 candidates, 594 active at start | bn 9.4514e-02 max 3.460e-01  L 1.0305  kappa 1.6117  dcc 2.3286  dpc 1.2609  linked 0 -> FAILS L,kappa |
+| `planar/s1` | 85155984 candidates, 3832 active at start | bn 9.4855e-02 max 3.409e-01  L 0.9613  kappa 0.1634  dcc 2.0528  dpc 1.6353  linked 0 -> FEASIBLE |
+| `planar/s2` | 85155984 candidates, 4573 active at start | bn 9.6919e-02 max 3.316e-01  L 1.0139  kappa 0.2404  dcc 1.9862  dpc 1.3858  linked 0 -> FAILS L |
+| `planar/s3` | 85155984 candidates, 6106 active at start | bn 9.3539e-02 max 3.380e-01  L 0.9974  kappa 0.2321  dcc 1.8544  dpc 1.3903  linked 0 -> FEASIBLE |
+| `planar/s4` | 85155984 candidates, 2188 active at start | bn 9.3895e-02 max 3.374e-01  L 0.9957  kappa 0.2647  dcc 2.2578  dpc 1.3287  linked 0 -> FEASIBLE |
