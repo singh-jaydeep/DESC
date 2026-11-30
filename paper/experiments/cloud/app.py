@@ -231,7 +231,9 @@ if modal is not None:
     ]
     image = (
         modal.Image.debian_slim(python_version="3.12")
-        .apt_install("git")
+        .apt_install(
+            "git", "libtk8.6"
+        )  # desc/plotting.py imports tkinter (free_boundary.py)
         .env({"MPLBACKEND": "Agg", "XLA_FLAGS": "--xla_gpu_autotune_level=0"})
         .pip_install_from_requirements(os.path.join(HERE, "requirements.txt"))
         .add_local_dir(
