@@ -27,3 +27,4 @@ already on the unperturbed QA circle); d_cc 0.56-1.98; d_pc 0.37-1.06. QA: d_pc 
 start inside d_pc, as the unperturbed circles already are (s0 d_pc 0.86, d_cc 0.70); deepest s7 (d_pc 0.37) and s4
 (0.51). The AL starts from infeasible points; watch QH s4/s7 in the first runs.
 Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS.md`.
+| 2026-11-30 21:59:40 | 22:08:44 | QA/arc4/nocap/s0 | 0 (cloud) |

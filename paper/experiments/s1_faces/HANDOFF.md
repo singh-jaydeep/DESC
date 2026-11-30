@@ -40,4 +40,9 @@ to the user), and anything that ended linked or infeasible.
 
 ## Smoke test (Modal, 2026-11-30, after the self-contained refactor)
 
-RESULT_PLACEHOLDER
+**Passed.** `s1_smoke` (= `s1_QA_arc4_nocap_s0`) on an A100-40GB from commit 88c701467: the image ships only
+`paper/experiments/`, the `code/` links are remade in the container, stage 2 -> `result.h5` -> `score.json` works.
+**9 min** wall time (solver 455 s: gtol reached, 4 outer / 443 inner iterations, violation 0). Result: mean B.n
+3.79e-4 (max 1.43e-3), feasible, unlinked, only L active (kappa 0.68, d_cc 1.37, d_pc 1.63 of the bounds); currents
+0.88-1.10 of the mean. Records harvested to `runs/QA/arc4/nocap/s0/`. At ~9-15 min per run, s1_QA is ~25 A100-h and
+s1_QH (maxiter 1600) more; on Modal, in parallel, a few hours of wall time.
