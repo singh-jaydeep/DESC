@@ -45,6 +45,12 @@ for d in ("B", "F"):
         f"design {d} single stage, baseline (step 3)",
     )
 GROUPS["s2_ss"] = ["s2_ss_B", "s2_ss_F"]
+job(
+    "s2_ss_F_k4",
+    "s2_designs",
+    "FB_EQ=eq_fb_k4.h5 bash paper/experiments/s2_designs/3_single_stage.sh F from_k4",
+    "design F single stage from free-boundary shell 4 (gate 2026-11-30)",
+)
 for d in ("B", "F"):
     job(
         f"s2_gate_{d}",

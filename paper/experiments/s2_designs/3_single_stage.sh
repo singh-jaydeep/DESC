@@ -16,7 +16,8 @@
 #   LinearGrid(40,40) following the boundary with --pc-gap 0.002 m (decided 2026-11-19: the computed worst-case gap
 #   is 94% of d_pc on F; measured node-minimum error <= 0.25 mm; LOG.md); current band +-0.5; F also fold <= 60 deg
 #   (sides from the start).
-# Input:  runs/<D>/2_fb12/{eq_fb.h5, coils_flat.h5}
+# Input:  runs/<D>/2_fb12/{eq_fb.h5, coils_flat.h5}; FB_EQ=eq_fb_k4.h5 takes shell 4's equilibrium instead (F: the
+#   free boundary diverged after shell 4, gate 2026-11-30 in LOG.md; run as variant from_k4)
 # Output: runs/<D>/3_single_stage/<VARIANT>/{eq_k1..6.h5, coils_k1..6.h5, anchors.json, result.json, run.log}
 # Compute: needed an A100 40 GB (~1 h) on the poster; NOT YET DECIDED where (Modal or a cluster): see README.
 source "$(dirname "$0")/../common.sh"
@@ -27,8 +28,9 @@ case $D in
   *) echo "design B or F"; exit 1 ;;
 esac
 IN2=${FROM_FB:-$RUNS/$D/2_fb12}   # FROM_FB=dir: another eq_fb.h5 + coils_flat.h5 (e.g. a prototype with DRY=1)
+EQF=${FB_EQ:-eq_fb.h5}            # FB_EQ=eq_fb_k4.h5: start from an earlier free-boundary shell (F, 2026-11-30)
 OUT=$RUNS/$D/3_single_stage/$V
-run_step "$OUT" $PY paper/single_stage.py --eq "$IN2/eq_fb.h5" --start "$IN2/coils_flat.h5" \
+run_step "$OUT" $PY paper/single_stage.py --eq "$IN2/$EQF" --start "$IN2/coils_flat.h5" \
   --bounds "$IN/bounds/gil_qa_a0p12.json" --out "$OUT" \
   --fix-hinge-z 0 --current-band 0.5 --A-min 6.6 --A-max 7.6 $X \
   --qs-rho 0.25,0.5,0.75,1.0 --tau-bn 5e-4 --tau-qs-rel 0.15 \
