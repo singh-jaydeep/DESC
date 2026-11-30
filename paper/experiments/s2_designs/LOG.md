@@ -39,3 +39,6 @@ Margins are value / bound against `gil_qa_a0p12.json` (penalties: active bounds 
 near-axis surface r = 0.12 m). The field fit matches the poster's first-order cold start (`refs/s1_qa2_z0_s2`:
 1.74e-3, 1.05%). Neither run met a convergence test within 600 iterations (the reference used 400); the gate after
 step 2 judges whether that matters.
+| 2026-11-20 13:22:38 | 15:36:18 | B/2_fb12 | 0 |
+| 2026-11-20 15:36:28 | 16:01:09 | F/2_fb12 | 1 |
+| 2026-11-20 18:29:28 | 12:42:51 | F/2_fb12 | 0 |
