@@ -12,7 +12,7 @@ the work it describes.
 | settings and decisions (the spec) | `paper/EXPERIMENTS.md` (one section per experiment; section 0 = conventions for all) | when the user decides something: write it there, marked "decided YYYY-MM-DD (user)"; drivers follow the spec, never the other way round |
 | journal of a section | `<section>/LOG.md`: one row per launch (automatic), plus hand notes: what was looked at, what was chosen, why | after every launch you look at, every choice you make |
 | results of a section | `<section>/findings.md` (summary tables, figures, the trade-offs taken) | when a result is accepted |
-| what each run optimizes, exactly | `<section>/PROBLEMS.md`, generated (`DRY=1 bash <driver>`, then `python paper/experiments/problems.py <section>`) | regenerate when a driver or its starts change |
+| what each run optimizes, exactly | `<section>/PROBLEMS.md`, generated (`DRY=1 bash <driver>`, then `python paper/experiments/tools/problems.py <section>`) | regenerate when a driver or its starts change |
 | how a section runs | `<section>/README.md` (steps in order, outputs, open points) | when the drivers change |
 
 Rules (from the user; also in memory):
@@ -51,32 +51,35 @@ Open questions for the user: none outstanding (2026-11-20).
 - 2026-11-20: near-axis expansion stays a start only (DESC's `from_near_axis`, no near-axis constraints): the plasma
   is the coils' free-boundary surface.
 
-## Layout
+## Layout (self-contained since 2026-11-30: nothing outside paper/experiments/ is used)
 
-One folder per section of `paper/EXPERIMENTS.md`: numbered drivers, `README.md`, `LOG.md`, `PROBLEMS.md`,
-`starts_figs/`, `runs/` (outputs; text tracked in git, `.h5`/`.npy` and `runs/_dry/` not), `findings.md`.
+```
+paper/experiments/
+  README.md            this board
+  common.sh            sourced by every driver: paths, run_step (record + memory cap), helpers; its header lists all
+  tools/               the ONE real copy of every Python tool (stage2.py, single_stage.py, free_boundary.py,
+                       trace_lines.py, near_axis/, lib/, metrics/, poster/ (make_start.py, view.py), seeds and
+                       scoring helpers, check_code.py)
+  inputs/              starts, bounds, equilibria, near-axis states; pinned in MANIFEST.sha256
+  cloud/               Modal: the same drivers on A100s, outputs on a Volume, harvested back (cloud/README.md)
+  s<N>_<name>/         one per EXPERIMENTS.md section:
+    README.md            steps in order, outputs, open points
+    <k>_<step>.sh        the drivers: a header (what, how to run, reads, writes, where), the settings, then each
+                         tool call as a commented argument list
+    code/                LINKS into tools/: exactly the tools this experiment's drivers use (open them here)
+    LOG.md, PROBLEMS.md, findings.md, starts_figs/
+    runs/                outputs (text tracked in git; .h5/.npy/.npz and runs/_dry/ not)
+```
 
-| file | what |
-|---|---|
-| `common.sh` | sourced by every driver: paths, env, `run_step` (memory cap, `launch.txt`, `stdout.log`, `DONE`, a `LOG.md` row), `check_result`, `make_start`/`render` (the poster's `make_start.py`/`view.py`), `flatten`, `manifest_add`, `perturb_planar`, `minor_radius`; `DRY=1` (build-only) and the cloud hooks |
-| `arm_summary.py` | best-of-seeds per arm with the spread and the recovery ratio R (s3, s4) |
-| `score_coils.py` | the one coil scoring function (dense check + B.n metric (i)); every start's `score_<class>.json` and every faces run |
-| `perturb_coils.py` | the seeds: in-plane low-mode perturbations of a start's planar coils (EXPERIMENTS.md section 0, seeds row) |
-| `z0_hinges.py` | hinge parameters at each coil's z = 0 crossings (two-face arcs with both hinges on the joint plane) |
-| `plot_starts.py` | small-multiples figure of starts (`<section>/starts_figs/`); look before launching |
-| `problems.py` | `<section>/PROBLEMS.md` from the dry builds |
-| `cloud/` | Modal: the same drivers on A100s, outputs on a Volume, harvested back into `runs/` (`cloud/README.md`) |
-
-Shared tools stay in `paper/`: `stage2.py`, `single_stage.py`, `free_boundary.py`, `trace_lines.py`, `near_axis/`,
-`metrics/`, `lib/` (`dense_check.py`, `flatten_coils.py`, ...), `inputs/` (starts, bounds, states, MANIFEST).
-`paper/runs/` holds only the port's acceptance runs (8a).
+`python paper/experiments/tools/check_code.py` checks that every experiment's `code/` matches what its drivers call
+(`--fix` remakes the links). Edit tools in `tools/` (or through a `code/` link: same file); never copy them.
 
 ## Conventions
 
 - Run any driver from anywhere: `bash paper/experiments/s2_designs/1_near_axis.sh B`.
-- Before launching a section: `DRY=1 bash <driver>`, `python paper/experiments/problems.py <section>`, read
+- Before launching a section: `DRY=1 bash <driver>`, `python paper/experiments/tools/problems.py <section>`, read
   `PROBLEMS.md` and `starts_figs/`.
 - A finished step (`DONE`) is skipped on a rerun; delete `DONE` to redo it (the old outputs are overwritten, so move
   the folder aside first if it should be kept). Interrupted builders and dry builds resume the same way.
-- Every driver's header states its problem exactly (objective, constraints, grids, solver), its inputs and outputs,
-  and the EXPERIMENTS.md subsection it implements.
+- Every driver's header states what it does, how to run it, what it reads and writes, and where it runs; the problem
+  itself (objective, constraints, grids, solver) is the commented argument list below the settings.

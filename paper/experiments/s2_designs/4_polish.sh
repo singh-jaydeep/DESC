@@ -1,42 +1,52 @@
 #!/bin/bash
-# Section 2, step 4: stage-2 polish on the single stage's own equilibrium, best of 3 (EXPERIMENTS.md 2.1 step 4,
-# 2.2.6, settings 2.3). Restores hard coil feasibility.
+# s2 step 4: stage-2 polish on the single stage's equilibrium, every coil bound hard, best of 3 starts
+# (EXPERIMENTS.md 2.1 step 4, 2.2.6, 2.3).
 #
 #   bash paper/experiments/s2_designs/4_polish.sh B|F [SS_VARIANT]          one rung: B, or F60
-#   FOLD=45 FROM=<rung dir> EQ=<eq.h5> bash ... F                          F's 45 / 30 rungs (2.2.2), see README
+#   FOLD=45 FROM=<coils.h5> EQ=<eq.h5> bash ... F                          VARIANT: F's 45 / 30 rungs (2.2.2)
 #
-# stage2.py (lsq-auglag-composite, every bound hard; section 0 defaults): QuadraticFlux on the fixed boundary,
-#   LinearGrid(25,25); bounds gil_qa_a0p12.json; --vacuum --fix-hinge-z 0 [--fold-max 60 F] --current-band 0.5
-#   --maxiter 800 --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000; plasma-coil hard
-#   minimum on LinearGrid(32,32) (default --pc-mode min, 513 nodes per coil). No bound back-offs.
-# Three starts (each its own folder):
-#   jac    x_scale "jac" (the default)
-#   ones   --options '{"x_scale": 1.0}'           (8a: the two basins were chosen by x_scale)
-#   pert   x_scale "jac" from the start perturbed by 1 mm (../perturb_coils.py --amp 1e-3 --seed 1
-#          --keep-hinge-z: every shape parameter along one seeded random direction, hinges kept on z = 0),
-#          written to runs/<RUNG>/4_polish/pert/start_pert.h5
-# Input:  runs/<D>/3_single_stage/<SS_VARIANT>/{eq_k6.h5, coils_k6.h5}
-# Output: runs/<D|F60|F45|F30>/4_polish/{jac,ones,pert}/ (stage2.py records: cmd.txt, run.log, outer.json,
-#         result.h5, result.json)
+# Reads     runs/<D>/3_single_stage/<SS_VARIANT>/{eq_k6.h5, coils_k6.h5}
+# Writes    runs/<RUNG>/4_polish/{jac,ones,pert}/   stage2 records (run.log, result.h5, result.json, ...)
+# Runs on   GPU
 source "$(dirname "$0")/../common.sh"
-D=${1:?design B or F}; V=${2:-base}
+D=${1:?design B or F}; SS_VARIANT=${2:-base}
+
+# ---- settings ----
 case $D in
-  B) RUNG=B; X="" ;;
-  F) RUNG=F${FOLD:-60}; X="--fold-max ${FOLD:-60}" ;;
+  B) RUNG=B; PER_DESIGN=() ;;
+  F) RUNG=F${FOLD:-60}; PER_DESIGN=(--fold-max "${FOLD:-60}") ;;
   *) echo "design B or F"; exit 1 ;;
 esac
-SS=$RUNS/$D/3_single_stage/$V
+SS=$RESULTS/$D/3_single_stage/$SS_VARIANT
 EQ=${EQ:-$SS/eq_k6.h5}
 START=${FROM:-$SS/coils_k6.h5}
-BASE="--eq $EQ --start $START --bounds $IN/bounds/gil_qa_a0p12.json --vacuum --fix-hinge-z 0 $X
---current-band 0.5 --maxiter 800 --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000"
 OUT=$RUNS/$RUNG/4_polish
-run_step "$OUT/jac" $PY paper/stage2.py $BASE --out "$OUT/jac" $DRYX
-run_step "$OUT/ones" $PY paper/stage2.py $BASE --options '{"x_scale": 1.0}' --out "$OUT/ones" $DRYX
+
+COMMON=(
+  --eq "$EQ" --vacuum
+  # objective: QuadraticFlux on the fixed boundary, LinearGrid(25,25)
+  # hard constraints: Gil's QA set at a = 0.12 m; |kappa| on LinearGrid(N=300); coil-coil rows (gap from the coils,
+  # select 2.5 x bound, 80000 rows); plasma-coil hard minimum (32 x 32, the default)
+  --bounds "$INPUTS/bounds/gil_qa_a0p12.json"
+  --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000
+  # coil class: hinges on z = 0, currents within 1 -+ 0.5 of the mean
+  --fix-hinge-z 0 --current-band 0.5 "${PER_DESIGN[@]}"
+  # solver: lsq-auglag-composite (section 0 defaults)
+  --maxiter 800
+)
+
+# start 1, jac: x_scale "jac" (the default)
+run_step "$OUT/jac" $PY "$CODE/stage2.py" "${COMMON[@]}" --start "$START" --out "$OUT/jac" $DRYX
+# start 2, ones: x_scale 1 (8a: the two basins were chosen by x_scale)
+run_step "$OUT/ones" $PY "$CODE/stage2.py" "${COMMON[@]}" --start "$START" --options '{"x_scale": 1.0}' \
+  --out "$OUT/ones" $DRYX
+# start 3, pert: the start moved by 1 mm along one seeded random direction (hinges kept on z = 0)
 mkdir -p "$OUT/pert"
-[ -f "$OUT/pert/start_pert.h5" ] || (cd "$REPO" && $PY "$EXP/../perturb_coils.py" "$START" "$OUT/pert/start_pert.h5" \
+[ -f "$OUT/pert/start_pert.h5" ] || (cd "$REPO" && $PY "$CODE/perturb_coils.py" "$START" "$OUT/pert/start_pert.h5" \
   --amp 1e-3 --seed 1 --keep-hinge-z | tee "$OUT/pert/perturb.log")
-run_step "$OUT/pert" $PY paper/stage2.py ${BASE/--start $START/--start $OUT/pert/start_pert.h5} --out "$OUT/pert" $DRYX
+run_step "$OUT/pert" $PY "$CODE/stage2.py" "${COMMON[@]}" --start "$OUT/pert/start_pert.h5" --out "$OUT/pert" $DRYX
+
+# the three side by side (choose by hand, note it in LOG.md)
 [ "${DRY:-0}" = 1 ] && exit 0
 $PY - "$OUT" <<'PY'
 import glob, json, os, sys

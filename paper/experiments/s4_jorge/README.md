@@ -15,10 +15,10 @@ exception). Shared settings of every run: `common_jorge.sh`.
 | `1_ladder.sh` | hinged: level hinges, fold cap 10 -> 20 -> 30 -> 45 -> 60 per seed (F60 = R0) | `runs/hinged/s<k>/F10..F60/` |
 | `render.sh R0` | renders of R0: second bounds-by-eye check, before going on | `runs/renders/R0.html` |
 | `2_C.sh` | hinged C: tilt <= 20 deg + pointwise B.n cap 2%, one step from R0 | `runs/hinged/s<k>/C/` |
-| `3_controls.sh` | planar (plasma-coil rows, pre-approved) and free, uncapped; then `../arm_summary.py` | `runs/{planar,free}/s<k>/`, `runs/summary.json` |
+| `3_controls.sh` | planar (plasma-coil rows, pre-approved) and free, uncapped; then `code/arm_summary.py` | `runs/{planar,free}/s<k>/`, `runs/summary.json` |
 | `render.sh final` | renders of every final result (tidy check) | `runs/renders/final.html` |
 | `4_trace.sh` | trace + zoomed edge sections of the best hinged C | `runs/hinged/trace_s<k>/` |
-| `zoom_poincare.py` | the zoomed-section tool (moved here from `paper/jorge/`) | |
+| `code/zoom_poincare.py` | the zoomed-section tool (in `tools/`) | |
 
 `SEEDS="1 3"` restricts any step to some seeds. Each run folder: `launch.txt`, `stdout.log`, `DONE`, and the
 stage2.py records (`cmd.txt`, `run.log`, `outer.json`, `result.json`, `result.h5`).

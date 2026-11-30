@@ -11,7 +11,7 @@ next, what is blocked, and where everything is); the spec is `EXPERIMENTS.md`.
 - `near_axis/`, `free_boundary.py`, `single_stage.py`, `metrics/`: the design pipeline (PORT_PLAN 9);
   `trace_lines.py`: field-line nesting check; `jorge/reference/`: the Jorge 2022 authors' data (untracked).
 - `stage2.py`: stage-2 driver (fixed equilibrium, every engineering bound a hard constraint of
-  `lsq-auglag-composite`). `python paper/stage2.py --help`.
+  `lsq-auglag-composite`). `python paper/experiments/tools/stage2.py --help`.
 - `lib/dense_check.py`: bounds files, equilibrium loading, and the dense check every run reports
   at the start, after each outer iteration and at the end.
 
@@ -19,7 +19,7 @@ Run from the repository root with this DESC first on the path:
 
 ```bash
 PYTHONPATH=. systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 \
-    python paper/stage2.py --eq EQ --start COILS.h5 --bounds BOUNDS.json --out DIR [options]
+    python paper/experiments/tools/stage2.py --eq EQ --start COILS.h5 --bounds BOUNDS.json --out DIR [options]
 ```
 
 On an 8 GB GPU with a pointwise B.n cap (`--bn-max`), set `XLA_PYTHON_CLIENT_MEM_FRACTION=0.92`.

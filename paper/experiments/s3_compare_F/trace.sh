@@ -1,17 +1,17 @@
 #!/bin/bash
-# Section 3: field-line trace of the best run of each arm (EXPERIMENTS.md 3.3): do the planar coils hold nested
-# surfaces? Run after run.sh (runs/summary.json names the best run per arm).
+# s3: field lines of the best run of each arm (EXPERIMENTS.md 3.3): do the planar coils hold nested surfaces?
 #
-#   bash paper/experiments/s3_compare_F/trace.sh
+#   bash paper/experiments/s3_compare_F/trace.sh        after run.sh (runs/summary.json names the best per arm)
 #
-# trace_lines.py COILS EQ OUT --ntransit 150 --offsets 0.01..0.15 m (axis from the coils; surface fits; traced
-#   surfaces vs the equilibrium's). Output: runs/<arm>/trace_s<k>/.
-# Offsets (decided 2026-11-19): 0.01-0.15 m from the axis on the outboard midplane, past the boundary of F
-# (a = 0.12 m), so the last nested line is found.
+# Writes    runs/<arm>/trace_s<k>/   score.json (per line: iota, surface-fit residual, nested?), lines.png
 source "$(dirname "$0")/../common.sh"
-EQ=$EXP/../s2_designs/runs/F60/5_fb14/eq_fb.h5
-for arm in planar hinged free; do
-  d=$($PY -c "import json; print(json.load(open('$RUNS/summary.json'))['$arm']['best'])") || continue; k=$(basename "$d")
-  run_step "$RUNS/$arm/trace_$k" $PY paper/trace_lines.py "$d/result.h5" "$EQ" "$RUNS/$arm/trace_$k" \
-    --ntransit 150 --offsets 0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12,0.13,0.14,0.15
+
+# ---- settings ----
+EQ=$HERE/../s2_designs/runs/F60/5_fb14/eq_fb.h5
+OFFSETS=0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12,0.13,0.14,0.15   # m from the axis, past the
+                                                                                    # edge (a = 0.12; decided 11-19)
+for ARM in planar hinged free; do
+  BEST=$($PY -c "import json; print(json.load(open('$RESULTS/summary.json'))['$ARM']['best'])") || continue
+  OUT=$RUNS/$ARM/trace_$(basename "$BEST")
+  run_step "$OUT" $PY "$CODE/trace_lines.py" "$BEST/result.h5" "$EQ" "$OUT" --ntransit 150 --offsets $OFFSETS
 done

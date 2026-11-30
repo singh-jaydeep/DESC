@@ -32,8 +32,9 @@ locally:
   files, the GPU and every attempt; each step's launch.txt carries the same commit
   (COMMIT, DIRTY and WHERE in the environment).
 
-The image holds a COPY of desc/ and paper/ (inputs, drivers and each section's runs/;
-not the dry builds, figures, paper/runs/ or the Jorge reference data: SKIP), taken when
+The image holds a COPY of desc/ and paper/experiments/ (tools, inputs, drivers and
+each section's runs/;
+not the dry builds, figures, *.npz or the Jorge reference data: SKIP), taken when
 `modal run` is invoked: commit first.
 """
 
@@ -156,6 +157,12 @@ def run_job(job, root, repo, git=None, volume=None):
         NO_CAP="1" if volume is not None else os.environ.get("NO_CAP", "0"),
         **job.get("env", {}),
     )
+    # each experiment's code/ links into tools/ (remade here: the upload may drop links)
+    subprocess.run(
+        [sys.executable, "paper/experiments/tools/check_code.py", "--fix"],
+        cwd=repo,
+        capture_output=True,
+    )
     t = time.time()
     try:
         with open(os.path.join(jdir, "run.log"), "a") as lf:
@@ -225,9 +232,10 @@ if modal is not None:
         "**/starts_figs/**",
         "**/*.png",
         "**/*.html",
-        "jorge/reference/**",
-        "runs/**",
-        "AugLag_SIMSOPT.pdf*",
+        "**/*.npz",
+        "s4_jorge/reference/**",
+        "cloud/_harvest/**",
+        "cloud/_local/**",
     ]
     image = (
         modal.Image.debian_slim(python_version="3.12")
@@ -241,7 +249,11 @@ if modal is not None:
             f"{REMOTE_REPO}/desc",
             ignore=["**/__pycache__/**"],
         )
-        .add_local_dir(os.path.join(REPO, "paper"), f"{REMOTE_REPO}/paper", ignore=SKIP)
+        .add_local_dir(
+            os.path.join(REPO, "paper", "experiments"),
+            f"{REMOTE_REPO}/paper/experiments",
+            ignore=SKIP,
+        )
     )
 
     @app.function(

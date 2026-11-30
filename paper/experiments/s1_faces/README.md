@@ -8,9 +8,9 @@ Spec: `paper/EXPERIMENTS.md` section 1 (it governs). Status: **set up; new start
 | file | what |
 |---|---|
 | `build_starts.sh` | the seeds: base circles + in-plane 0.5 a perturbations, every class fitted per seed, into `inputs/starts/faces_pert/` |
-| `starts_figs/` | figures of the starts (`../plot_starts.py`); look before launching |
-| `run_sweep.sh` | the sweep: stage 2 then `../score_coils.py` per run; `CLASSES=`, `CAPS=`, `SEEDS=` restrict it |
-| `../score_coils.py` | the one scoring function (shared): dense check against `faces_precise_<CFG>.json`, B.n metric (i) on 96 x 72, `fold_deg_max`, `corner_deg`, dof per coil |
+| `starts_figs/` | figures of the starts (`../tools/plot_starts.py`); look before launching |
+| `run_sweep.sh` | the sweep: stage 2 then `code/score_coils.py` per run; `CLASSES=`, `CAPS=`, `SEEDS=` restrict it |
+| `code/score_coils.py` | the one scoring function (shared): dense check against `faces_precise_<CFG>.json`, B.n metric (i) on 96 x 72, `fold_deg_max`, `corner_deg`, dof per coil |
 | `table.py` | `runs/faces.csv` (one row per run) and the per-(class, cap) markdown summary |
 | `LOG.md` | every launch and every decision taken while running |
 | `findings.md` | (to write) the result: table + figure notes |
