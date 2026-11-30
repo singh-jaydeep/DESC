@@ -5,6 +5,8 @@
 planar coils (recovery R = log(planar/hinged) / log(planar/free)), and whether the planar coils hold nested surfaces.
 Spec: `EXPERIMENTS.md` section 3. Read the board's "For the agents" section first.
 
+**Bounds rounded (2026-11-30)**: every bounds file now holds nice values (nearest 2 significant figures; `inputs/README.md`). `PROBLEMS.md` here was built from the unrounded values: **redo the dry builds and `problems.py` before confirming settings with the user.**
+
 ## State
 
 - **Blocked on s2**: needs `../s2_designs/runs/F60/5_fb14/eq_fb.h5` (s2 step 5). Watch the board's s2 row.

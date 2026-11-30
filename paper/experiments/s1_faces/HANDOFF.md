@@ -5,6 +5,8 @@ planar (1 face), two-face to eight-face arcs (arc2..arc8) at turning-angle caps 
 modular coils, from the same seeds for every class; the result is field error (B.n) vs number of faces, with the
 spread over seeds. Spec: `EXPERIMENTS.md` section 1. Read the board's "For the agents" section first.
 
+**Bounds rounded (2026-11-30)**: every bounds file now holds nice values (nearest 2 significant figures; `inputs/README.md`). `PROBLEMS.md` here was built from the unrounded values: **redo the dry builds and `problems.py` before confirming settings with the user.** The smoke test below ran at the unrounded QA bounds (now L 5.2, kappa 12 looser; d_cc 0.085, d_pc 0.17 tighter by 0.6%); its result was far from d_cc/d_pc, so it still stands as a timing and plumbing check.
+
 ## State
 
 - Seeds built and plotted (`starts_figs/`): QA 4 seeds, QH 8 seeds, every class fitted from each seed's planar

@@ -9,10 +9,13 @@ starts, designs D and E) are in git history and in the poster worktree (`DESC2-p
 
 | file | L (m) | κ (1/m) | d_cc (m) | d_pc (m) | used by |
 |---|---|---|---|---|---|
-| `faces_precise_QA.json` | 5.1534 | 11.643 | 0.085546 | 0.17109 | s1 on precise_QA (Gil's QA set, Sec. III A, at precise_QA's a) |
-| `faces_precise_QH.json` | 2.9255 | 13.673 | 0.05851 | 0.10971 | s1 on precise_QH (Gil's QH set, Sec. III B, scaled by a / 1.7 m) |
-| `gil_qa_a0p12.json` | 3.6 | 16.667 | 0.05976 | 0.11952 | s2 designs B and F (every stage), s3 (Gil's QA set at a = 0.12 m) |
-| `gil_jorge_L40.json` | 2.9407 | 13.602 | 0.058814 | 0.11028 | s4 Jorge (Gil's QH set at a = 0.12498 m; per-coil length 40 m x f) |
+| `faces_precise_QA.json` | 5.2 | 12 | 0.085 | 0.17 | s1 on precise_QA (Gil's QA set, Sec. III A, at precise_QA's a) |
+| `faces_precise_QH.json` | 2.9 | 14 | 0.059 | 0.11 | s1 on precise_QH (Gil's QH set, Sec. III B, scaled by a / 1.7 m) |
+| `gil_qa_a0p12.json` | 3.6 | 17 | 0.06 | 0.12 | s2 designs B and F (every stage), s3 (Gil's QA set at a = 0.12 m) |
+| `gil_jorge_L40.json` | 2.9 | 14 | 0.059 | 0.11 | s4 Jorge (Gil's QH set at a = 0.12498 m; per-coil length 40 m x f) |
+
+Values rounded 2026-11-30 to the nearest 2-significant-figure number (the QA files keep d_pc = 2 d_cc); each
+file's `_note` keeps the unrounded scaled values. Every change is within 3.1% (kappa loosened 2-3%; the rest under 1.4%).
 
 Details and the scaling: `EXPERIMENTS.md` section 0 (bounds row) and 1.2 / 2.3 / 4.2.
 

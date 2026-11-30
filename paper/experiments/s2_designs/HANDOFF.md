@@ -4,6 +4,8 @@
 rebuilds come to the poster's designs, and deliver F60's final equilibrium, which unblocks s3. Spec:
 `EXPERIMENTS.md` section 2 (it governs). Read the board's "For the agents" section first.
 
+**Bounds rounded (2026-11-30)**: every bounds file now holds nice values (nearest 2 significant figures; `inputs/README.md`). `PROBLEMS.md` here was built from the unrounded values: **redo the dry builds and `problems.py` before confirming settings with the user.** Steps 1-3 ran at the unrounded `gil_qa_a0p12` values (kappa 16.667, d_cc 0.05976, d_pc 0.11952); the rounded ones (17, 0.06, 0.12; L 3.6 unchanged) are equal or looser on every bound, so steps 1-3 stand; step 4 onward uses the rounded file. The margins in the step-3 table are against the old values.
+
 ## State (details: LOG.md, newest at the bottom)
 
 | step | B | F |

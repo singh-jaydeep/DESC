@@ -67,6 +67,9 @@ Open questions for the user (2026-11-30): none outstanding; the next ones come f
 
 ## Recent decisions (details in EXPERIMENTS.md and the LOGs)
 
+- 2026-11-30: **bounds rounded to nice values** (nearest 2 significant figures; QA files keep d_pc = 2 d_cc; all changes
+  within 3.1%; table in `inputs/README.md`). Every `PROBLEMS.md` predates this: redo the dry builds before confirming.
+
 - 2026-11-19: bounds per configuration (Gil QA set on QA plasmas, QH set on QH and Jorge); `gil_qa_a0p12.json`
   confirmed for B, F and s3.
 - 2026-11-19: seeds = perturbed shapes (base circle + in-plane low-mode perturbations of 0.5 a), every experiment.

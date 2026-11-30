@@ -24,7 +24,7 @@ case $D in
   *) echo "design B or F"; exit 1 ;;
 esac
 # the paper bounds (gil_qa_a0p12.json: Gil's QA set at a = 0.12 m), as run_na2.py flags
-BOUNDS=(--a 0.12 --dpc 0.11952 --dcc 0.05976 --Lmax 3.6 --kmax 16.6667)
+BOUNDS=(--a 0.12 --dpc 0.12 --dcc 0.06 --Lmax 3.6 --kmax 17)
 
 if [ "${ORDER:-1}" = 1 ]; then
   OUT=$RUNS/$D/1_near_axis

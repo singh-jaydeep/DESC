@@ -2,8 +2,10 @@
 
 **Mission.** On Jorge et al.'s 2022 one-period QI (vacuum, NFP 1, 12 coils per half period), compare hinged coils
 (fold ladder, then the C step: tilt <= 20 deg and a pointwise |B.n|/|B| <= 2% cap) with planar and free controls,
-4 seeds each, at Gil's QH bounds (`gil_jorge_L40.json`, per-coil length 2.94 m). Spec: `EXPERIMENTS.md` section 4.
+4 seeds each, at Gil's QH bounds (`gil_jorge_L40.json`, per-coil length 2.9 m). Spec: `EXPERIMENTS.md` section 4.
 Independent of s2 and s3: **can start now.** Read the board's "For the agents" section first.
+
+**Bounds rounded (2026-11-30)**: every bounds file now holds nice values (nearest 2 significant figures; `inputs/README.md`). `PROBLEMS.md` here was built from the unrounded values: **redo the dry builds and `problems.py` before confirming settings with the user.** The starts were scored and checked by eye against the unrounded values (L 2.9407 -> 2.9, kappa 13.6 -> 14, d_cc 0.0588 -> 0.059, d_pc 0.1103 -> 0.11).
 
 ## State
 

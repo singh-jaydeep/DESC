@@ -165,3 +165,10 @@ Open for step 4 / the user: B's 2/9 chain and edge iota; F's edge iota and core 
 - B: thin 2/9 chain at 0.065 m; traced edge iota 0.214 (floor 0.22). F: traced edge iota 0.349 (floor 0.36); core QS
   0.66% (start 0.26%).
 - Renders: `runs/renders/{B,F}_{step3,poster}.html` (local), `step3_vs_poster.png`.
+
+## 2026-11-30: bounds rounded
+
+`gil_qa_a0p12.json` rounded to nice values (user): L 3.6 (unchanged), kappa 16.667 -> 17, d_cc 0.05976 -> 0.06,
+d_pc 0.11952 -> 0.12; `1_near_axis.sh`'s flags to match. Steps 1-3 ran at the old values, which are equal or tighter
+on every bound, so they stand (step-3 coils: d_cc 1.014 / 1.002 of the new bound for B / F, kappa 0.98 / 0.98).
+Step 4 onward uses the rounded file.

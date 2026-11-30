@@ -1,6 +1,6 @@
 #!/bin/bash
-# s4: 3D renders to judge coils by eye (EXPERIMENTS.md 4.2): coils of 2.94 m should wrap the plasma without slack
-# loops; the 0.0588 m clearance should look like a real gap between neighbours at 12 coils per half period.
+# s4: 3D renders to judge coils by eye (EXPERIMENTS.md 4.2): coils of 2.9 m should wrap the plasma without slack
+# loops; the 0.059 m clearance should look like a real gap between neighbours at 12 coils per half period.
 #
 #   bash paper/experiments/s4_jorge/render.sh starts      every seed's planar / hinged / free start (confirmed by the
 #                                                         user 2026-11-30)
