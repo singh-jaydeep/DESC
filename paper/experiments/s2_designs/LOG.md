@@ -115,3 +115,5 @@ Verdicts:
   repairs, then force error 3e-2 and an inverted Jacobian); the "final" scores of F's step 2 are not meaningful.
   (3) d_cc 0.80 (node-sampled near-axis rows). Root cause: the first-order near-axis fit only controls the field on
   the axis; iota falls from 0.42 to ~0.35 across the plasma, through 2/5.
+| 2026-11-30 14:53:20 | 15:02:49 | B/2b_gate_trace | 0 |
+| 2026-11-30 15:02:49 | 15:14:32 | F/2b_gate_trace | 0 |
