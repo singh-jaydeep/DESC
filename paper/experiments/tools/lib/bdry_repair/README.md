@@ -22,7 +22,7 @@ at rho 0.8, 0.95 or 1 is below 0.05 of its median there (each on a 64 x 64 grid 
 the larger principal curvature).
 
 `repair` returns `eq` itself, untouched, when the boundary is healthy (`info["action"] == "none"`); pass `force=True`
-to refit anyway. In the paper scripts it runs through `free_boundary.py --repair`, `near_axis/score_fb.py --repair` and
+to refit anyway. In the paper scripts it runs through `free_boundary.py --repair`, `score_fb.py --repair` and
 `single_stage.py --repair-steps`, each logging every repair.
 
 ## How it works

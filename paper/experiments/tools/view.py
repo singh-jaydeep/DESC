@@ -1,6 +1,6 @@
-"""Ported 2026-11-30 from DESC2-poster coil_sandbox/view.py (js/qa-poster); runs on this repo's DESC.
+"""Self-contained 3D HTML viewer for coilsets on an equilibrium (opens offline, no dependencies).
 
-Self-contained 3D HTML viewer for coilsets on an equilibrium (opens offline, no dependencies).
+Ported 2026-11-30 from DESC2-poster coil_sandbox/view.py (js/qa-poster); runs on this repo's DESC.
 
     python view.py work/qa/view.html --eq precise_QA --h5 start=work/qa/start.h5 --h5 run=work/qa/run1/result.h5
     python view.py work/mine/starts.html --eq my_eq.h5 --dir work/mine        # every *.h5 in a directory
@@ -15,8 +15,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.realpath(__file__))
-sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))  # common.py (the poster's sandbox/common.py)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "lib"))  # poster_common.py etc.
 import device  # noqa: E402  (replaces the poster's boot.py: this repo's DESC, device from --device)
 
 device.setup(default="cpu")
@@ -28,7 +27,7 @@ import json  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-import common as S  # noqa: E402
+import poster_common as S  # noqa: E402
 from desc.grid import LinearGrid  # noqa: E402
 from desc.io import load  # noqa: E402
 
@@ -243,7 +242,7 @@ def main():
     plasma = np.asarray(eq.compute("x", grid=g, basis="xyz")["x"]).reshape(64, 32, 3)
     field = surface_field(eq, g, a.field_ref)
     stream = streamlines(eq, a.streamlines) if a.streamlines else None
-    html = open(os.path.join(HERE, "viewer_template.html")).read()
+    html = open(os.path.join(HERE, "lib", "viewer_template.html")).read()
     html = (html.replace("__TITLE__", a.title or f"Coils on {os.path.basename(a.eq)}")
             .replace("__DATA__", json.dumps(data, separators=(",", ":")))
             .replace("__PLASMA__", json.dumps([[[round(float(v), 5) for v in p] for p in row] for row in plasma],

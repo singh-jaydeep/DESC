@@ -1,7 +1,7 @@
 """Near-axis stage: a quasisymmetric near-axis field and two-face coils that reproduce it, optimized together.
 
     python run_na2.py --nfp 2 --nc 5 --iota 0.42 --a 0.12 --dpc ... --dcc ... --Lmax ... --kmax ... --out runs/NAME
-    (run from paper/experiments/tools/near_axis; CPU; writes NAME.npz (the state) and NAME.json (arguments, start and final report))
+    (run from anywhere; CPU; writes NAME.npz (the state) and NAME.json (arguments, start and final report))
 
 After Giuliani et al., JCP 2022: the coils are fitted to the near-axis field and its gradient ON THE AXIS, not to
 B.n on a surface. Units: lengths in m with the axis length fixed to 2 pi (major radius ~ 1 m), B0 = 1 T, currents in
@@ -63,9 +63,9 @@ bounds or weights). Otherwise: axis from --axis0, eta_bar from --eta0, helicity 
 """
 import os, sys, json, time, argparse
 HERE = os.path.dirname(os.path.realpath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "lib"))
+sys.path.insert(0, os.path.join(HERE, "lib"))
 import device; device.setup(default="cpu")
-sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "lib", "near_axis"))  # folded, nae, nae2 (+ pylib)
 import numpy as np
 import jax
 import jax.numpy as jnp

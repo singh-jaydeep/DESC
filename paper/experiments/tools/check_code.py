@@ -5,9 +5,11 @@
     python paper/experiments/tools/check_code.py --fix    (re)make the links
 
 What an experiment uses = every `$CODE/<path>` in its *.sh, plus the tool behind every
-common.sh helper it calls (make_start, render, flatten, perturb_planar, score_start),
-plus lib/ (imported by every tool). Links are relative (code/x -> ../../tools/x), so
-they survive a move of the repository; cloud/app.py remakes them in each container.
+common.sh helper it calls (make_start, render, flatten, perturb_planar, score_start).
+Only scripts: what they import is in tools/lib/. Links are relative
+(code/x -> ../../tools/x), so they survive a move of the repository; cloud/app.py
+remakes
+them in each container.
 """
 
 import glob
@@ -18,29 +20,23 @@ import sys
 TOOLS = os.path.dirname(os.path.realpath(__file__))
 EXPS = os.path.dirname(TOOLS)
 HELPERS = {
-    "make_start": "poster/make_start.py",
-    "render": "poster/view.py",
+    "make_start": "make_start.py",
+    "render": "view.py",
     "flatten": "flatten_coils.py",
     "perturb_planar": "perturb_coils.py",
     "score_start": "score_coils.py",
-}
-# a code/ name -> its place in tools/ (when not the same path)
-WHERE = {
-    "flatten_coils.py": "lib/flatten_coils.py",
-    "make_metrics.py": "metrics/make_metrics.py",
 }
 
 
 def needed(exp):
     """The code/ names the experiment's drivers use."""
-    out = {"lib"}
+    out = set()
     for f in glob.glob(os.path.join(exp, "*.sh")):
         s = open(f).read()
-        for m in re.findall(r"\$CODE/([A-Za-z0-9_./-]+)", s):
-            out.add(m.split("/")[0] if "/" in m else m)
+        out.update(re.findall(r"\$CODE/([A-Za-z0-9_.-]+)", s))
         for fn, tool in HELPERS.items():
             if re.search(rf"(^|[\s;&|(]){fn}\s", s, re.M):
-                out.add(tool.split("/")[0] if "/" in tool else tool)
+                out.add(tool)
     return out
 
 
@@ -53,7 +49,7 @@ def main(fix):
         have = set(os.listdir(code)) if os.path.isdir(code) else set()
         name = os.path.basename(exp)
         for n in sorted(want):
-            target = os.path.join(TOOLS, WHERE.get(n, n))
+            target = os.path.join(TOOLS, n)
             if not os.path.exists(target):
                 print(f"{name}: {n}: no such tool ({target})")
                 bad += 1

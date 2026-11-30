@@ -10,7 +10,7 @@
 # Writes    runs/<D>/1_near_axis/      (ORDER=2: runs/<D>/1_near_axis_o2/)   state.{json,npz}, margins.txt
 # Runs on   CPU, 7-10 min
 #
-# The problem (code/near_axis/run_na2.py, after Giuliani et al. 2022): least squares on the axis shape, eta_bar and the coils.
+# The problem (code/run_na2.py, after Giuliani et al. 2022): least squares on the axis shape, eta_bar and the coils.
 #   Rows: the coils' B and grad B on the axis vs the first-order QS field; iota vs its target; axis length 2 pi.
 #   Coil bounds are PENALTY rows (weight 100), measured at the polyline nodes (80 segments per arc).
 #   Hinges on z = 0 by construction (--mode z0).
@@ -25,7 +25,6 @@ case $D in
 esac
 # the paper bounds (gil_qa_a0p12.json: Gil's QA set at a = 0.12 m), as run_na2.py flags
 BOUNDS=(--a 0.12 --dpc 0.11952 --dcc 0.05976 --Lmax 3.6 --kmax 16.6667)
-NA=$TOOLS/near_axis                                 # run_na2.py and cont.py run from their own folder
 
 if [ "${ORDER:-1}" = 1 ]; then
   OUT=$RUNS/$D/1_near_axis
@@ -38,15 +37,15 @@ if [ "${ORDER:-1}" = 1 ]; then
     --maxiter 600
     --out "$OUT/state"
   )
-  RUN_CWD=$NA run_step "$OUT" $PY "$CODE/near_axis/run_na2.py" "${ARGS[@]}" || exit 1
+  run_step "$OUT" $PY "$CODE/run_na2.py" "${ARGS[@]}" || exit 1
 else
   # VARIANT ORDER=2: cont.py prints the run_na2.py command that continues inputs/near_axis/<SAVED> with every saved
   # argument (second order: w1 10, w2 0.01, wgg 0.1) and only the bounds replaced
   OUT=$RUNS/$D/1_near_axis_o2
   mkdir -p "$OUT"
-  CMD=$(cd "$NA" && $PY cont.py "$INPUTS/near_axis/$SAVED" "$OUT/state" "${BOUNDS[@]}")
+  CMD=$($PY "$CODE/cont.py" "$INPUTS/near_axis/$SAVED" "$OUT/state" "${BOUNDS[@]}")
   eval "set -- $CMD"
-  RUN_CWD=$NA run_step "$OUT" "$@" || exit 1
+  run_step "$OUT" "$@" || exit 1
 fi
 
 # margins: value / bound at the start and the end (d_pc to the near-axis surface r = a, an estimate)

@@ -1,6 +1,6 @@
-"""Ported 2026-11-30 from DESC2-poster coil_sandbox/make_start.py (js/qa-poster); runs on this repo's DESC.
+"""Make a first coilset for an equilibrium, and check it.
 
-Make a first coilset for an equilibrium, and check it.
+Ported 2026-11-30 from DESC2-poster coil_sandbox/make_start.py (js/qa-poster); runs on this repo's DESC.
 
     python make_start.py --eq precise_QA --out work/qa/start_planar.h5
     python make_start.py --eq my_eq.h5 --nc 4 --r-over-a 3.3 --rep arc --B 5 --out work/mine/start_arcB5.h5
@@ -38,8 +38,7 @@ another --r-over-a.
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))  # common.py (the poster's sandbox/common.py)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "lib"))  # poster_common.py etc.
 import device  # noqa: E402  (replaces the poster's boot.py: this repo's DESC, device from --device)
 
 device.setup(default="cpu")
@@ -49,7 +48,7 @@ import json  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-import common as S  # noqa: E402
+import poster_common as S  # noqa: E402
 from desc.coils import (  # noqa: E402
     CoilSet, MixedCoilSet, PiecewisePlanarArcCoil, PolarPlanarArcCoil, initialize_modular_coils)
 from desc.grid import Grid, LinearGrid  # noqa: E402

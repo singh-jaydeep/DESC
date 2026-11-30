@@ -223,7 +223,7 @@ comes after this.
      coil bounds as penalties (weight 100). `--a` is also the radius of the near-axis surface the plasma-coil
      clearance is measured on, so it matches the plasma placement below.
    - Fallback (`ORDER=2 1_near_axis.sh D`, only if the gate fails, with the user): continue the saved second-order
-     state with the new bounds (`near_axis/cont.py`: every saved argument, second order, penalty weight 100). States:
+     state with the new bounds (`tools/cont.py`: every saved argument, second order, penalty weight 100). States:
      B `inputs/near_axis/li_qa2_iota0.30` (4 coils/hp, iota 0.30); F `inputs/near_axis/nc5_s3` (5 coils/hp, iota
      0.42, z = 0, no fold term). Outputs `runs/D/1_near_axis_o2/`, `2_fb12_o2/` (`NA_STEP=1_near_axis_o2
      2_fb12.sh D`), side by side with the first-order path.
@@ -236,7 +236,7 @@ comes after this.
      QS L2 at rho .25/.5/.75/1 reported (the single stage improves QS; no fixed threshold). If the gate fails, run the
      fallback and compare the two at step 2, then decide with the user.
    Log the coil margins before and after (`margins.txt`).
-2. **Near-axis -> DESC -> free boundary at basis 12** (`near_axis/score_fb.py`, as the poster's B and D):
+2. **Near-axis -> DESC -> free boundary at basis 12** (`tools/score_fb.py`, as the poster's B and D):
    `score_fb.py runs/STATE_gil --LMN 12 --a 0.12 --shells 2,4,6,8 --maxiter 60 --repair`. pyQSC surface at
    r = 0.12 m -> fixed-boundary vacuum solve -> free-boundary shells |m|, |n| <= k (`VacuumBoundaryError`,
    proximal-lsq-exact), boundary repair before every shell after the first. Coils: folded near-axis coils ->
@@ -389,7 +389,7 @@ shapes. Mechanism note: `DESC2-poster/.../designE/comparison/why/WHY.md` (m = 2 
   - free: FourierXYZCoil N 8 with the phase pin and relative-speed bounds +-0.5.
 
 ### 3.2 Starts (decided 2026-11-17: every arm cold, 4 seeds each; seed rule changed 2026-11-19: perturbed shapes)
-- Seed 1: circles around the rebuilt plasma at r/a 3.4 (`tools/poster/make_start.py --nc 5 --rep planar --N 8`). Seeds 2-4:
+- Seed 1: circles around the rebuilt plasma at r/a 3.4 (`tools/make_start.py --nc 5 --rep planar --N 8`). Seeds 2-4:
   seed 1's circles with an in-plane low-mode shape change of 0.5 a (section 0 seeds row). The free arm is fitted from
   each seed's planar coils (`--rep xyz --N 8`).
 - Hinged arm: two-face arcs fitted to each seed's planar coils with **both hinges on z = 0**, at each coil's z = 0

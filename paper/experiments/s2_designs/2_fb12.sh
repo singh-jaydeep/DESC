@@ -10,7 +10,7 @@
 #                              eq_fb_k2..k8.h5 (after each shell), eq_fb.h5 (the last), score.json, poincare.png
 # Runs on   GPU, ~2 h on the laptop
 #
-# code/near_axis/score_fb.py: the near-axis coils -> PiecewisePlanarArcCoil (B = 2, M 5; exact); the near-axis surface at
+# code/score_fb.py: the near-axis coils -> PiecewisePlanarArcCoil (B = 2, M 5; exact); the near-axis surface at
 #   r = 0.12 m -> a fixed-boundary vacuum equilibrium at basis 12; then free-boundary shells k = 2, 4, 6, 8 (boundary
 #   modes |m|,|n| <= k free; VacuumBoundaryError, coils fixed, GL 64 nodes per arc; proximal-lsq-exact, maxiter 60);
 #   the boundary angle repaired before every shell after the first. NOTE (gate 2026-11-30): nothing repairs after
@@ -31,7 +31,7 @@ ARGS=(
   --shells 2,4,6,8 --maxiter 60
   --repair                     # boundary-angle repair before every shell after the first
 )
-RUN_CWD=$TOOLS/near_axis run_step "$OUT" $PY "$CODE/near_axis/score_fb.py" "${ARGS[@]}" || exit 1
+run_step "$OUT" $PY "$CODE/score_fb.py" "${ARGS[@]}" || exit 1
 
 # the MixedCoilSet -> one CoilSet(NFP, sym), checked to round-off (positions and field on the boundary)
 [ -f "$OUT/coils_flat.h5" ] ||

@@ -1,7 +1,7 @@
 """Regenerate a design's metrics.json, METRICS.md and figures/ from its data/ folder.
 
-    python paper/experiments/tools/metrics/make_metrics.py DESIGN_DIR [--stages eq,coils,trace,transport,figures,md] [--device gpu|cpu]
-    python paper/experiments/tools/metrics/make_metrics.py --ref precise_QA --out ref_precise_QA.json   (eq metrics + transport "hi")
+    python paper/experiments/tools/make_metrics.py DESIGN_DIR [--stages eq,coils,trace,transport,figures,md] [--device gpu|cpu]
+    python paper/experiments/tools/make_metrics.py --ref precise_QA --out ref_precise_QA.json   (eq metrics + transport "hi")
 
 DESIGN_DIR holds data/eq.h5, data/coils.h5, data/bounds.json and design.json ({"name", "helicity", ...}). Every
 stage updates its own key of metrics.json, so stages can be run separately. Default: every stage. Vacuum throughout.
@@ -64,9 +64,9 @@ if "transport" in STAGES or A.ref:
 if A.device == "gpu":
     os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 REPO = os.environ.get("DESC_REPO") or os.path.abspath(
-    os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "..")
+    os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..")
 )
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "lib"))
 sys.path.insert(0, REPO)
 from desc import set_device  # noqa: E402
 

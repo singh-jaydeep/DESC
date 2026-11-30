@@ -1,7 +1,7 @@
 """Near-axis state -> DESC: coils, a starting equilibrium, and the coils' own vacuum free boundary.
 
     python score_fb.py runs/NAME --LMN 12 --a 0.12 --shells 2,4,6,8 --maxiter 60 --repair [--out DIR]
-    (from paper/experiments/tools/near_axis, GPU; writes OUT/coils.h5, eq_nae_fixed.h5, eq_fb_k<k>.h5, eq_fb.h5, score.json)
+    (GPU; writes OUT/coils.h5, eq_nae_fixed.h5, eq_fb_k<k>.h5, eq_fb.h5, score.json)
 
 The pipeline's step from the near-axis stage to DESC (EXPERIMENTS.md 2.1 step 2). The near-axis model only supplies
 the coils and a first guess; the plasma is then whatever flux surface the coils' own field makes.
@@ -29,10 +29,10 @@ the coils and a first guess; the plasma is then whatever flux surface the coils'
 """
 import os, sys, json, time, argparse
 HERE = os.path.dirname(os.path.realpath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "lib"))
+sys.path.insert(0, os.path.join(HERE, "lib"))
 import device; device.setup(default="gpu")
-sys.path.insert(0, os.path.join(HERE, "pylib"))
-sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "lib", "near_axis", "pylib"))
+sys.path.insert(0, os.path.join(HERE, "lib", "near_axis"))
 import numpy as np
 import jax.numpy as jnp
 import matplotlib

@@ -1,9 +1,9 @@
 """Flatten a MixedCoilSet into ONE CoilSet(NFP, sym) and check it is the same coils.
 
-    python paper/experiments/tools/lib/flatten_coils.py IN_mixed.h5 OUT.h5 --eq EQ.h5 \
+    python paper/experiments/tools/flatten_coils.py IN_mixed.h5 OUT.h5 --eq EQ.h5 \
         [--device cpu]
 
-near_axis/score_fb.py (and the poster's make_start.py) write arc coils as a MixedCoilSet
+score_fb.py (and the poster's make_start.py) write arc coils as a MixedCoilSet
 of one-coil symmetric CoilSets; CoilSetDistanceRows indexes the independent coils of a
 flat CoilSet and fails on that container. This is a container change only: the leaf
 coils (and their frozen arc_ref / rotmat / shift) are carried over unchanged. Port of
@@ -20,7 +20,7 @@ coil_source_grid(coils) (GL 24 per arc); the same number of physical coils.
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "lib"))
 import device  # noqa: E402
 
 device.setup(default="cpu")

@@ -60,9 +60,8 @@ Open questions for the user: none outstanding (2026-11-20).
 paper/experiments/
   README.md            this board
   common.sh            sourced by every driver: paths, run_step (record + memory cap), helpers; its header lists all
-  tools/               the ONE real copy of every Python tool (stage2.py, single_stage.py, free_boundary.py,
-                       trace_lines.py, near_axis/, lib/, metrics/, poster/ (make_start.py, view.py), seeds and
-                       scoring helpers, check_code.py)
+  tools/               the ONE real copy of every script a driver runs, as a flat list (tools/README.md);
+                       tools/lib/ = the modules they import (dense_check, bdry_repair/, near_axis/, poster helpers)
   EXPERIMENTS.md       the spec (what each experiment runs and why; decisions dated)
   inputs/              starts, bounds, equilibria, near-axis states; pinned in MANIFEST.sha256
   reference/           the Gil et al. paper the bounds come from (untracked)
@@ -71,7 +70,7 @@ paper/experiments/
     README.md            steps in order, outputs, open points
     <k>_<step>.sh        the drivers: a header (what, how to run, reads, writes, where), the settings, then each
                          tool call as a commented argument list
-    code/                LINKS into tools/: exactly the tools this experiment's drivers use (open them here)
+    code/                LINKS into tools/: exactly the scripts this experiment's drivers run (open them here)
     LOG.md, PROBLEMS.md, findings.md, starts_figs/
     runs/                outputs (text tracked in git; .h5/.npy/.npz and runs/_dry/ not)
 ```

@@ -1,1 +1,1 @@
-../../tools/lib/flatten_coils.py
+../../tools/flatten_coils.py
