@@ -16,7 +16,7 @@ The dense check (``evaluate``) is independent of the optimization's own grids:
          unless vacuum)
 ``margins`` = value / bound; ``verdict`` is STRICT (any margin past 1, or a link,
 fails).
-The paper reads feasibility at 1% (paper/EXPERIMENTS.md section 0) and reports the
+The paper reads feasibility at 1% (paper/experiments/EXPERIMENTS.md section 0) and reports the
 strict margins.
 """
 
@@ -32,7 +32,7 @@ from desc.grid import LinearGrid
 
 # Default for non-absolute files: Gil et al., PRE 114, 025202, QH set (Sec. III B;
 # a = 1.7 m reactor). The paper's bounds files are all absolute and per configuration
-# (QA set for QA plasmas): see paper/EXPERIMENTS.md section 0.
+# (QA set for QA plasmas): see paper/experiments/EXPERIMENTS.md section 0.
 REACTOR_A = 1.7
 REACTOR = dict(length_per_half_period=160.0, kappa=1.0, d_cc=0.8, d_pc=1.5)
 UPPER, LOWER = ("L", "kappa"), ("dcc", "dpc")

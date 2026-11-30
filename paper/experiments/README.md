@@ -9,7 +9,7 @@ the work it describes.
 | what | where | when to update |
 |---|---|---|
 | status, next action, blockers | **this file**, the board below | whenever a step finishes, starts, fails, or gets blocked |
-| settings and decisions (the spec) | `paper/EXPERIMENTS.md` (one section per experiment; section 0 = conventions for all) | when the user decides something: write it there, marked "decided YYYY-MM-DD (user)"; drivers follow the spec, never the other way round |
+| settings and decisions (the spec) | `paper/experiments/EXPERIMENTS.md` (one section per experiment; section 0 = conventions for all) | when the user decides something: write it there, marked "decided YYYY-MM-DD (user)"; drivers follow the spec, never the other way round |
 | journal of a section | `<section>/LOG.md`: one row per launch (automatic), plus hand notes: what was looked at, what was chosen, why | after every launch you look at, every choice you make |
 | results of a section | `<section>/findings.md` (summary tables, figures, the trade-offs taken) | when a result is accepted |
 | what each run optimizes, exactly | `<section>/PROBLEMS.md`, generated (`DRY=1 bash <driver>`, then `python paper/experiments/tools/problems.py <section>`) | regenerate when a driver or its starts change |
@@ -48,6 +48,9 @@ Open questions for the user: none outstanding (2026-11-20).
 - 2026-11-19: single stage `--pc-gap 0.002`; Jorge objective grid 25 x 25; s3 trace offsets 0.01-0.15 m; Modal for
   the faces sweep and the single stage.
 - 2026-11-19: near axis first order first; the second-order states are the fallback (gate after step 2).
+- 2026-11-30: paper/experiments/ made self-contained (tools/, inputs/, code/ links, flat drivers), and everything else
+  under paper/ removed (user): the spec is now `experiments/EXPERIMENTS.md`, the Gil paper `reference/` (untracked), the
+  port's 8a basins finding `s2_designs/background/`; legacy inputs pruned (in git history).
 - 2026-11-20: near-axis expansion stays a start only (DESC's `from_near_axis`, no near-axis constraints): the plasma
   is the coils' free-boundary surface.
 
@@ -60,7 +63,9 @@ paper/experiments/
   tools/               the ONE real copy of every Python tool (stage2.py, single_stage.py, free_boundary.py,
                        trace_lines.py, near_axis/, lib/, metrics/, poster/ (make_start.py, view.py), seeds and
                        scoring helpers, check_code.py)
+  EXPERIMENTS.md       the spec (what each experiment runs and why; decisions dated)
   inputs/              starts, bounds, equilibria, near-axis states; pinned in MANIFEST.sha256
+  reference/           the Gil et al. paper the bounds come from (untracked)
   cloud/               Modal: the same drivers on A100s, outputs on a Volume, harvested back (cloud/README.md)
   s<N>_<name>/         one per EXPERIMENTS.md section:
     README.md            steps in order, outputs, open points

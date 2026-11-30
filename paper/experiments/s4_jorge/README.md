@@ -1,6 +1,6 @@
 # s4_jorge: Jorge 2022 QI stage 2 (hinged C at a 2% cap; planar and free controls)
 
-Spec: `paper/EXPERIMENTS.md` section 4 (it governs). Status: **set up, not started**. Independent of s2/s3.
+Spec: `paper/experiments/EXPERIMENTS.md` section 4 (it governs). Status: **set up, not started**. Independent of s2/s3.
 
 Equilibrium `inputs/equilibria/jorge_vac.h5` (one-period QI, vacuum, NFP 1), 12 unique coils per half period,
 bounds `inputs/bounds/gil_jorge_L40.json` (Gil's QH set at DESC's a, per-coil length 2.94 m: the stated

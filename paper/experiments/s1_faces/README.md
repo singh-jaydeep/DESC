@@ -1,6 +1,6 @@
 # s1_faces: field error vs number of planar faces (precise_QA, precise_QH)
 
-Spec: `paper/EXPERIMENTS.md` section 1 (it governs). Status: **set up; new starts built 2026-11-19 (LOG.md)**. Runs last of the four
+Spec: `paper/experiments/EXPERIMENTS.md` section 1 (it governs). Status: **set up; new starts built 2026-11-19 (LOG.md)**. Runs last of the four
 (largest compute).
 
 ## Files

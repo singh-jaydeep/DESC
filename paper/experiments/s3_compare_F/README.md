@@ -1,6 +1,6 @@
 # s3_compare_F: planar vs hinged vs free coils on design F
 
-Spec: `paper/EXPERIMENTS.md` section 3 (it governs). Status: **set up, waiting for s2** (needs F60's final
+Spec: `paper/experiments/EXPERIMENTS.md` section 3 (it governs). Status: **set up, waiting for s2** (needs F60's final
 equilibrium, `../s2_designs/runs/F60/5_fb14/eq_fb.h5`).
 
 Claim: how much of the free coils' B.n the hinged coils recover against planar coils, at equal bounds

@@ -1,6 +1,6 @@
 # s2_designs: the two QA designs, B and F, rebuilt through one pipeline
 
-Spec: `paper/EXPERIMENTS.md` section 2 (it governs; this folder only runs it). Status: **RUNNING** (step 3 on Modal; see the board).
+Spec: `paper/experiments/EXPERIMENTS.md` section 2 (it governs; this folder only runs it). Status: **RUNNING** (step 3 on Modal; see the board).
 Bounds for every stage: `paper/experiments/inputs/bounds/gil_qa_a0p12.json` (Gil's QA set at a = 0.12 m; confirmed with the
 user 2026-11-19).
 

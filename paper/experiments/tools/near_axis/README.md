@@ -47,5 +47,5 @@ Every other flag stays at its default, which switches it off:
 | `--imax` (2.0), `--wpen` (100), `--K`/`--Kax` (5), `--nphi`/`--ntheta`, `--hessian` | current cap, penalty weight, resolution, solver | defaults |
 
 `nae2.py` is only used for `--order 2`. Step 2 (`score_fb.py`) uses first-order information only (pyQSC from the
-axis and eta_bar). Not moved here on 2026-11-30 (unused by the drivers; left in `paper/near_axis/` for deletion):
+axis and eta_bar). Not carried over (unused by the drivers; deleted 2026-11-30, in git history):
 `ncchain.py` (the poster's coil-count chain), `to_desc.py`, `test_nae.py`, `refs/` (provenance of the saved states).
