@@ -28,7 +28,8 @@ def repair(eq, chunk=200, verbose=0, say=print, force=False, rule="chordal", max
 
     rule / max_steps / guards: see refit.reparametrize (max_steps=0 is the old fixed equal-arclength refit).
     interior: a key of interior.INTERIOR or a callable f(eq, surface, chunk, verbose).
-    If the re-solved edge still folds, the refit is redone with fewer label steps (down to the fixed-label fit).
+    If the re-solved edge still folds, or the interior solve fails, the refit is redone with fewer label steps (down to
+    the fixed-label fit).
     """
     bad, h0 = needs_repair(eq, healthy)
     if not (bad or force):
@@ -41,7 +42,14 @@ def repair(eq, chunk=200, verbose=0, say=print, force=False, rule="chordal", max
         surf, hist = reparametrize(eq, rule=rule, max_steps=steps, say=say if verbose else None,
                                    **guards)
         kept = [h for h in hist if h["kept"]]
-        new = solve(eq, surf, chunk=chunk, verbose=verbose)
+        try:
+            new = solve(eq, surf, chunk=chunk, verbose=verbose)
+        except Exception as e:  # noqa: BLE001  (2026-11-30, B: continuation gave up on a relabelled surface)
+            if steps == 0 or not kept[-1]["step"]:
+                raise
+            say(f"REPAIR: interior solve failed after {kept[-1]['step']} label steps ({e!r:.120}); retrying with fewer")
+            steps = kept[-1]["step"] - 1
+            continue
         bad1, h1 = needs_repair(new, healthy)
         if not bad1 or steps == 0:
             break
