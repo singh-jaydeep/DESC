@@ -20,9 +20,9 @@ Magnetic axis at phi = 0 (Z = 0 by stellarator symmetry): start at the equilibri
    Also per line: the winding-number iota and the mirror ratio (Bmax - Bmin) / (Bmax +
    Bmin) of |B| along its first 40 turns.
 Writes OUT/score.json (axis, per-line iota, residual, nested, mirror ratio, the largest
-nested offset) and OUT/lines.png. Zoomed sections:
-paper/experiments/s4_jorge/zoom_poincare.py. Ported from the --trace-only path of
-coil_sandbox/1012_QI/score_trace.py (js/qa-poster).
+nested offset), OUT/crossings.npz and OUT/lines.png (zoomed on the plasma). Zoomed
+sections: paper/experiments/s4_jorge/zoom_poincare.py. Ported from the --trace-only
+path of coil_sandbox/1012_QI/score_trace.py (js/qa-poster).
 """
 
 import argparse
@@ -177,15 +177,26 @@ ok = [ln for ln in lines if not ln["lost"] and ln["nested"]]
 log["largest_nested_offset"] = max((ln["offset"] for ln in ok), default=None)
 stamp(f"largest offset on a smooth surface: {log['largest_nested_offset']}")
 
+np.savez(
+    os.path.join(a.out, "crossings.npz"), r=r, z=zz, rA=rA, zA=zA, phis=phis, offs=offs
+)
+# zoom on the plasma: +-2.5 x the outermost nested line's mean radius around the axis
+# (escaped lines would otherwise set the scale); nested lines C0, broken ones C3
+win = 2.5 * max((ln["mean_radius"] for ln in ok), default=0.1)
 fig, axs = plt.subplots(2, 3, figsize=(15, 9))
 npl = a.nplane // NFP
 for ax, k in zip(axs.flat, range(0, npl, max(1, npl // 6))):
-    for j in range(len(offs)):
-        ax.plot(r[k::npl, j + 1], zz[k::npl, j + 1], ".", ms=1.5, color="C0")
+    for j, ln in enumerate(lines):
+        c = "C0" if ln.get("nested") else "C3"
+        ax.plot(r[k::npl, j + 1], zz[k::npl, j + 1], ".", ms=1.0, color=c)
     ax.plot(rA[k::npl], zA[k::npl], "k+")
+    ax.set_xlim(rA[k] - win, rA[k] + win)
+    ax.set_ylim(zA[k] - win, zA[k] + win)
     ax.set_aspect("equal")
     ax.set_title(f"phi = {phis[k]:.3f}")
-fig.suptitle(f"{os.path.basename(a.coils)}: field lines")
+fig.suptitle(
+    f"{os.path.basename(a.coils)}: field lines (blue nested, red broken or lost)"
+)
 fig.savefig(os.path.join(a.out, "lines.png"), dpi=110, bbox_inches="tight")
 json.dump(log, open(os.path.join(a.out, "score.json"), "w"), indent=1)
 stamp(f"wrote {a.out}")
