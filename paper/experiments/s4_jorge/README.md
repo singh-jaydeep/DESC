@@ -26,10 +26,10 @@ stage2.py records (`cmd.txt`, `run.log`, `outer.json`, `result.json`, `result.h5
 ## Poster references (comparison, not target)
 
 R0 1.41e-2 / 17.5%; C_bn002 5.30e-3 / 2.3%; planar P0c 3.34e-2 / 22.4%; no free-coil reference. No published-coil
-reference either (4.2): the authors' data in `paper/jorge/reference/` (copied by the user, untracked) has no coil
+reference either (4.2): the authors' data in `reference/` (copied by the user, untracked) has no coil
 files.
 
 ## Open
 
 - Objective eval grid: 25 x 25 at NFP 1, kept (decided 2026-11-19).
-- Bounds by eye (starts and R0 renders) before the production chain.
+- Bounds by eye: starts confirmed by the user 2026-11-30; R0 renders still to show.

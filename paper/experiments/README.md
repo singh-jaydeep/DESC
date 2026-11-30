@@ -26,19 +26,44 @@ Rules (from the user; also in memory):
 - Commit run records (`runs/`) and `inputs/` with `git commit --no-verify`: the whitespace hooks would edit them;
   code and docs go through the hooks.
 
+## For the agents running an experiment
+
+Each experiment has a `HANDOFF.md` (mission, state, next commands, decisions to bring the user). Read, in order:
+this board, your `HANDOFF.md`, your section of `EXPERIMENTS.md`, your `README.md` and `LOG.md`, then your drivers
+(their headers and argument lists are the exact problems; `code/` holds the scripts they run).
+
+**Before every launch**: `DRY=1 bash <driver>`, `python paper/experiments/tools/problems.py <experiment>`, read
+`PROBLEMS.md`, then show the user the settings and wait for the OK. **While running**: ask before stopping a run;
+render and look at every coilset you call a result; report regressions against the poster (B.n, QS, iota, nested
+surfaces) before going on. **After**: a `LOG.md` note (what you looked at, what you chose and why), this board's row,
+`findings.md` when a result is accepted; commit run records with `git commit --no-verify`, code and docs through the
+hooks; push.
+
+**Compute** (user, 2026-11-30): the stellar-AI cluster first, Modal if its queue is too long.
+- Cluster: the drivers run as they are. Environment: Python 3.12 with `cloud/requirements.txt` (the laptop's
+  desc-env2 pins: jax[cuda12] 0.9.2, numpy 2.4.6, ...) and this repo's DESC (common.sh sets `PYTHONPATH` to the repo).
+  No memory cap there (common.sh skips it without systemd-run; `NO_CAP=1` forces it off). One array task per run: the
+  command for a job name is `python -c "import sys; sys.path.insert(0, 'paper/experiments/cloud'); import jobs;
+  print(jobs.JOBS['NAME']['cmd'])"` (names and groups: `cloud/jobs.py`). Finished steps (`DONE`) are skipped, so
+  resubmitting is safe. Bring run records back to this checkout (commit and push from the cluster, or rsync `runs/`).
+- Modal: `cloud/README.md` (`modal run --detach paper/experiments/cloud/app.py --jobs <group>`, then
+  `cloud/harvest.py <experiment>`); commit first (the image ships the working tree).
+- Laptop: one heavy job at a time under the 12 GB cap (8 GB GPU); fine for traces, renders and single stage-2 runs.
+
 ## Board
 
-Updated 2026-11-30. Run order (EXPERIMENTS.md): s2 -> s3 and s4 -> s1 -> optional O1.
+Updated 2026-11-30. Dependencies: s3 needs s2's F60 (step 5); s1 and s4 depend on nothing and can run in parallel with
+s2 on the cluster or Modal (EXPERIMENTS.md's order s2 -> s3, s4 -> s1 was the laptop's one-job-at-a-time order).
 
 | section | status | done | next action | blocked on |
 |---|---|---|---|---|
-| `s2_designs/` (designs B, F) | **step 3 accepted; step 4 next** | steps 1-3 for B and F (2026-11-20 .. 30); gate: B narrow pass, F failed (2/5), F rerun from shell 4; step 3: F's 2/5 islands gone, both nested past the edge; renders `runs/renders/` (`render.sh step3`) | **step 4 polish** (`4_polish.sh B`, `4_polish.sh F from_k4`), then 5-6. Measure how much of the B.n gap to the poster (11x B, 27x F after step 3; tighter L and d_cc active) the polish recovers | - |
-| `s3_compare_F/` (planar / hinged / free on F) | set up | drivers; starts prototyped on the poster's F: hinges at the z = 0 crossings (`LOG.md`); trace offsets decided | after s2's F60: `build_starts.sh`, `DRY=1 run.sh`, launch | s2 (F60's final equilibrium) |
-| `s4_jorge/` (Jorge QI) | **ready to run** | drivers; perturbed seeds s1-s4 (`starts_figs/`); 32/32 dry builds on the new seeds clean, all unlinked, cc slots <= 10,836 of 30,000 (`PROBLEMS.md`); eval grid 25 x 25 kept; **starts confirmed by eye 2026-11-30 (user)** | the ladder (`1_ladder.sh`), then `render.sh R0` and show the user (second by-eye check) | - (heavier compute: next agent) |
-| `s1_faces/` (faces sweep) | seeds built | perturbed seeds (`starts_figs/`), QA dry builds 64/64 (`PROBLEMS.md`); watch QH s4/s7 (d_pc 0.51/0.37 at the start) | QH dry builds (queued 2026-11-20 after s4's); then `s1_QA` (120 jobs) on Modal | the user's go (~70 A100-h in all) |
+| `s2_designs/` (designs B, F) | **step 3 accepted; step 4 next; handoff ready** (`HANDOFF.md`) | steps 1-3 for B and F (2026-11-20 .. 30); gate: B narrow pass, F failed (2/5), F rerun from shell 4; step 3: F's 2/5 islands gone, both nested past the edge; renders `runs/renders/` (`render.sh step3`) | **step 4 polish** (`4_polish.sh B`, `4_polish.sh F from_k4`), then 5-6. Measure how much of the B.n gap to the poster (11x B, 27x F after step 3; tighter L and d_cc active) the polish recovers | - |
+| `s3_compare_F/` (planar / hinged / free on F) | set up; **handoff ready** (`HANDOFF.md`) | drivers; starts prototyped on the poster's F (hinges at the z = 0 crossings); trace offsets decided | `build_starts.sh`, dry builds, launch (HANDOFF.md) | s2 (F60's final equilibrium, step 5) |
+| `s4_jorge/` (Jorge QI) | **ready to run; handoff ready** (`HANDOFF.md`) | seeds s1-s4, 32/32 dry builds clean, **starts confirmed by eye (user, 2026-11-30)**; eval grid 25 x 25 | the ladder (`1_ladder.sh`), then `render.sh R0` for the user (HANDOFF.md) | - (compute: cluster first) |
+| `s1_faces/` (faces sweep) | **ready to run; handoff ready** (`HANDOFF.md`) | seeds QA 4 / QH 8, dry builds 64 + 128 clean; cloud jobs `s1_QA`, `s1_QH`; smoke test 2026-11-30 (HANDOFF.md) | measure queue and per-run time on stellar-AI, tell the user the wall time, then `s1_QA` (120) and `s1_QH` (240) | the user's go |
 | `cloud/` (Modal) | **works** (note: `--detach` with several jobs works; both s2_gate containers ran) | app, jobs, harvest; `smoke_dry` passed on Modal 2026-11-20 (A100-40GB, 1.5 min; start check identical to the laptop's; harvest verified) | ready for real jobs | - |
 
-Open questions for the user: none outstanding (2026-11-20).
+Open questions for the user (2026-11-30): none outstanding; the next ones come from s2 step 4 (B.n gap) and s4's R0 renders.
 
 ## Recent decisions (details in EXPERIMENTS.md and the LOGs)
 
