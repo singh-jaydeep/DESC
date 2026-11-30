@@ -172,3 +172,12 @@ Open for step 4 / the user: B's 2/9 chain and edge iota; F's edge iota and core 
 d_pc 0.11952 -> 0.12; `1_near_axis.sh`'s flags to match. Steps 1-3 ran at the old values, which are equal or tighter
 on every bound, so they stand (step-3 coils: d_cc 1.014 / 1.002 of the new bound for B / F, kappa 0.98 / 0.98).
 Step 4 onward uses the rounded file.
+
+## 2026-11-30: single-stage weights as plain weights
+
+`single_stage.py` now takes plain DESC weights (`--w-*`) instead of tolerances (`--tau-*`, weight 1 / (tau x
+scale)). Step 3 (B base, F from_k4) ran with the tau form; its effective weights were B.n 318.3, QS 177.9 (B) /
+175.5 (F) per surface, A 14.08, iota 454.5 (B) / 277.8 (F), V 683.8 (B) / 705.6 (F), L 27.78, kappa 23.41,
+d_cc 1673, d_pc 836.7, fold 55.13 (F), band 100. The driver now carries them rounded to 2 significant figures
+(320, 180, 14, 450 / 280, 700, 28, 23, 1700, 840, 55, 100: every change <= 2.6%), so a rerun of step 3 would not
+be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.

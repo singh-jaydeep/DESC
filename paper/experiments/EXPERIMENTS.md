@@ -289,14 +289,14 @@ before the polish, and the back-offs.
    1.6`, `--plasma-mn 40,40`. Stage-2 polish follows section 0 (plasma-coil hard minimum first; coil-coil rows).
 5. **Uniform settings**: current band +-0.5 in single stage and polish for both; A in [6.6, 7.6]; iota floor =
    (nearest low-order rational below the edge) + 0.025: B 0.22 (edge clear of 1/5), F 0.36 (clear of 1/3);
-   k = 1..6 at basis 12; `tau_bn 5e-4`, `tau_qs_rel 0.15` as the baseline (but see 7); final free boundary at basis 14;
+   k = 1..6 at basis 12; the weights of 2.3 as the baseline (but see 7); final free boundary at basis 14;
    curvature on LinearGrid(N = 300) (section 0).
 6. **Multistart at stage 5 only**: best of 3 polishes (different variable scalings or slightly perturbed starts),
    spread reported (8a: two KKT points 15x apart in B.n on F's polish).
 7. **QS quality is a goal, not only a constraint.** Poster feedback: the QS of B and F (L2 0.9-1.0% at the edge) is
    not presentation quality. Where there is a trade-off, the agent should **give up some coil B.n to gain QS**: the
    coil field error of these designs is already very low (free-boundary B.n rms 1e-5 to 4e-5), so it has room. Levers
-   in the single stage: smaller `--tau-qs-rel`, larger `--tau-bn`, QS surfaces (`--qs-rho`), the A window. Be
+   in the single stage: larger `--w-qs`, smaller `--w-bn`, QS surfaces (`--qs-rho`), the A window. Be
    explicit: every variant tried is logged with its (QS L2 at the four radii, free-boundary B.n rms and max, iota,
    A, eps_eff) next to the baseline, and the summary states which trade-off was taken and why. Reference point for
    "presentation quality": precise_QA scored by the same `metrics/make_metrics.py` QS metric. Limits: the polished
@@ -308,24 +308,28 @@ before the polish, and the back-offs.
 fixed Psi, p = 0, current = 0, boundary modes outside |m|, |n| <= k and R_00 fixed, sum of coil currents fixed, every
 hinge at z = 0 (exact). Per k: maxiter 50, ftol = xtol = 1e-6, gtol 1e-8; inner equilibrium solves at tol 1e-6;
 perturbation order 2; secant Hessian; `--repair-steps` (repair before every k, logged). Weighted least squares,
-each term's weight 1 / (tau x its scale), so a term whose rows all sit at their tolerance costs 1/2. Coil bounds
+min 1/2 sum (w r)^2 with plain weights w (DESC's `weight`, residuals in physical units; bounded rows enter as their
+violation). **Changed 2026-11-30 (user: plain weights, as in the literature)**: the weights were set as 1 / (tau x
+scale) (a term at its tolerance tau costs 1/2); the values below are those of B's and F's step-3 runs rounded to 2
+significant figures (exact values in the "step 3 used" column; steps 1-3 ran with them). Coil bounds
 from `--bounds gil_qa_a0p12.json` (Gil's QA set at a = 0.12 m, 2.2.3), absolute, so they stay fixed while the boundary
 moves:
 
-| term | definition | tolerance (flag, value) | grid |
-|---|---|---|---|
-| B.n | `VacuumBoundaryBn`, rms B.n / <|B|> on the moving boundary, normalization frozen at the start | `--tau-bn 5e-4` | `LinearGrid(M=25, N=25)` on rho = 1; coil source GL 64 per arc |
-| QS | `QuasisymmetryBoozer` (1, 0), unnormalized, one term per rho in .25, .5, .75, 1, weight / sqrt(4) | `--tau-qs-rel 0.15` x the **start's** rms over the four surfaces (anchor frozen in `anchors.json`) | `LinearGrid(2 M_grid, 2 N_grid)` per surface; Boozer M_booz = 2M, N_booz = 2N (DESC default) |
-| aspect ratio | A in [6.6, 7.6] | `--tau-A 0.01` x mean of the window | |
-| iota floor | iota >= floor on 20 surfaces rho 0.05..1 | `--tau-iota 0.01` x floor | `LinearGrid(M_grid, N_grid)` |
-| volume | within +-2% of the start (`--vol-band 0.02`) | `--tau-V 0.005` x V0 | |
-| L, kappa | <= bounds | `--tau-L 0.01`, `--tau-kappa 0.01` | length composite GL 24 per arc; curvature `--coil-grid-n 300` (section 0; driver default 150) |
-| d_cc, d_pc | smooth top-k rows, `--rows-select 1.6`, `--cc-rows 40000 --pc-rows 32000` (starting k); plasma rows on `LinearGrid(M=40, N=40, sym)` following the boundary with **`--pc-gap 0.002`** (decided 2026-11-19, user: the gap computed at build is a worst case, 112 mm = 94% of d_pc on F at 40 x 40, every row violated; the measured node-minimum error on the poster's B and F coils is <= 0.25 mm; `experiments/s2_designs/LOG.md`). Gaps and active rows are logged (ROWS lines) | `--tau-rows 0.01` x bound | coil-coil node grid chosen at build (gap <= 2% of d_cc) |
-| fold (F) | cos(fold) >= cos(fold_max) | `--tau-shape 0.02`: 2% of fold_max in angle (cos tolerance 0.02 fold_max sin fold_max) | |
-| current band | each current within (1 -+ 0.5) x mean | `--tau-shape 0.02` x 0.5 | |
+| term | definition | weight (flag, value) | step 3 used (was tau form) | grid |
+|---|---|---|---|---|
+| B.n | `VacuumBoundaryBn`, rms B.n / <|B|> on the moving boundary, normalization frozen at the start | `--w-bn 320` | 318.3 (tau 5e-4, x 2 pi grid norm) | `LinearGrid(M=25, N=25)` on rho = 1; coil source GL 64 per arc |
+| QS | `QuasisymmetryBoozer` (1, 0), unnormalized, one term per rho in .25, .5, .75, 1, same weight per surface | `--w-qs 180` | B 177.9, F 175.5 (tau 0.15 x the start's rms, / sqrt(4)) | `LinearGrid(2 M_grid, 2 N_grid)` per surface; Boozer M_booz = 2M, N_booz = 2N (DESC default) |
+| aspect ratio | A in [6.6, 7.6] | `--w-A 14` | 14.08 (tau 0.01 x 7.1) | |
+| iota floor | iota >= floor on 20 surfaces rho 0.05..1 | `--w-iota` B 450, F 280 | B 454.5, F 277.8 (tau 0.01 x floor) | `LinearGrid(M_grid, N_grid)` |
+| volume | within +-2% of the start (`--vol-band 0.02`) | `--w-V 700` | B 683.8, F 705.6 (tau 0.005 x V0) | |
+| L, kappa | <= bounds | `--w-L 28`, `--w-kappa 23` | 27.78, 23.41 (tau 0.01 x bound; kappa x the grid norm 0.256) | length composite GL 24 per arc; curvature `--coil-grid-n 300` (section 0; driver default 150) |
+| d_cc, d_pc | smooth top-k rows, `--rows-select 1.6`, `--cc-rows 40000 --pc-rows 32000` (starting k); plasma rows on `LinearGrid(M=40, N=40, sym)` following the boundary with **`--pc-gap 0.002`** (decided 2026-11-19, user: the gap computed at build is a worst case, 112 mm = 94% of d_pc on F at 40 x 40, every row violated; the measured node-minimum error on the poster's B and F coils is <= 0.25 mm; `experiments/s2_designs/LOG.md`). Gaps and active rows are logged (ROWS lines) | `--w-cc 1700`, `--w-pc 840` | 1673, 836.7 (tau 0.01 x bound) | coil-coil node grid chosen at build (gap <= 2% of d_cc) |
+| fold (F) | cos(fold) >= cos(fold_max) | `--w-fold 55` | 55.13 (cos tolerance 0.02 fold_max sin fold_max) | |
+| current band | each current within (1 -+ 0.5) x mean | `--w-band 100` | 100 (tau 0.02 x 0.5) | |
 
-QS levers for 2.2.7 are `--tau-qs-rel`, `--tau-bn`, `--qs-rho` and the A window; since tau_qs is relative to the
-start, a rung or rerun from a better start asks for proportionally better QS.
+QS levers for 2.2.7 are `--w-qs`, `--w-bn`, `--qs-rho` and the A window. The QS weight is now fixed, not relative to
+the start's QS (the tau form scaled it by 1 / the start's rms), so a rerun from a better start asks for the same
+weight, not proportionally better QS.
 
 **Stage-2 polish** (`stage2.py`, section 0 otherwise; on `eq_k6.h5`, or F60's final equilibrium for the 45/30 rungs):
 `--bounds gil_qa_a0p12.json --vacuum --fix-hinge-z 0 [--fold-max 60|45|30]

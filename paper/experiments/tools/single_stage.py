@@ -4,7 +4,7 @@
         --bounds B.json --out DIR \
         --fix-hinge-z 0 [--fold-max 60 --fold-sides-from STAGE2/result.json] \
         --A-min 6.8 --A-max 7.6 --iota-min 0.35 --qs-rho 0.25,0.5,0.75,1.0 \
-        --tau-bn 5e-4 --tau-qs-rel 0.15 --pc-gap 0.002 --kmin 1 --kmax 6 --repair-steps
+        --w-iota 450 --pc-gap 0.002 --kmin 1 --kmax 6 --repair-steps
 
 UNKNOWNS: the equilibrium (vacuum, fixed boundary at each step) and the coils.
 For k = kmin..kmax (continuation) one ``proximal-lsq-composite`` solve:
@@ -14,35 +14,35 @@ For k = kmin..kmax (continuation) one ``proximal-lsq-composite`` solve:
     ForceBalance, fixed Psi, p = 0, current = 0, R_00 and every boundary mode with
     max(|m|, |n|) > k fixed, the sum of the coil currents fixed, and with --fix-hinge-z
     every hinge at that height (``FixHingeHeight``; the start is snapped onto it).
-  objective: min 1/2 sum r^2, one weighted least-squares problem whose bounded rows
-    enter as max(0, violation) and are kept exact as hinges in the model. Each term is
-    scaled by 1 / (tau x scale), so a term AT its tolerance costs 1/2: for the rms-type
-    terms (marked rms) that is the rms over the rows, for the others each row alone.
+  objective: min 1/2 sum_i (w_i r_i)^2, one weighted least-squares problem whose bounded
+    rows enter as max(0, violation) and are kept exact as hinges in the model. Each term
+    has a plain weight w (--w-*), passed as DESC's ``weight`` (normalize=False, so the
+    residuals are in physical units). Until 2026-11-30 the weights were set as
+    1 / (tau x scale); the defaults are those values for designs B and F, rounded.
 
-  Terms, as "name: residual; tau and scale":
+  Terms, as "name: residual; weight flag (default)":
   - B.n (rms): VacuumBoundaryBn, B_coils.n on the moving boundary, LinearGrid(--eval-mn)
     on rho = 1, coil source GL --src-gl per arc; rows are the area-weighted B.n / <|B|>
-    with <|B|> frozen at the start. --tau-bn.
+    with <|B|> frozen at the start. --w-bn (320).
   - QS (rms): QuasisymmetryBoozer (--helicity), unnormalized Boozer symmetry-breaking
     |B| modes, one term per --qs-rho surface on LinearGrid(2 M_grid, 2 N_grid),
-    M_booz = 2M, N_booz = 2N. tau_qs = --tau-qs-rel x the START's rms over the surfaces
-    (frozen in anchors.json); the weight also carries 1 / sqrt(number of surfaces).
-  - aspect ratio: A outside [--A-min, --A-max]. --tau-A x the window's mean.
-  - iota floor (rms): |iota| below --iota-min on 20 surfaces rho 0.05..1. --tau-iota x
-    iota-min.
-  - volume: V outside V0 (1 -+ --vol-band), V0 at the start. --tau-V x V0.
-  - coil length: L_i above L (composite GL 24 per arc). --tau-L x L.
-  - curvature (rms): |kappa| above kappa on LinearGrid(--coil-grid-n). --tau-kappa x
-    kappa.
+    M_booz = 2M, N_booz = 2N. --w-qs (180), the same weight on every surface; the
+    start's rms is recorded in anchors.json.
+  - aspect ratio: A outside [--A-min, --A-max]. --w-A (14).
+  - iota floor (rms): |iota| below --iota-min on 20 surfaces rho 0.05..1. --w-iota
+    (required: 450 for B's floor 0.22, 280 for F's 0.36).
+  - volume: V outside V0 (1 -+ --vol-band), V0 at the start. --w-V (700).
+  - coil length: L_i above L (composite GL 24 per arc). --w-L (28).
+  - curvature (rms): |kappa| above kappa on LinearGrid(--coil-grid-n). --w-kappa (23).
   - coil-coil: CoilSetDistanceRows below d_cc (rows within --rows-select x d_cc,
-    --cc-rows slots, node grid chosen at build). --tau-rows x d_cc.
+    --cc-rows slots, node grid chosen at build). --w-cc (1700).
   - plasma-coil: PlasmaCoilSetDistanceRows below d_pc against the MOVING boundary,
     LinearGrid(--plasma-mn), --pc-rows slots, gap --pc-gap (default computed at build).
-    --tau-rows x d_pc.
-  - fold (optional): ArcFold, cos(fold) below cos(--fold-max). --tau-shape x
-    fold_max sin(fold_max), i.e. tau-shape x fold_max in angle.
-  - turning (optional): HingeTurningAngle, the same form with --turn-max.
-  - current band (optional): I_i / <I> outside 1 -+ --current-band. --tau-shape x band.
+    --w-pc (840).
+  - fold (optional): ArcFold, cos(fold) below cos(--fold-max). --w-fold (55).
+  - turning (optional): HingeTurningAngle, the same form with --turn-max. --w-turn
+    (required with --turn-max).
+  - current band (optional): I_i / <I> outside 1 -+ --current-band. --w-band (100).
 
   Solver per k: maxiter --maxiter, ftol 1e-6, xtol 1e-6, gtol 1e-8, --hessian (secant).
 
@@ -91,16 +91,19 @@ g.add_argument("--A-min", type=float, required=True)
 g.add_argument("--A-max", type=float, required=True)
 g.add_argument("--iota-min", type=float, required=True)
 g.add_argument("--vol-band", type=float, default=0.02, help="0: no volume term")
-g = ap.add_argument_group("tolerances")
-g.add_argument("--tau-bn", type=float, default=5e-4, help="rms of B.n / <|B|>")
-g.add_argument("--tau-qs-rel", type=float, default=0.15, help="x the start's QS rms")
-g.add_argument("--tau-A", type=float, default=0.01)
-g.add_argument("--tau-V", type=float, default=0.005)
-g.add_argument("--tau-iota", type=float, default=0.01)
-g.add_argument("--tau-L", type=float, default=0.01)
-g.add_argument("--tau-kappa", type=float, default=0.01)
-g.add_argument("--tau-rows", type=float, default=0.01)
-g.add_argument("--tau-shape", type=float, default=0.02, help="fold, turn, current band")
+g = ap.add_argument_group("weights (DESC weight of each term; module docstring)")
+g.add_argument("--w-bn", type=float, default=320.0)
+g.add_argument("--w-qs", type=float, default=180.0, help="each QS surface")
+g.add_argument("--w-A", type=float, default=14.0)
+g.add_argument("--w-iota", type=float, required=True)
+g.add_argument("--w-V", type=float, default=700.0)
+g.add_argument("--w-L", type=float, default=28.0)
+g.add_argument("--w-kappa", type=float, default=23.0)
+g.add_argument("--w-cc", type=float, default=1700.0)
+g.add_argument("--w-pc", type=float, default=840.0)
+g.add_argument("--w-fold", type=float, default=55.0)
+g.add_argument("--w-turn", type=float, default=None, help="required with --turn-max")
+g.add_argument("--w-band", type=float, default=100.0)
 g = ap.add_argument_group("grids and rows")
 g.add_argument("--eval-mn", default="25,25", help="B.n grid M,N")
 g.add_argument("--src-gl", type=int, default=64, help="Biot-Savart GL nodes per arc")
@@ -118,6 +121,8 @@ g.add_argument("--hessian", default="secant", choices=["gn", "secant"])
 g.add_argument("--solve-tol", type=float, default=1e-6, help="inner eq solve tol")
 g.add_argument("--force-chunk", type=int, default=400, help="ForceBalance jac chunk")
 a = ap.parse_args()
+if a.turn_max is not None and a.w_turn is None:
+    ap.error("--turn-max needs --w-turn")
 
 from desc import set_device  # noqa: E402
 
@@ -177,17 +182,12 @@ def iota_grid(eq):
 
 
 def terms(eq, cs, A):
-    """Every objective term, weighted by its tolerance (see the module docstring)."""
+    """Every objective term with its weight (see the module docstring)."""
     eM, eN = (int(v) for v in a.eval_mn.split(","))
     pM, pN = (int(v) for v in a.plasma_mn.split(","))
     gbn = LinearGrid(rho=np.array([1.0]), M=eM, N=eN, NFP=eq.NFP, sym=eq.sym)
-    s_bn = np.sqrt(np.sum(np.array(gbn.weights)))
     gi = iota_grid(eq)
-    s_iota = np.sqrt(
-        np.sum(np.array(gi.compress(gi.spacing[:, 0], surface_label="rho")))
-    )
     cg = LinearGrid(N=a.coil_grid_n)
-    s_kappa = np.sqrt(np.sum(np.array(cg.spacing[:, 2]) ** 2))
     imin = a.iota_min
     ib = (imin, np.inf) if A["iota_sign"] >= 0 else (-np.inf, -imin)
     t = [
@@ -197,21 +197,21 @@ def terms(eq, cs, A):
             eval_grid=gbn,
             field_grid=coil_source_grid(cs, n=a.src_gl),
             norm=A["bn_norm"],
-            weight=1 / (a.tau_bn * s_bn),
+            weight=a.w_bn,
         ),
-        *boozer(eq, weight=1 / (A["tau_qs"] * np.sqrt(len(rhos)))),
+        *boozer(eq, weight=a.w_qs),
         O.AspectRatio(
             eq,
             bounds=(a.A_min, a.A_max),
             normalize=False,
-            weight=1 / (a.tau_A * 0.5 * (a.A_min + a.A_max)),
+            weight=a.w_A,
         ),
         O.RotationalTransform(
             eq,
             bounds=ib,
             normalize=False,
             grid=gi,
-            weight=1 / (a.tau_iota * imin * s_iota),
+            weight=a.w_iota,
         ),
     ]
     if a.vol_band > 0:
@@ -221,7 +221,7 @@ def terms(eq, cs, A):
                 eq,
                 bounds=(V0 * (1 - f), V0 * (1 + f)),
                 normalize=False,
-                weight=1 / (a.tau_V * V0),
+                weight=a.w_V,
             )
         )
     if P["L"] is not None:
@@ -231,7 +231,7 @@ def terms(eq, cs, A):
                 bounds=(0, P["L"]),
                 normalize=False,
                 grid=coil_quad_grid(cs),
-                weight=1 / (a.tau_L * P["L"]),
+                weight=a.w_L,
             )
         )
     t.append(
@@ -240,7 +240,7 @@ def terms(eq, cs, A):
             bounds=(0, P["kappa"]),
             normalize=False,
             grid=cg,
-            weight=1 / (a.tau_kappa * P["kappa"] * s_kappa),
+            weight=a.w_kappa,
         )
     )
     t += [
@@ -250,7 +250,7 @@ def terms(eq, cs, A):
             bounds=(P["dcc"], np.inf),
             normalize=False,
             max_active_rows=a.cc_rows,
-            weight=1 / (a.tau_rows * P["dcc"]),
+            weight=a.w_cc,
         ),
         O.PlasmaCoilSetDistanceRows(
             eq,
@@ -261,32 +261,31 @@ def terms(eq, cs, A):
             max_active_rows=a.pc_rows,
             plasma_grid=LinearGrid(M=pM, N=pN, NFP=eq.NFP, sym=eq.sym),
             gap=a.pc_gap,
-            weight=1 / (a.tau_rows * P["dpc"]),
+            weight=a.w_pc,
         ),
     ]
-    ts = a.tau_shape
     if a.fold_max is not None:
-        fr = np.radians(a.fold_max)  # d cos = sin(f) df
+        fr = np.radians(a.fold_max)
         t.append(
             O.ArcFold(
                 cs,
                 bounds=(float(np.cos(fr)), np.inf),
                 sides=A["sides"],
-                weight=1 / (ts * np.sin(fr) * fr),
+                weight=a.w_fold,
             )
         )
     if a.turn_max is not None:
-        tr = np.radians(a.turn_max)  # tolerance tau-shape x the cap, in angle
+        tr = np.radians(a.turn_max)
         t.append(
             O.HingeTurningAngle(
                 cs,
                 bounds=(float(np.cos(tr)), np.inf),
-                weight=1 / (ts * np.sin(tr) * tr),
+                weight=a.w_turn,
             )
         )
     if a.current_band is not None:
         f = a.current_band
-        t.append(O.CoilCurrentBand(cs, bounds=(1 - f, 1 + f), weight=1 / (ts * f)))
+        t.append(O.CoilCurrentBand(cs, bounds=(1 - f, 1 + f), weight=a.w_band))
     return t
 
 
@@ -400,7 +399,7 @@ if a.fix_hinge_z is not None and not done:
 if os.path.exists(anchors_f):  # frozen at the original start, kept across resumes
     A = json.load(open(anchors_f))
 else:
-    A = dict(V0=float(eq.compute("V")["V"]), tau_qs=a.tau_qs_rel * qs_rms(eq))
+    A = dict(V0=float(eq.compute("V")["V"]), qs_rms_start=qs_rms(eq))
     A["iota_sign"] = float(
         np.sign(np.mean(np.asarray(eq.compute("iota", grid=iota_grid(eq))["iota"])))
     )
