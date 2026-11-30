@@ -125,3 +125,31 @@ Verdicts:
 | 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
 | 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
 | 2026-11-30 20:00:04 | 21:30:55 | F/3_single_stage/from_k4 | 0 (cloud) |
+| 2026-11-30 16:31:31 | 16:37:54 | F/3b_trace/from_k4 | 0 |
+| 2026-11-30 16:37:54 | 16:44:40 | B/3b_trace/base | 0 |
+
+### 2026-11-30: step 3 (single stage, Modal A100) and its field-line check (3b_trace.sh)
+
+User's choice after the gate: F from free-boundary shell 4 (`FB_EQ=eq_fb_k4.h5`, variant `from_k4`) before any
+second-order fallback; B from 2_fb12 (`base`). Both 6 continuation steps, ~1 h each, one attempt.
+
+| | B base: start -> k6 | F from_k4: start -> k6 |
+|---|---|---|
+| QS % rho .25/.5/.75/1 | 0.45/1.02/1.87/3.14 -> **0.47/0.46/0.72/1.35** | 0.26/0.82/1.80/3.24 -> **0.66/0.63/1.04/1.96** |
+| B.n mean / max | 1.16e-3 / 1.28e-2 -> 1.05e-3 / 5.9e-3 | 4.1e-3 -> 1.69e-3 / 1.04e-2 |
+| A | 7.70 -> 7.61 (cap 7.6) | 7.40 -> 7.56 |
+| iota (equilibrium) | 0.218-0.296 -> 0.2196-0.226 | 0.334-0.393 -> 0.357-0.387 |
+| coils, value/bound | L 1.001, kappa 1.001, d_cc 1.018, d_pc 1.46 | L 1.002, kappa 1.001, d_cc 1.006 (from 0.80), d_pc 1.43 |
+
+The cost is dominated by QS (tau 0.15 x the start): the optimizer held B.n and cut QS 2-3x at rho >= .5, with kappa and
+d_cc pinned on their bounds from k = 3 on. F's k = 1 went into restoring d_cc (cost 3.1e4 -> 234).
+
+Field lines of the k6 coils (trace_lines, 150 turns, nested = surface-fit residual < 5e-3):
+- **F: the 2/5 islands are gone.** Traced iota 0.381 (axis) -> 0.343 (0.075 m), monotonic, never 0.40. Every line to
+  0.08 m nested (residuals <= 1e-3); the edge is 0.067 m from the coils' axis at phi = 0, so the surfaces extend past
+  the boundary; the first chain is at 0.085 m, outside. Edge iota (traced) ~0.349 vs the floor 0.36 (the equilibrium
+  says 0.357). So first order + shell 4 + single stage works; no second-order fallback needed.
+- **B: nested to 0.09 m (edge 0.082 m) with one thin island chain at 0.065 m, iota 0.222 = 2/9** (the flattened iota
+  profile put 2/9 inside; nested on both sides). Traced iota 0.244 -> 0.214 at the edge, below the 0.22 floor, while
+  the equilibrium says 0.2196-0.226: the equilibrium and the coil field differ by ~0.02 on axis.
+Open for step 4 / the user: B's 2/9 chain and edge iota; F's edge iota and core QS (0.66% vs 0.26% at the start).
