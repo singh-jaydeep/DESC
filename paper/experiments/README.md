@@ -32,7 +32,7 @@ Updated 2026-11-30. Run order (EXPERIMENTS.md): s2 -> s3 and s4 -> s1 -> optiona
 
 | section | status | done | next action | blocked on |
 |---|---|---|---|---|
-| `s2_designs/` (designs B, F) | **step 3 done; step 4 next** | drivers 1-6, 2b/2c (gate), 3b (trace); steps 1-2 for B and F; gate 2026-11-30 (B narrow pass; F failed: 2/5 islands); **step 3 2026-11-30 (Modal)**: B QS 0.47/0.46/0.72/1.35 %, nested past the edge with a thin 2/9 chain; F (from shell 4) QS 0.66/0.63/1.04/1.96 %, **2/5 islands gone, nested past the edge** (`LOG.md`) | user: accept step 3 (B's 2/9 chain and edge iota 0.214; F's edge iota 0.349); then step 4 polish (`4_polish.sh B`, `F` with SS_VARIANT from_k4) | the user's review |
+| `s2_designs/` (designs B, F) | **step 3 accepted; step 4 next** | steps 1-3 for B and F (2026-11-20 .. 30); gate: B narrow pass, F failed (2/5), F rerun from shell 4; step 3: F's 2/5 islands gone, both nested past the edge; renders `runs/renders/` (`render.sh step3`) | **step 4 polish** (`4_polish.sh B`, `4_polish.sh F from_k4`), then 5-6. Measure how much of the B.n gap to the poster (11x B, 27x F after step 3; tighter L and d_cc active) the polish recovers | - |
 | `s3_compare_F/` (planar / hinged / free on F) | set up | drivers; starts prototyped on the poster's F: hinges at the z = 0 crossings (`LOG.md`); trace offsets decided | after s2's F60: `build_starts.sh`, `DRY=1 run.sh`, launch | s2 (F60's final equilibrium) |
 | `s4_jorge/` (Jorge QI) | **ready to run** | drivers; perturbed seeds s1-s4 (`starts_figs/`); 32/32 dry builds on the new seeds clean, all unlinked, cc slots <= 10,836 of 30,000 (`PROBLEMS.md`); eval grid 25 x 25 kept; **starts confirmed by eye 2026-11-30 (user)** | the ladder (`1_ladder.sh`), then `render.sh R0` and show the user (second by-eye check) | - (heavier compute: next agent) |
 | `s1_faces/` (faces sweep) | seeds built | perturbed seeds (`starts_figs/`), QA dry builds 64/64 (`PROBLEMS.md`); watch QH s4/s7 (d_pc 0.51/0.37 at the start) | QH dry builds (queued 2026-11-20 after s4's); then `s1_QA` (120 jobs) on Modal | the user's go (~70 A100-h in all) |
@@ -48,6 +48,9 @@ Open questions for the user: none outstanding (2026-11-20).
 - 2026-11-19: single stage `--pc-gap 0.002`; Jorge objective grid 25 x 25; s3 trace offsets 0.01-0.15 m; Modal for
   the faces sweep and the single stage.
 - 2026-11-19: near axis first order first; the second-order states are the fallback (gate after step 2).
+- 2026-11-30: **compute: try the stellar-AI cluster first, Modal if its queue is too long** (user). The agents assess the
+  cluster directly; the main concern is the faces sweep's wall time (~70 A100-h, 360 runs). `cloud/` is the Modal path.
+- 2026-11-30: s2 step 3 accepted (user: "relatively happy"); open items carried into step 4 (s2 LOG).
 - 2026-11-30: paper/experiments/ made self-contained (tools/, inputs/, code/ links, flat drivers), and everything else
   under paper/ removed (user): the spec is now `experiments/EXPERIMENTS.md`, the Gil paper `reference/` (untracked), the
   port's 8a basins finding `s2_designs/background/`; legacy inputs pruned (in git history).

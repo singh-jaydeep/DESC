@@ -153,3 +153,15 @@ Field lines of the k6 coils (trace_lines, 150 turns, nested = surface-fit residu
   profile put 2/9 inside; nested on both sides). Traced iota 0.244 -> 0.214 at the edge, below the 0.22 floor, while
   the equilibrium says 0.2196-0.226: the equilibrium and the coil field differ by ~0.02 on axis.
 Open for step 4 / the user: B's 2/9 chain and edge iota; F's edge iota and core QS (0.66% vs 0.26% at the start).
+
+### 2026-11-30: step 3 accepted (user); open items for step 4
+
+- Bounds check: `gil_qa_a0p12` vs the poster's `fa_qa2_a0167`: L 8.7% tighter, d_cc 49% tighter, d_pc 19% looser,
+  kappa 64% looser (plasmas of the same size, a 0.121-0.126 m). The poster coils fail the paper bounds (L 1.095,
+  d_cc 0.68-0.76); the rebuilds sit on L and kappa.
+- **B.n gap**: dense-check mean B.n after step 3: B 8.6e-4, F 1.55e-3, vs the poster's final 7.8e-5, 5.8e-5 (11x, 27x).
+  Not yet like for like (no polish yet; tighter L and d_cc active). Step 4 measures how much the polish recovers;
+  report it to the user.
+- B: thin 2/9 chain at 0.065 m; traced edge iota 0.214 (floor 0.22). F: traced edge iota 0.349 (floor 0.36); core QS
+  0.66% (start 0.26%).
+- Renders: `runs/renders/{B,F}_{step3,poster}.html` (local), `step3_vs_poster.png`.
