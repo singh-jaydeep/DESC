@@ -468,6 +468,7 @@ PORT_PLAN 9.4 (relax_vs_cap).
     `gil_jorge_L40.json`, mainly the per-coil length (2.94 m) and coil-coil distance (0.0588 m): coils of that length
     should wrap the plasma without slack loops, and the clearance should look like a real gap between neighbours at
     12 coils per half period. Show the renders to the user and confirm before running the chain.
+    Starts: confirmed 2026-11-30 (user). R0: still to show after the first ladder rung.
   - **One bound set for every arm**: hinged, planar and free all run with `gil_jorge_L40.json` (and the same current
     band, distances, grids and maxiter), so the comparison is at equal bounds.
 

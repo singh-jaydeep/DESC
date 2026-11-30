@@ -42,3 +42,33 @@ step 2 judges whether that matters.
 | 2026-11-20 13:22:38 | 15:36:18 | B/2_fb12 | 0 |
 | 2026-11-20 15:36:28 | 16:01:09 | F/2_fb12 | 1 |
 | 2026-11-20 18:29:28 | 12:42:51 | F/2_fb12 | 0 |
+
+### 2026-11-30: step 2 results and the gate check (hand notes)
+
+F's step 2 crashed at 16:01 on 11-20 (CUDA illegal address at the start of shell k = 4; `stdout_crash1.log`) and was
+resumed from shell 2 with the identical command; the laptop slept during shell 4, which then finished on 11-30.
+
+Scores after fb12 (`runs/<D>/2_fb12/score.json`; margins vs `gil_qa_a0p12.json`, dense check):
+
+| | B | F |
+|---|---|---|
+| A (target 6.6-7.6) | 7.70 | 7.51 |
+| iota axis / edge (window: B edge > 0.22, F > 0.36) | 0.296 / 0.218 | 0.383 / 0.380 |
+| QS Boozer rho .25/.5/.75/1 | 0.45 / 1.0 / 1.9 / 3.1 % | 0.29 / 0.86 / 2.0 / 4.2 % |
+| B.n rms / max (shell k = 12) | 1.37e-3 / 1.28e-2 | 4.08e-3 / 1.90e-1 |
+| d_pc / d_cc / kappa / L | 1.45 / 1.00 / 1.025 / 1.000 | 1.17 / **0.796** / 1.029 / 1.000 |
+
+- **F's d_cc 0.796 is real, and it comes from step 1, not the conversion.** `convert.to_desc_coils` is exact (each
+  DESC coil within 0.9 mm of the near-axis polyline, the chord sagitta). `run_na2.py`'s d_cc row measures node to node
+  with 80 segments per arc (nodes ~2.2 cm apart): its minimum is 0.0600 m on F, but the densified polylines come within
+  0.0477 m (pairs 0-1 at phi 5 deg, z -0.04, and their images). The optimizer parked nodes at the bound while the
+  curves pass closer between them. B happened not to (dense 0.0600). kappa (1.03) is likewise node-sampled. Step 3's
+  rows are dense (`--coil-grid-n 300`), so the single stage starts infeasible on d_cc and must restore it.
+- **Neither final boundary is healthy.** `score_fb.py` repairs before each shell, never after the last; lib/bdry_repair
+  health (area min/median >= 0.30, curvature <= 300 /m, sqrt(g) > 0.05): B 0.066 / 1169 /m / +0.02 at the edge,
+  F 0.004 / 3.2e5 /m / -0.02 (a crease; F's peak B.n 0.19 sits on it). `2c_final_repair.sh` repairs and re-scores
+  (scores only; step 3 repairs its own start).
+- The score_fb Poincare plot starts lines out to rho 1.1 and autoscales: unreadable. `2b_gate_trace.sh`: trace_lines.py
+  from the axis to past the edge (outboard edge at phi = 0 is 0.075 m (B) / 0.073 m (F) from the axis), plus a zoom.
+  The coils' own axis at phi = 0 is R 1.1852 (B), vs 1.1971 in the free-boundary equilibrium.
+| 2026-11-30 13:09:36 | 13:45:48 | B/2b_gate_trace | 143 |

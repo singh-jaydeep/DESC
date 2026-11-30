@@ -3,7 +3,7 @@
 Names: s1_<CFG>_<class>_<cap>_s<seed> (one faces run), s2_ss_<D>[_<variant>] (a single
 stage), s4_<step>. Groups: s1_QA, s1_QH (the whole sweep per configuration),
 s1_<CFG>_<class> (one class, every cap and seed), s1_smoke (one quick QA run to test the
-plumbing), s2_ss (B and F baselines); smoke_dry: a build-only plumbing test.
+plumbing), s2_ss (B and F baselines), s2_gate (the step-2 gate checks); smoke_dry: a build-only plumbing test.
 """
 
 JOBS, GROUPS = {}, {}
@@ -44,6 +44,15 @@ for d in ("B", "F"):
         f"design {d} single stage, baseline (step 3)",
     )
 GROUPS["s2_ss"] = ["s2_ss_B", "s2_ss_F"]
+for d in ("B", "F"):
+    job(
+        f"s2_gate_{d}",
+        "s2_designs",
+        f"ZOOM=0 bash paper/experiments/s2_designs/2b_gate_trace.sh {d} && "
+        f"bash paper/experiments/s2_designs/2c_final_repair.sh {d}",
+        f"design {d} gate after step 2: field-line trace (surface fits) + final repair and re-score",
+    )
+GROUPS["s2_gate"] = ["s2_gate_B", "s2_gate_F"]
 
 # ---- plumbing tests: build-only (DRY=1), minutes ----
 job(
