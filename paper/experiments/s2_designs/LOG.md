@@ -117,3 +117,11 @@ Verdicts:
   the axis; iota falls from 0.42 to ~0.35 across the plasma, through 2/5.
 | 2026-11-30 14:53:20 | 15:02:49 | B/2b_gate_trace | 0 |
 | 2026-11-30 15:02:49 | 15:14:32 | F/2b_gate_trace | 0 |
+| 2026-11-30 18:46:46 | 19:00:03 | B/2b_gate_trace | 0 (cloud) |
+| 2026-11-30 19:00:04 | 19:05:45 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:06:18 | 19:11:44 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:12:52 | 19:18:21 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:32:46 | 19:36:34 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 20:00:04 | 21:30:55 | F/3_single_stage/from_k4 | 0 (cloud) |
