@@ -28,15 +28,15 @@ Rules (from the user; also in memory):
 
 ## Board
 
-Updated 2026-11-20. Run order (EXPERIMENTS.md): s2 -> s3 and s4 -> s1 -> optional O1.
+Updated 2026-11-30. Run order (EXPERIMENTS.md): s2 -> s3 and s4 -> s1 -> optional O1.
 
 | section | status | done | next action | blocked on |
 |---|---|---|---|---|
-| `s2_designs/` (designs B, F) | **step 1 done; step 2 queued** | drivers 1-6; dry builds of steps 3-4 on the poster's F; decided: bounds `gil_qa_a0p12.json`, first-order near axis first, single stage `--pc-gap 0.002`; **step 1 (first order) for B and F, 2026-11-20**: iota on target, field fit as the poster's reference, coil bounds active, maxiter 600 reached (`LOG.md`) | step 2 (fb12, GPU) for B then F, queued 2026-11-20 behind the s1 QH dry builds; then the **gate** report to the user (EXPERIMENTS.md 2.1) | - (heavier compute, step 3 on Modal, goes to the next agent) |
+| `s2_designs/` (designs B, F) | **step 2 done; gate check running on Modal** | drivers 1-6, 2b (gate trace), 2c (final repair + re-score); decided: bounds `gil_qa_a0p12.json`, first-order near axis first, single stage `--pc-gap 0.002`; step 1 (first order) for B and F 2026-11-20; **step 2 (fb12) for B and F 2026-11-30**: A 7.70 / 7.51, edge iota 0.218 / 0.380, F d_cc 0.80 (step 1's node-sampled rows), both final boundaries creased (`LOG.md` 2026-11-30) | harvest `s2_gate` (`python paper/experiments/cloud/harvest.py s2_designs`; jobs `s2_gate_B`, `s2_gate_F` submitted 2026-11-30 13:46 EST), then the **gate** report to the user (EXPERIMENTS.md 2.1) | the s2_gate jobs |
 | `s3_compare_F/` (planar / hinged / free on F) | set up | drivers; starts prototyped on the poster's F: hinges at the z = 0 crossings (`LOG.md`); trace offsets decided | after s2's F60: `build_starts.sh`, `DRY=1 run.sh`, launch | s2 (F60's final equilibrium) |
 | `s4_jorge/` (Jorge QI) | **ready to run** | drivers; perturbed seeds s1-s4 (`starts_figs/`); 32/32 dry builds on the new seeds clean, all unlinked, cc slots <= 10,836 of 30,000 (`PROBLEMS.md`); eval grid 25 x 25 kept; **starts confirmed by eye 2026-11-30 (user)** | the ladder (`1_ladder.sh`), then `render.sh R0` and show the user (second by-eye check) | - (heavier compute: next agent) |
 | `s1_faces/` (faces sweep) | seeds built | perturbed seeds (`starts_figs/`), QA dry builds 64/64 (`PROBLEMS.md`); watch QH s4/s7 (d_pc 0.51/0.37 at the start) | QH dry builds (queued 2026-11-20 after s4's); then `s1_QA` (120 jobs) on Modal | the user's go (~70 A100-h in all) |
-| `cloud/` (Modal) | **works** | app, jobs, harvest; `smoke_dry` passed on Modal 2026-11-20 (A100-40GB, 1.5 min; start check identical to the laptop's; harvest verified) | ready for real jobs | - |
+| `cloud/` (Modal) | **works** (note: `--detach` with several jobs works; both s2_gate containers ran) | app, jobs, harvest; `smoke_dry` passed on Modal 2026-11-20 (A100-40GB, 1.5 min; start check identical to the laptop's; harvest verified) | ready for real jobs | - |
 
 Open questions for the user: none outstanding (2026-11-20).
 
