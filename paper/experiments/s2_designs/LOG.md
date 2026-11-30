@@ -72,3 +72,46 @@ Scores after fb12 (`runs/<D>/2_fb12/score.json`; margins vs `gil_qa_a0p12.json`,
   from the axis to past the edge (outboard edge at phi = 0 is 0.075 m (B) / 0.073 m (F) from the axis), plus a zoom.
   The coils' own axis at phi = 0 is R 1.1852 (B), vs 1.1971 in the free-boundary equilibrium.
 | 2026-11-30 13:09:36 | 13:45:48 | B/2b_gate_trace | 143 |
+| 2026-11-30 18:46:46 | 19:00:03 | B/2b_gate_trace | 0 (cloud) |
+| 2026-11-30 19:00:04 | 19:05:45 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:06:18 | 19:11:44 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:12:52 | 19:18:21 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:32:46 | 19:36:34 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
+
+### 2026-11-30: GATE after step 2 (EXPERIMENTS.md 2.1), report
+
+Field lines of the step-2 coils (`2b_gate_trace`, Modal A100, 150 transits, surface fit; nested if relative
+residual < 5e-3; outboard edge at phi = 0 is ~0.074 m from the axis):
+
+| offset (m) | 0.01 | 0.02 | 0.03 | 0.04 | 0.05 | 0.06 | 0.065 | 0.07 | 0.075 |
+|---|---|---|---|---|---|---|---|---|---|
+| B iota | .297 | .290 | .281 | .270 | .258 | .243 | .235 | .226 | .222 |
+| B residual | 4e-6 | 3e-6 | 2e-6 | 3e-6 | 5e-6 | 7e-5 | **1.9e-2** | 9e-4 | **0.13** |
+| F iota | .416 | .409 | .400 | .389 | .375 | .360 | .353 | .347 | lost |
+| F residual | 1e-5 | 8e-6 | **2.0e-2** | 1e-5 | **9.8e-3** | 8e-4 | **5.2e-2** | **8.2e-3** | lost |
+
+Equilibria (DESC <|F|>_vol / <|grad(B^2/2mu0)|>_vol; iota at rho 0, .25, .5, .75, 1):
+
+| eq | force | iota |
+|---|---|---|
+| B fb12 final | 1.1e-2 | .296 .280 .257 .240 .218 (matches the traced lines) |
+| F fb12 shell k2 | 5.4e-4 | .366 .362 .349 .332 .313 |
+| F fb12 shell k4 | 1.9e-3 | .393 .387 .374 .357 .334 (closest to the traced lines) |
+| F fb12 shell k6 | 3.0e-2 | .471 .453 .401 .353 .369 (broken) |
+| F fb12 shell k8 = final | -3.0e-2 (negative Jacobian) | .383 .366 .345 .351 .380 (broken) |
+| F after 2c repair | 3.0e-2 | .279 .293 .317 .346 .400 (inherits the broken boundary) |
+
+Verdicts:
+- **B passes, narrowly.** Nested to 0.070 of 0.075 m (93%), one thin island layer at 0.065 (iota 0.235 ~ 4/17); edge
+  iota 0.218 (eq) / 0.222 (traced) vs the window > 0.22; A 7.70 vs 6.6-7.6; QS 0.45/1.0/1.9/3.1 %; coils feasible
+  (kappa +2.5% over, node-sampled). The final repair (2c) failed for B (DESC's automatic continuation gave up even on
+  the fixed-label refit); the edge is only marginally creased (sqrt(g) +0.02), so B goes to step 3 from 2_fb12 as is
+  (single_stage --repair-steps tries again and keeps the eq if it fails). Step 3 has --iota-min 0.22, --A-max 7.6.
+- **F fails as a step-2 product.** (1) The coils' field crosses iota = 2/5 inside the plasma and breaks there
+  (0.03 m), with more broken lines at 0.05, 0.065, 0.07, and nothing survives past ~0.07 m: there is no coil flux
+  surface where the free boundary is asked to put the edge. (2) So the free boundary diverged after shell 4 (crease
+  repairs, then force error 3e-2 and an inverted Jacobian); the "final" scores of F's step 2 are not meaningful.
+  (3) d_cc 0.80 (node-sampled near-axis rows). Root cause: the first-order near-axis fit only controls the field on
+  the axis; iota falls from 0.42 to ~0.35 across the plasma, through 2/5.
