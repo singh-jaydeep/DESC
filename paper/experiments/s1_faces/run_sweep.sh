@@ -3,7 +3,7 @@
 #
 #   bash paper/experiments/s1_faces/run_sweep.sh [QA] [QH]                      every run (default both)
 #   CLASSES="arc4 arc5" CAPS="nocap 60" SEEDS="0 5" bash ...                    a subset (any combination)
-#   RUNS_ROOT=<dir> EXTRA_ARGS="--pc-mode rows" CLASSES=... bash ...            a test of a setting, kept apart
+#   RUNS_ROOT=<dir> EXTRA_ARGS="--pc-plasma-mn 64,64" CLASSES=... bash ...      a test of a setting, kept apart
 #
 # Reads     inputs/starts/faces_pert/<CFG>_s<seed>/<class>.h5    (build_starts.sh)
 # Writes    runs/<CFG>/<class>/<cap>/s<seed>/                    stage2 records + score.json; table: table.py
@@ -36,8 +36,14 @@ for CFG in ${*:-QA QH}; do
           # objective: QuadraticFlux on LinearGrid(25, 25), coil field only (Biot-Savart on LinearGrid(N=50))
           --eval-mn 25,25 --field-n 50
           # hard constraints: the bounds; |kappa| on LinearGrid(N=300); coil-coil rows (gap from the coils,
-          # select 2.5 x bound, 80000 rows); plasma-coil hard minimum (32 x 32, the default)
+          # select 2.5 x bound, 80000 rows)
           --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000
+          # plasma-coil top-k rows on a 128 x 128 half grid, 20000 slots (decided 2026-12-01, user: the hard
+          # minimum stalled planar1 and arc2/turn30; LOG.md)
+          --pc-mode rows --pc-plasma-mn 128,128 --pc-k 20000
+          # link guard: signed per-pair rows at initial penalty 1e8 (decided 2026-12-01, user: arc3/arc4 seeds
+          # linked in the first inner step without it; LOG.md)
+          --exp-pair-rows signed --link-mu 1e8
           # each current within 1 -+ 0.5 of the mean (their sum is fixed)
           --current-band 0.5
           # solver: lsq-auglag-composite (section 0 defaults)

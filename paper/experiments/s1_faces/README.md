@@ -22,6 +22,10 @@ Spec: `paper/experiments/EXPERIMENTS.md` section 1 (it governs). Status: **set u
 | QA, `faces_precise_QA.json`, maxiter 800 | seeds 0-3 x caps {none, 90, 60, 30} | seeds 0-3, no cap | 7x4x4 + 2x4 = 120 |
 | QH, `faces_precise_QH.json`, maxiter 800 (was 1600; 2026-11-30) | seeds 0-7 x the same caps | seeds 0-7 | 7x8x4 + 2x8 = 240 |
 
+Solver (EXPERIMENTS.md 1.4): plasma-coil top-k rows on 128 x 128 and the link guard, both **since 2026-12-01 (user)**
+after the first QA batch stalled (hard minimum) and linked (first inner step); LOG.md 2026-12-01. That batch is
+superseded.
+
 Seeds (perturbed shapes, decided 2026-11-19): s0 = the base circles (QA r/a 3.2, QH 2.5); k >= 1 = those circles with
 an in-plane low-mode shape change of 0.5 a (seed k); every class of a seed is fitted from its planar1, arcs with the
 seed's hinge rotation (QA 0, 1/4, 1/2, 3/4; QH also 1/8, 3/8, 5/8, 7/8). `seed.json` and `score_<class>.json` in

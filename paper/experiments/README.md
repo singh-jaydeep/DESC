@@ -52,7 +52,7 @@ hooks; push.
 
 ## Board
 
-Updated 2026-11-30. Dependencies: s3 needs s2's F60 (step 5); s1 and s4 depend on nothing and can run in parallel with
+Updated 2026-12-01. Dependencies: s3 needs s2's F60 (step 5); s1 and s4 depend on nothing and can run in parallel with
 s2 on the cluster or Modal (EXPERIMENTS.md's order s2 -> s3, s4 -> s1 was the laptop's one-job-at-a-time order).
 
 | section | status | done | next action | blocked on |
@@ -60,7 +60,7 @@ s2 on the cluster or Modal (EXPERIMENTS.md's order s2 -> s3, s4 -> s1 was the la
 | `s2_designs/` (designs B, F) | **step 3 accepted; step 4 next; handoff ready** (`HANDOFF.md`) | steps 1-3 for B and F (2026-11-20 .. 30); gate: B narrow pass, F failed (2/5), F rerun from shell 4; step 3: F's 2/5 islands gone, both nested past the edge; renders `runs/renders/` (`render.sh step3`) | **step 4 polish** (`4_polish.sh B`, `4_polish.sh F from_k4`), then 5-6. Measure how much of the B.n gap to the poster (11x B, 27x F after step 3; tighter L and d_cc active) the polish recovers | - |
 | `s3_compare_F/` (planar / hinged / free on F) | set up; **handoff ready** (`HANDOFF.md`) | drivers; starts prototyped on the poster's F (hinges at the z = 0 crossings); trace offsets decided | `build_starts.sh`, dry builds, launch (HANDOFF.md) | s2 (F60's final equilibrium, step 5) |
 | `s4_jorge/` (Jorge QI) | **ready to run; handoff ready** (`HANDOFF.md`) | seeds s1-s4, 32/32 dry builds clean, **starts confirmed by eye (user, 2026-11-30)**; eval grid 25 x 25 | the ladder (`1_ladder.sh`), then `render.sh R0` for the user (HANDOFF.md) | - (compute: cluster first) |
-| `s1_faces/` (faces sweep) | **ready to run; handoff ready** (`HANDOFF.md`) | seeds QA 4 / QH 8, dry builds 64 + 128 clean; cloud jobs `s1_QA`, `s1_QH`; smoke test 2026-11-30 (HANDOFF.md) | measure queue and per-run time on stellar-AI, tell the user the wall time, then `s1_QA` (120) and `s1_QH` (240) | the user's go |
+| `s1_faces/` (faces sweep) | **settings changed 2026-12-01; relaunch pending** | first QA batch on stellar-AI (47 runs, hard min, no guard) stopped: planar1 + arc2/turn30 stalled, arc3/arc4 seeds linked. Diagnosed locally (LOG.md 2026-12-01); **user: plasma-coil rows 128 x 128 + link guard** (EXPERIMENTS.md 1.4); the batch is superseded | commit, redo the dry builds and PROBLEMS.md with the new settings, measure one rows + guard run on the cluster, tell the user the cost, then relaunch QA | the user's go |
 | `cloud/` (Modal) | **works** (note: `--detach` with several jobs works; both s2_gate containers ran) | app, jobs, harvest; `smoke_dry` passed on Modal 2026-11-20 (A100-40GB, 1.5 min; start check identical to the laptop's; harvest verified) | ready for real jobs | - |
 
 Open questions for the user (2026-11-30): none outstanding; the next ones come from s2 step 4 (B.n gap) and s4's R0 renders.

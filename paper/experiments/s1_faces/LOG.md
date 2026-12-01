@@ -49,3 +49,37 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   iterates identical to the reproduction's (so the check does not perturb the solve, and the B200 runs are
   deterministic); overhead < 1% at every 25. Note: a run cut by maxiter inside a subproblem can end with the
   "stalled at a feasible point" message: classify unconverged runs by nit == maxiter, not by message.
+| 2026-11-30 23:11:23 | 23:22:11 | QA/planar1/nocap/s0 | 0 |
+| 2026-11-30 23:23:07 | 01:07:00 | QA/planar1/nocap/s0 | 0 |
+| 2026-12-01 12:55:58 | 12:55:58 | QA/planar1/nocap/s0 | 1 |
+| 2026-12-01 12:56:16 | 13:32:46 | QA/planar1/nocap/s0 | 0 |
+| 2026-12-01 13:40:11 | 13:40:11 | QA/arc2/turnturn30/s2 | 2 |
+| 2026-12-01 13:40:20 | 14:41:57 | QA/arc2/turn30/s2 | 0 |
+| 2026-12-01 14:45:58 | 15:05:24 | QA/arc3/nocap/s2 | 0 |
+| 2026-12-01 15:14:12 | 15:16:27 | QA/arc3/nocap/s2 | 0 |
+
+**2026-12-01, the first QA batch stopped (user); stalls and links diagnosed locally** (the rows above: tests under
+`runs/_local/`, not sweep runs; the exit 1 / 2 rows were launch mistakes, a wrong python and `CAPS=turn30`).
+- First QA batch on the cluster (hard minimum, no guard; chains of gpu-short jobs): 47 runs finished, then all
+  cancelled by the user. Two problems: (1) every planar1 and arc2/turn30 run stalled (non-KKT) with d_pc 0.983-0.997
+  (arc2/turn30/s2 infeasible); (2) arc3 s2 (every cap) and arc4 s1, s2 were link-stopped. Converged runs looked
+  sane (arc2 nocap 1.1-1.9e-3, arc3 4.0-5.3e-4, arc4 3.5e-4).
+- Per-step diagnostics added (`lsq_composite` at verbose > 1, `stage2.py --verbose 3`; commit f4b690594).
+- Stall, planar1/nocap/s0 locally (`_local/verbose`): reproduces (4 outer, 2.82e-2). ~85 healthy steps, then every
+  step needs 2-4 damping increases; damping 1e-3 -> 1e10 -> 5e23, accepted steps keep ratio ~1, steps shrink to 1e-14:
+  a kink, the hard minimum's near-tied closest pairs (32 x 32 grid). With `--pc-mode rows` (`_local/pc_rows`, 128 x 128,
+  k 20000): gtol, 11 outer / 495 inner, 103 min locally, damping <= 1, no stall; 2.84e-2, feasible (L 1.000, kappa
+  0.980, dcc 0.996, dpc 1.031). At 64 x 64 (`_local/pc_rows64`): gtol, 10 / 433, 35 min; 2.93e-2, feasible, dpc 1.121.
+- The rows are conservative by their grid gap (5.5 mm at 128 x 128, 21-24 mm at 64 x 64, 12-14% of d_pc): d_pc ends at
+  1 + gap / bound when it binds, which explains the 64 x 64 runs' 1.12-1.13 and planar1's +3% B.n there.
+- arc2/turn30/s2 at 64 x 64 (`_local/pc_rows64`): gtol, 10 / 760 inner (of 800), 61 min; 4.57e-2 (hard min 4.75e-2,
+  infeasible), feasible, dpc 1.133. Damping spikes to 0.7, 0.8, 4.5, each recovered within a few steps.
+- Link, arc3/nocap/s2: with the rows and the guard (`_local/rows64_guard`): gtol, 7 / 182, 18.5 min, 5.19e-4,
+  unlinked, tidy (rendered). Control without the guard, link check every step (`_local/rows64_noguard`): **linked
+  after the first inner step** (pairs 2-3, 6-7, 10-11, 14-15, Lk 0.95). That step moved the parameters by up to 1.1
+  (damping 0.064 after 4 tries, mu 10) against ~0.11 m coil spacing: a jump through a neighbour, invisible to the
+  unsigned rows. The guard's penalty (1e8 on signed pair rows) makes the merit reject a linking step.
+- **Decisions (user)**: link guard on for every s1 run (`--exp-pair-rows signed --link-mu 1e8`, as RR-02); plasma-coil
+  top-k rows (`--pc-mode rows --pc-plasma-mn 128,128 --pc-k 20000`, the grid planned in 1.4). EXPERIMENTS.md 1.4,
+  `run_sweep.sh`. The first batch is superseded: every s1 run is redone. Cost per run to be measured on the cluster
+  before the relaunch (rows: more inner steps and ~2.5-6x the time per step locally).
