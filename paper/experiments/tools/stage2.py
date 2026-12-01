@@ -76,6 +76,13 @@ ap.add_argument("--vacuum", action="store_true", help="no plasma field (vacuum e
 ap.add_argument("--a", type=float, default=None, help="minor radius for the bounds")
 ap.add_argument("--maxiter", type=int, default=800)
 ap.add_argument(
+    "--verbose",
+    type=int,
+    default=1,
+    help="optimizer verbosity: 1 = one line per outer iteration; 3 = also the inner "
+    "iterations and one line per inner step (damping, ratio, step size)",
+)
+ap.add_argument(
     "--link-check-every",
     type=int,
     default=25,
@@ -797,7 +804,7 @@ if a.link_mu is not None:
     objective=obj,
     constraints=cons,
     maxiter=a.maxiter,
-    verbose=1,
+    verbose=a.verbose,
     ftol=0,
     xtol=0,
     gtol=a.gtol,

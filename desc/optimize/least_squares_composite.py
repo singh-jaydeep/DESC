@@ -313,7 +313,9 @@ def lsq_composite(  # noqa: C901
             m = _model_resid(sw, B, r, q, isb, low, hiw)
             return 0.5 * jnp.dot(r - m, r + m)
 
+        tries = 0
         while True:
+            tries += 1
             lam_eff = max(lam, lam_floor) if with_S else lam
             q, _ = solve_composite(
                 sw, B, r, lam_eff, isb, low, hiw, S=Sd if with_S else None
@@ -335,6 +337,15 @@ def lsq_composite(  # noqa: C901
                 break
             lam, nu = lam * nu, 2 * nu
 
+        if verbose > 1:  # one diagnostic line per step (accepted or the stall)
+            print(
+                f"    step {iteration:4d}: tries {tries:2d} lam {float(lam_eff):.2e} "
+                f"rho {float(rho):+.3f} pred {float(pred):.3e} "
+                f"actual {float(actual_reduction):.3e} "
+                f"|q| {float(jnp.linalg.norm(q)):.3e} "
+                f"max|dx| {float(jnp.max(jnp.abs(step))):.3e} S {int(with_S)} "
+                f"{'ACCEPT' if rho > 0 else 'STALL'}"
+            )
         if rho <= 0:
             if nfev >= max_nfev:
                 success, message, stop = False, STATUS_MESSAGES["max_nfev"], "hard"
