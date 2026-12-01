@@ -16,7 +16,7 @@ CLASSES=${CLASSES:-planar1 arc2 arc3 arc4 arc5 arc6 arc7 arc8 modular}
 #   modular   FourierXYZCoil N 8 (phase pin, relative speed within +-0.5 of the mean): the smooth-coil floor
 ARC_CAPS=${CAPS:-nocap 90 60 30}   # arcs only: turning-angle cap per hinge (deg); planar1 and modular: nocap
 declare -A SEEDLIST=([QA]="0 1 2 3" [QH]="0 1 2 3 4 5 6 7")
-declare -A MAXITER=([QA]=800 [QH]=1600)
+declare -A MAXITER=([QA]=800 [QH]=800)   # QH 1600 -> 800, decided 2026-11-30 (user): unconverged runs accepted, reported
 
 for CFG in ${*:-QA QH}; do
   EQ=precise_$CFG                                    # desc.examples, vacuum, fixed boundary

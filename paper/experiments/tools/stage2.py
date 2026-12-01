@@ -46,6 +46,10 @@ Constraints (hard):
 * --bn-max c: ``PointwiseBn``, |B.n| / |B| <= c at every node of LinearGrid(
   --bn-max-grid) on the boundary (vacuum only).
 Experimental (tools/lib/experimental.py, off): --exp-pair-rows, --link-mu (link guard).
+Link stop (on by default; --link-check-every 0 turns it off): every K accepted inner
+steps the coils' linking numbers are computed (``dense_check.linked_pairs``, 129-node
+polylines); a linked pair stops the run (solver message "callback"), and the records
+are written as usual. It changes nothing for a run that stays unlinked.
 
 Every run writes to DIR: cmd.txt, commit.txt, run.log, outer.json (one record per outer
 iteration: per-group penalties, multipliers, violations, and a dense check), x_last.npy,
@@ -71,6 +75,13 @@ ap.add_argument("--device", default="gpu", choices=["gpu", "cpu"])
 ap.add_argument("--vacuum", action="store_true", help="no plasma field (vacuum eq)")
 ap.add_argument("--a", type=float, default=None, help="minor radius for the bounds")
 ap.add_argument("--maxiter", type=int, default=800)
+ap.add_argument(
+    "--link-check-every",
+    type=int,
+    default=25,
+    help="stop the run when coils become linked, checked every K accepted inner steps "
+    "(0: never)",
+)
 ap.add_argument("--gtol", type=float, default=1e-6)
 ap.add_argument("--ctol", type=float, default=1e-6)
 ap.add_argument("--options", default="{}", help="JSON options for the solver")
@@ -746,10 +757,28 @@ def report(h):
     )
 
 
+link_cs = cs0.copy()
+link_state = dict(steps=0, stopped=None)
+
+
 def save_x(x):
-    """Keep the latest accepted state, for a restart."""
+    """Keep the latest accepted state, for a restart; stop once coils are linked."""
     np.save(os.path.join(a.out, "x_last.npy"), np.asarray(x))
-    return False
+    link_state["steps"] += 1
+    k = a.link_check_every
+    if k <= 0 or link_state["steps"] % k:
+        return False
+    link_cs.params_dict = obj.unpack_state(np.asarray(x), False)[0]
+    pos = link_cs._compute_position(grid=LinearGrid(N=64), basis="xyz")
+    links = D.linked_pairs(np.asarray(pos))
+    if not links:
+        return False
+    link_state["stopped"] = dict(inner_step=link_state["steps"], pairs=links)
+    print(
+        f"LINK STOP: coils linked at inner step {link_state['steps']}: {links}",
+        flush=True,
+    )
+    return True
 
 
 options = {"outer_callback": report, "callback": save_x, **json.loads(a.options)}
@@ -800,6 +829,7 @@ solver = dict(
     optimality=float(res["optimality"]),
     constr_violation=float(res["constr_violation"]),
     wall_s=wall,
+    link_stop=link_state["stopped"],
 )
 json.dump(
     dict(

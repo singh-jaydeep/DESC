@@ -28,6 +28,7 @@ Decided with the user 2026-11-17.
 | coil-coil distance | `CoilSetDistanceRows` (unsigned top-k node-pair rows, each a lower bound: node distance minus a gap). Rows exist within `--cc-sel` x d_cc (2.5). `--cc-gap coils`: the node grid is chosen at build so the gap is <= 2% of d_cc (`--row-n` unused); `--cc-gap bounds`: 2 `--row-n` + 1 nodes per coil, gap from `node_gap_estimate`. Every section states `--cc-gap`, `--row-n` where used, `--cc-k` (starting k) |
 | plasma-coil distance | upstream hard minimum first (`--pc-mode min`: `PlasmaCoilSetMinDistance`, plasma `LinearGrid(M, N, NFP)` from `--pc-plasma-mn`, default 32 x 32 over the full surface, coil nodes 2 `--pc-row-n` + 1 per coil, default 513). Switch to top-k rows (`--pc-mode rows`) **only with user approval**, after evidence of a stall (inner subproblems ending non-KKT while d_pc is active). Every section states the starting `--pc-k` and plasma grid it would use |
 | top-k slot rule | the starting k must hold every in-band candidate at the start with margin; `run.log` prints `active X of k` at build and the dense check flags overflow. On overflow the closest rows are kept, but raise k and rerun rather than accept it |
+| link stop (decided 2026-11-30, user) | `stage2.py` checks the coils' linking numbers every 25 accepted inner steps (`--link-check-every`, `dense_check.linked_pairs` on 129-node polylines) and stops a run once a pair is linked; the records are written as usual, `result.json` `solver.link_stop` holds the step and the pairs. Not a guard: it changes nothing for a run that stays unlinked, only saves the compute of a run that would be rejected |
 | link guard | off. The agent may propose `--exp-pair-rows signed --link-mu 1e8` **to the user** after a run ends linked; it is turned on only with approval, and then for every run of that experiment |
 | dense check (judge of every run) | `paper/experiments/tools/lib/dense_check.py`, independent of the solve grids: length by composite GL 48 per arc; |kappa| on 2000 nodes per arc (smooth coils `LinearGrid(N=2000)`); d_cc and d_pc between coil polylines of 2001 nodes and the full boundary on 256 x 1024 points; linking numbers on 129-node polylines (|Lk| > 0.5). **Feasible = within 1% of every bound and unlinked** (decided by the N = 300 curvature rule: the solve sees |kappa| up to 0.12% low; RR-02 used the same 1% reading); strict margins are always reported |
 | B.n metrics (three, never mixed) | (i) **stage-2 / dense**: mean |B.n| / mean |B| and max |B.n| / mean |B| over one field period, unweighted, on a uniform grid of max(96, 4 M_grid + 1) theta x max(72, 4 N_grid + 1) zeta (precise_QA/QH 96 x 72; designs B, F at basis 14: 113 x 113; Jorge 96 x 113), coil source GL 24 per arc / `LinearGrid(N=400)`; (ii) **free boundary**: area-weighted rms of B.n / <|B|> on `LinearGrid(2 M_grid, 2 N_grid)`, coil source GL 64 per arc (`free_boundary.py`); (iii) the single-stage objective (`VacuumBoundaryBn`, section 2). Every table names which one it shows |
@@ -131,11 +132,17 @@ rotation-only arc seeds. The 2026-11-19 dense check of the circle starts against
 0.93).
 
 ### 1.4 Solver
-Section 0 defaults, with `--current-band 0.5 --maxiter 800` (QA) / `--maxiter 1600` (QH: 7 of RR-02's 8
-non-converged runs were QH arc6-8 at 800), `--curv-grid linear --curv-n 300`, `--eval-mn 25,25`, `--field-n 50`.
+Section 0 defaults, with `--current-band 0.5 --maxiter 800` (QA and QH), `--curv-grid linear --curv-n 300`, `--eval-mn 25,25`, `--field-n 50`.
 Coil-coil rows: `--cc-gap coils --cc-sel 2.5 --cc-k 80000` (node grid set at build, gap <= 2% of d_cc; starting k
 RR-02's value). Plasma-coil: hard minimum, `LinearGrid(M=32, N=32)` over the full surface, 513 nodes per coil. If a stall is shown and rows approved: `--pc-mode rows`
 on a 128 x 128 half grid, starting `--pc-k 20000`. Link guard off (section 0).
+
+**QH maxiter 1600 -> 800, decided 2026-11-30 (user)**, to keep the sweep within a reasonable share of the cluster
+allocation. Reason it was 1600: 7 of RR-02's 8 non-converged runs were QH arc6-8 at 800. Measured 2026-11-30 on
+RR-02's records: the capped QH runs' B.n sits inside the converged runs' spread (the two best arc8 runs were capped
+ones), but they stopped mid-subproblem at violation 1.4-2.7e-4, optimality 3-7e-5 (the converged ones needed 13-14
+outer iterations, ending in many 1-4-step outers that take the violation from ~1e-4 to ~1e-6). So 1600 buys a KKT
+certificate, not B.n. Unconverged runs are accepted under 1.7's rule below.
 
 Differences from RR-02 to state in the paper: link guard off (RR-02: `--link-mu 1e8`); plasma-coil hard minimum
 (RR-02: the poster's smooth distance field, `--pc-spacing 0.02`); kappa_MS not enforced; turning-angle caps; QH maxiter;
@@ -158,7 +165,9 @@ bn_rms) on one field period, 72 (phi) x 96 (theta), unweighted, coil field only;
 Figure: bn_mean vs N, per-seed points, best-of-seeds line, smooth floor at the best modular run.
 
 ### 1.7 Acceptance
-Per run: converged (gtol KKT, optimality and violation < 1e-6), unlinked, feasible on the dense check (within 1%). Coverage: QA >= 3 converged seeds per class, QH >= 2. Render the best run of each class. Reading against
+Per run: unlinked, feasible on the dense check (within 1%), and either converged (gtol KKT, optimality and violation
+< 1e-6) or stopped at maxiter (decided 2026-11-30, user: accepted, with the final optimality and violation reported
+per run and the run marked unconverged in the table and figure). Coverage: QA >= 3 accepted seeds per class, QH >= 2. Render the best run of each class. Reading against
 RR-02: neither configuration is a like-for-like comparison (QA: Gil's QA set instead of RR-02's QH-derived set;
 QH: no kappa_MS); compare shapes of the curves (knee, floor ratios), not B.n values.
 

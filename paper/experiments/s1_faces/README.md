@@ -20,7 +20,7 @@ Spec: `paper/experiments/EXPERIMENTS.md` section 1 (it governs). Status: **set u
 | config | arcs (arc2..arc8) | planar1, modular | runs |
 |---|---|---|---|
 | QA, `faces_precise_QA.json`, maxiter 800 | seeds 0-3 x caps {none, 90, 60, 30} | seeds 0-3, no cap | 7x4x4 + 2x4 = 120 |
-| QH, `faces_precise_QH.json`, maxiter 1600 | seeds 0-7 x the same caps | seeds 0-7 | 7x8x4 + 2x8 = 240 |
+| QH, `faces_precise_QH.json`, maxiter 800 (was 1600; 2026-11-30) | seeds 0-7 x the same caps | seeds 0-7 | 7x8x4 + 2x8 = 240 |
 
 Seeds (perturbed shapes, decided 2026-11-19): s0 = the base circles (QA r/a 3.2, QH 2.5); k >= 1 = those circles with
 an in-plane low-mode shape change of 0.5 a (seed k); every class of a seed is fitted from its planar1, arcs with the
