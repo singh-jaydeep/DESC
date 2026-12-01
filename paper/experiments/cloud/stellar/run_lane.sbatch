@@ -21,6 +21,9 @@ LIST=$(readlink -f "$1")
 cd "$SLURM_SUBMIT_DIR"
 ENV=${ENV:-/scratch/gpfs/EKOLEMEN/jaydeeps/envs/desc-paper-cu13}
 export PATH=$ENV/bin:$PATH NO_CAP=1
+# launch rows go to a side file, not the experiments' LOG.md, so the checkout stays clean for git pull;
+# merge them into LOG.md on the laptop when the records come back
+export LOGFILE=${LOGFILE:-$SLURM_SUBMIT_DIR/cluster_logs/LOG_rows.md}
 N=${SLURM_ARRAY_TASK_COUNT:-1}
 L=${SLURM_ARRAY_TASK_ID:-0}
 echo "lane $L of $N on $(hostname), gpu $CUDA_VISIBLE_DEVICES, commit $(git rev-parse --short HEAD), list $LIST"
