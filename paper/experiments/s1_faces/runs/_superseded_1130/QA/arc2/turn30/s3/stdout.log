@@ -1,0 +1,800 @@
+DESC /scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/__init__.py at 95d92b4bb-dirty; device gpu
+eq precise_QA NFP 2; start /scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/paper/experiments/inputs/starts/faces_pert/QA_s3/arc2.h5: 4 PiecewisePlanarArcCoil; vacuum
+BOUNDS {'L': 5.2, 'kappa': 12.0, 'dcc': 0.085, 'dpc': 0.17, 'a': 0.17177834443907436, 'f': 0.10104608496416138, 'scale': 'absolute', 'not_enforced': []}
+BUILD 18.6 s; cc gap 1.542 mm on 952 nodes/coil, active 27545 of 80000; pc hard min: 514 nodes/coil x 4225 plasma nodes (full), 16 rows
+  coil length                      rows 4
+  coil curvature                   rows 2404
+  coil-coil distance rows          rows 32626944
+  plasma-coil minimum distance     rows 16
+  hinge turning angle              rows 8
+  coil current band                rows 4
+INFO {'kind': 'PiecewisePlanarArcCoil', 'field_grid': 48, 'curvature_nodes': 601, 'fold_sides': [[1.0, 1.0], [-1.0, -1.0], [1.0, -1.0], [1.0, 1.0]], 'cc_gap': 0.0015424278114281825, 'pc_mode': 'min', 'pc_plasma': '32,32 full', 'pc_gap': 0.0, 'cc_nodes': 952, 'pc_nodes': 514}
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=2, sym=True) | nodes 1326 | source composite GL 24 per arc (48 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term coil length | bound <= 5.2 m | grid composite GL 24 per arc (48 nodes) | rows 4 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 12 /m | grid LinearGrid(N=300) (601 nodes) | rows 2404 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.085 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 32626944 candidates, 27545 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | bound >= 0.17 m | grid plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 514 coil nodes | rows 16 | kind nonlinear (AL)
+PROBLEM term turning angle at hinges | bound <= 30.0 deg | rows 8 | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 4 | kind nonlinear (AL)
+PROBLEM term frozen arc frame (rotmat, shift, arc_ref) | bound fixed (Optimizer adds FixParameters) | kind linear (eliminated)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 800 (inner, total), options {}, jac_chunk 16
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 2.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 2.
+  warnings.warn(msg, err)
+START  bn 1.1681e-01 max 2.821e-01  L 0.6928  kappa 1.4245  dcc 1.9964  dpc 0.8723  linked 0 -> FAILS kappa,dpc  {'I_over_avg': [1.0, 1.0, 1.0, 1.0], 'fold_deg': [0.0, 0.0, 0.0, 0.0], 'turn_deg': [36.06, 33.32, 35.46, 38.26]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: At least 1 sub-objective has use_jit=False. Setting use_jit=False for the whole ObjectiveFunction. Sub-objectives with use_jit=False: ['FixSumCoilCurrent']
+  warnings.warn(msg, err)
+Building objective: fixed shift
+Building objective: fixed rotation
+Building objective: fixed arc reference
+Number of parameters: 75
+Number of objectives: 1326
+Number of equality constraints: 0
+Number of inequality constraints: 82436
+
+Starting optimization
+Using method: lsq-auglag-composite
+Outer Inner its  Optimality     gtolk  Violation     ctolk   mu mean   max |y|
+    1       107   9.863e-04  1.00e-03  3.227e-01  7.94e-03  1.00e+01  0.00e+00
+[outer 1] 107 inner its, opt 9.86e-04 (gtolk 1.0e-03, met), violation 3.23e-01 (ctolk 7.9e-03), 116 s
+   coil length                    rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 9.94e-02
+   coil curvature                 rows   2404 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 1.37e-02
+   coil-coil distance rows        rows  33433 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 1.11e-02
+   plasma-coil minimum distance   rows     16 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows      8 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 3.23e-01
+   coil current band              rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 1.8659e-02  L 1.0107  kappa 1.0200  dcc 0.9381  dpc 1.0018  linked 0  {'I_over_avg': [1.4302, 0.9098, 0.6435, 1.0164], 'fold_deg': [27.49, 30.26, 35.96, 52.43], 'turn_deg': [48.01, 45.36, 43.57, 57.09]}
+    2        73   1.881e-04  3.45e-04  1.038e-01  7.14e-03  2.01e+01  7.75e-02
+[outer 2] 73 inner its, opt 1.88e-04 (gtolk 3.5e-04, met), violation 1.04e-01 (ctolk 7.1e-03), 146 s
+   coil length                    rows      4 mu 2.0e+01/1.0e+02/1.0e+02 max|y| 7.57e-02 (nonzero 1) max viol 2.81e-02
+   coil curvature                 rows   2404 mu 2.0e+01/2.0e+01/1.0e+02 max|y| 6.15e-02 (nonzero 22) max viol 2.63e-02
+   coil-coil distance rows        rows  71696 mu 2.0e+01/2.0e+01/2.0e+01 max|y| 7.75e-02 (nonzero 208) max viol 1.32e-02
+   plasma-coil minimum distance   rows     16 mu 2.0e+01/2.0e+01/2.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 8.58e-03
+   hinge turning angle            rows      8 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 0.00e+00 (nonzero 0) max viol 1.04e-01
+   coil current band              rows      4 mu 2.0e+01/2.0e+01/2.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.7756e-02  L 1.0031  kappa 1.0386  dcc 0.9227  dpc 0.9860  linked 0  {'I_over_avg': [1.494, 1.0598, 0.6891, 0.7572], 'fold_deg': [17.27, 21.01, 24.93, 30.71], 'turn_deg': [40.34, 38.17, 33.55, 37.17]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 80914 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 80632 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 81725 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 81566 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 83239 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 84049 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 84809 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 86814 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 87905 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 88725 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 92465 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 92465 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 92822 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 95076 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 94313 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 95572 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 96597 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 98240 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99343 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99465 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99740 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99369 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99448 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100080 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100877 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 101366 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 102753 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103349 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103786 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103800 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104167 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104170 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104191 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104322 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104405 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104413 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104161 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104172 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103647 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104031 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104092 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103384 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103702 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 102897 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 102897 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 101653 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 101339 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100821 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100875 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100419 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100693 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100611 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100392 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100229 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100154 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100119 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100188 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100096 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100031 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100087 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100109 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100111 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100099 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100057 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99966 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99846 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99879 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 99927 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100208 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100521 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100421 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100262 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100228 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100239 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100227 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100219 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100223 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100217 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    3        68   7.309e-05  8.85e-05  1.967e-02  6.23e-03  7.11e+01  6.64e-01
+[outer 3] 68 inner its, opt 7.31e-05 (gtolk 8.8e-05, met), violation 1.97e-02 (ctolk 6.2e-03), 174 s
+   coil length                    rows      4 mu 7.1e+01/1.0e+02/1.0e+03 max|y| 6.64e-01 (nonzero 3) max viol 4.22e-03
+   coil curvature                 rows   2404 mu 7.1e+01/7.1e+01/2.0e+02 max|y| 1.41e-01 (nonzero 28) max viol 5.43e-03
+   coil-coil distance rows        rows  80000 mu 7.1e+01/7.1e+01/2.0e+02 max|y| 1.35e-01 (nonzero 264) max viol 7.14e-03
+   plasma-coil minimum distance   rows     16 mu 7.1e+01/7.1e+01/2.0e+02 max|y| 1.13e-01 (nonzero 4) max viol 3.40e-03
+   hinge turning angle            rows      8 mu 1.0e+03/1.0e+03/1.0e+03 max|y| 0.00e+00 (nonzero 0) max viol 1.97e-02
+   coil current band              rows      4 mu 7.1e+01/7.1e+01/7.1e+01 max|y| 0.00e+00 (nonzero 0) max viol 5.76e-03
+   dense: bn 3.4432e-02  L 1.0005  kappa 1.0083  dcc 0.9630  dpc 0.9915  linked 0  {'I_over_avg': [1.5058, 1.1638, 0.656, 0.6744], 'fold_deg': [12.55, 15.32, 24.65, 24.78], 'turn_deg': [31.43, 32.18, 31.17, 31.4]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 100195 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 101145 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 102352 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 102352 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103497 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 103928 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104047 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104098 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104797 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104837 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104800 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 104984 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105848 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105851 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107615 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106960 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106144 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105757 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105832 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106011 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105889 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105827 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105804 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105802 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105782 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105754 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105763 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105761 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105751 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105739 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105707 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105717 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105738 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105741 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105740 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105734 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105736 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105739 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105738 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105736 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105734 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    4        46   3.578e-04  2.15e-05  3.045e-03  5.41e-03  2.76e+02  4.22e+00  (stalled)
+[outer 4] 46 inner its, opt 3.58e-04 (gtolk 2.2e-05, NOT met), violation 3.05e-03 (ctolk 5.4e-03), 249 s
+   coil length                    rows      4 mu 2.8e+02/2.8e+02/1.0e+03 max|y| 4.22e+00 (nonzero 4) max viol 5.63e-04
+   coil curvature                 rows   2404 mu 2.8e+02/2.8e+02/2.8e+02 max|y| 7.54e-01 (nonzero 32) max viol 2.13e-03
+   coil-coil distance rows        rows  80000 mu 2.8e+02/2.8e+02/7.1e+02 max|y| 4.03e-01 (nonzero 222) max viol 2.77e-03
+   plasma-coil minimum distance   rows     16 mu 2.8e+02/2.8e+02/2.8e+02 max|y| 2.41e-01 (nonzero 12) max viol 5.99e-04
+   hinge turning angle            rows      8 mu 1.0e+03/1.0e+04/1.0e+04 max|y| 3.63e+00 (nonzero 2) max viol 3.05e-03
+   coil current band              rows      4 mu 2.8e+02/2.8e+02/2.8e+02 max|y| 4.08e-01 (nonzero 1) max viol 5.44e-04
+   dense: bn 3.5944e-02  L 1.0001  kappa 1.0033  dcc 0.9931  dpc 0.9930  linked 0  {'I_over_avg': [1.5005, 1.1773, 0.6777, 0.6445], 'fold_deg': [10.69, 13.47, 23.77, 23.57], 'turn_deg': [30.2, 30.35, 30.16, 30.19]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105739 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105828 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105947 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106119 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106183 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106113 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105985 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105985 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 105907 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106013 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106577 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107267 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 106848 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107074 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107347 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107285 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107322 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107367 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107363 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107383 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107479 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107679 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108058 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108148 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108337 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108321 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108263 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108182 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108132 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108145 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108137 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108122 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108123 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108118 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108104 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108105 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108116 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108117 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108120 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108119 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108120 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108116 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108117 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    5        40   5.381e-04  2.15e-05  1.619e-03  5.41e-03  6.03e+02  3.05e+01  (stalled)
+[outer 5] 40 inner its, opt 5.38e-04 (gtolk 2.2e-05, NOT met), violation 1.62e-03 (ctolk 5.4e-03), 319 s
+   coil length                    rows      4 mu 6.0e+02/6.0e+02/1.0e+03 max|y| 4.71e+00 (nonzero 4) max viol 1.12e-04
+   coil curvature                 rows   2404 mu 6.0e+02/6.0e+02/6.0e+02 max|y| 6.38e-01 (nonzero 25) max viol 9.61e-04
+   coil-coil distance rows        rows  80000 mu 6.0e+02/6.0e+02/7.1e+02 max|y| 1.15e+00 (nonzero 109) max viol 1.62e-03
+   plasma-coil minimum distance   rows     16 mu 6.0e+02/6.0e+02/6.0e+02 max|y| 4.06e-01 (nonzero 12) max viol 4.14e-05
+   hinge turning angle            rows      8 mu 1.0e+03/1.0e+04/1.0e+04 max|y| 3.05e+01 (nonzero 6) max viol 1.67e-04
+   coil current band              rows      4 mu 6.0e+02/6.0e+02/6.0e+02 max|y| 5.58e-01 (nonzero 1) max viol 3.69e-04
+   dense: bn 3.6292e-02  L 1.0000  kappa 1.0026  dcc 1.0040  dpc 0.9907  linked 0  {'I_over_avg': [1.5004, 1.1847, 0.6837, 0.6311], 'fold_deg': [10.26, 13.08, 23.48, 23.41], 'turn_deg': [30.01, 30.02, 30.0, 30.0]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108120 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108097 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108058 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108014 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107977 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107798 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107740 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107763 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107736 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107851 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107855 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107821 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107822 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108050 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108000 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107890 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107800 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107791 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107780 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107782 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107776 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107776 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107762 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107766 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107778 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107801 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107797 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107806 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107805 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107804 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107793 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107769 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107788 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107785 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    6        24   1.397e-05  2.15e-05  1.197e-03  5.41e-03  9.82e+02  3.21e+01
+[outer 6] 24 inner its, opt 1.40e-05 (gtolk 2.2e-05, met), violation 1.20e-03 (ctolk 5.4e-03), 332 s
+   coil length                    rows      4 mu 9.8e+02/9.8e+02/1.0e+03 max|y| 4.82e+00 (nonzero 4) max viol 3.08e-05
+   coil curvature                 rows   2404 mu 9.8e+02/9.8e+02/9.8e+02 max|y| 1.10e+00 (nonzero 27) max viol 3.41e-04
+   coil-coil distance rows        rows  80000 mu 9.8e+02/9.8e+02/9.8e+02 max|y| 1.63e+00 (nonzero 77) max viol 1.20e-03
+   plasma-coil minimum distance   rows     16 mu 9.8e+02/9.8e+02/9.8e+02 max|y| 3.70e-01 (nonzero 12) max viol 4.39e-05
+   hinge turning angle            rows      8 mu 1.0e+03/1.0e+04/1.0e+04 max|y| 3.21e+01 (nonzero 6) max viol 1.60e-04
+   coil current band              rows      4 mu 9.8e+02/9.8e+02/9.8e+02 max|y| 7.81e-01 (nonzero 1) max viol 1.75e-04
+   dense: bn 3.6310e-02  L 1.0000  kappa 1.0019  dcc 1.0031  dpc 0.9889  linked 0  {'I_over_avg': [1.5002, 1.1871, 0.6831, 0.6296], 'fold_deg': [10.16, 12.98, 23.59, 23.37], 'turn_deg': [30.0, 30.02, 30.0, 30.0]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107785 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107783 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107797 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107808 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107816 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107882 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107916 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107954 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107964 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108005 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107847 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107894 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107996 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108017 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108020 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107977 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107920 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107966 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107985 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108010 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108041 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108068 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108120 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108120 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108143 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107993 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107977 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107994 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108040 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108022 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108028 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108039 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108050 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108036 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108049 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108070 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108097 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108071 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 108020 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107930 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107898 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107916 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107900 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107903 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107896 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107904 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107901 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107910 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107924 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107805 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107850 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107914 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107922 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107924 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107922 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107923 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    7        62   1.626e-04  1.00e-06  1.261e-03  6.42e-06  1.39e+03  3.37e+01  (stalled)
+[outer 7] 62 inner its, opt 1.63e-04 (gtolk 1.0e-06, NOT met), violation 1.26e-03 (ctolk 6.4e-06), 410 s
+   coil length                    rows      4 mu 1.4e+03/1.4e+03/1.4e+03 max|y| 4.71e+00 (nonzero 4) max viol 1.04e-04
+   coil curvature                 rows   2404 mu 1.4e+03/1.4e+03/1.4e+03 max|y| 1.33e+00 (nonzero 25) max viol 2.51e-04
+   coil-coil distance rows        rows  80000 mu 1.4e+03/1.4e+03/1.4e+03 max|y| 2.25e+00 (nonzero 62) max viol 1.26e-03
+   plasma-coil minimum distance   rows     16 mu 1.4e+03/1.4e+03/1.4e+03 max|y| 2.94e-01 (nonzero 12) max viol 7.42e-05
+   hinge turning angle            rows      8 mu 1.4e+03/1.0e+04/1.0e+04 max|y| 3.37e+01 (nonzero 6) max viol 3.28e-05
+   coil current band              rows      4 mu 1.4e+03/1.4e+03/1.4e+03 max|y| 9.53e-01 (nonzero 1) max viol 0.00e+00
+   dense: bn 3.6293e-02  L 1.0000  kappa 1.0017  dcc 1.0028  dpc 0.9904  linked 0  {'I_over_avg': [1.4999, 1.1862, 0.6844, 0.6295], 'fold_deg': [10.29, 13.13, 23.48, 23.4], 'turn_deg': [30.0, 30.0, 30.0, 30.0]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107924 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107906 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107891 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107862 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107847 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107816 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107816 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107758 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107704 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107720 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107710 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107685 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107686 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107670 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107679 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107676 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107675 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107674 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107672 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107678 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107671 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107677 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107668 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107676 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107674 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    8        40   2.418e-05  1.00e-06  1.857e-04  6.42e-06  7.79e+03  3.37e+01  (stalled)
+[outer 8] 40 inner its, opt 2.42e-05 (gtolk 1.0e-06, NOT met), violation 1.86e-04 (ctolk 6.4e-06), 497 s
+   coil length                    rows      4 mu 7.8e+03/7.8e+03/1.4e+04 max|y| 4.71e+00 (nonzero 4) max viol 9.95e-06
+   coil curvature                 rows   2404 mu 7.8e+03/7.8e+03/1.4e+04 max|y| 1.33e+00 (nonzero 25) max viol 2.16e-05
+   coil-coil distance rows        rows  80000 mu 7.8e+03/7.8e+03/1.4e+04 max|y| 2.25e+00 (nonzero 62) max viol 1.86e-04
+   plasma-coil minimum distance   rows     16 mu 7.8e+03/7.8e+03/1.4e+04 max|y| 2.94e-01 (nonzero 12) max viol 6.86e-06
+   hinge turning angle            rows      8 mu 7.8e+03/1.0e+04/1.0e+05 max|y| 3.37e+01 (nonzero 6) max viol 2.90e-06
+   coil current band              rows      4 mu 7.8e+03/7.8e+03/7.8e+03 max|y| 9.53e-01 (nonzero 1) max viol 0.00e+00
+   dense: bn 3.6313e-02  L 1.0000  kappa 1.0022  dcc 1.0064  dpc 0.9901  linked 0  {'I_over_avg': [1.5, 1.1857, 0.6848, 0.6295], 'fold_deg': [10.26, 13.07, 23.48, 23.4], 'turn_deg': [30.0, 30.0, 30.0, 30.0]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107676 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107672 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107670 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107671 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107664 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107674 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107691 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107683 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107690 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107703 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107721 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107749 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107822 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107795 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107772 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107750 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107747 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107746 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107746 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107747 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107748 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    9        34   1.699e-05  1.00e-06  1.703e-05  6.42e-06  4.15e+04  3.37e+01  (stalled)
+[outer 9] 34 inner its, opt 1.70e-05 (gtolk 1.0e-06, NOT met), violation 1.70e-05 (ctolk 6.4e-06), 564 s
+   coil length                    rows      4 mu 4.2e+04/4.2e+04/1.4e+05 max|y| 4.71e+00 (nonzero 4) max viol 8.05e-07
+   coil curvature                 rows   2404 mu 4.2e+04/4.2e+04/1.4e+05 max|y| 1.33e+00 (nonzero 25) max viol 2.17e-06
+   coil-coil distance rows        rows  80000 mu 4.2e+04/4.2e+04/1.4e+05 max|y| 2.25e+00 (nonzero 62) max viol 1.70e-05
+   plasma-coil minimum distance   rows     16 mu 4.2e+04/4.2e+04/1.4e+05 max|y| 2.94e-01 (nonzero 12) max viol 7.48e-07
+   hinge turning angle            rows      8 mu 4.2e+04/4.2e+04/1.0e+05 max|y| 3.37e+01 (nonzero 6) max viol 1.34e-06
+   coil current band              rows      4 mu 4.2e+04/4.2e+04/4.2e+04 max|y| 9.53e-01 (nonzero 1) max viol 0.00e+00
+   dense: bn 3.6317e-02  L 1.0000  kappa 1.0021  dcc 1.0056  dpc 0.9902  linked 0  {'I_over_avg': [1.5, 1.1857, 0.6847, 0.6296], 'fold_deg': [10.28, 13.1, 23.48, 23.41], 'turn_deg': [30.0, 30.0, 30.0, 30.0]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107748 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107746 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107745 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107754 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107763 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107763 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107768 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107770 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107771 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+   10        30   5.390e-05  1.00e-06  4.394e-06  6.42e-06  1.43e+05  3.37e+01  (stalled)
+[outer 10] 30 inner its, opt 5.39e-05 (gtolk 1.0e-06, NOT met), violation 4.39e-06 (ctolk 6.4e-06), 630 s
+   coil length                    rows      4 mu 1.4e+05/1.4e+05/1.4e+05 max|y| 4.71e+00 (nonzero 4) max viol 9.12e-07
+   coil curvature                 rows   2404 mu 1.4e+05/1.4e+05/1.4e+05 max|y| 1.33e+00 (nonzero 25) max viol 2.26e-06
+   coil-coil distance rows        rows  80000 mu 1.4e+05/1.4e+05/1.4e+06 max|y| 2.25e+00 (nonzero 62) max viol 4.39e-06
+   plasma-coil minimum distance   rows     16 mu 1.4e+05/1.4e+05/1.4e+05 max|y| 2.94e-01 (nonzero 12) max viol 7.48e-07
+   hinge turning angle            rows      8 mu 1.4e+05/1.4e+05/1.4e+05 max|y| 3.37e+01 (nonzero 6) max viol 1.44e-06
+   coil current band              rows      4 mu 1.4e+05/1.4e+05/1.4e+05 max|y| 9.53e-01 (nonzero 1) max viol 0.00e+00
+   dense: bn 3.6316e-02  L 1.0000  kappa 1.0021  dcc 1.0056  dpc 0.9902  linked 0  {'I_over_avg': [1.5, 1.1857, 0.6847, 0.6296], 'fold_deg': [10.28, 13.11, 23.48, 23.41], 'turn_deg': [30.0, 30.0, 30.0, 30.0]}
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107770 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+Warning: Augmented Lagrangian subproblems repeatedly stalled before reaching `gtol`/`ctol`; the result is not a KKT point.
+         Max scaled gradient: 5.390e-05
+         Max constraint violation: 4.394e-06
+         Outer iterations: 10
+         Iterations: 524
+         Function evaluations: 1004
+         Jacobian evaluations: 527
+/scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/utils.py:665: UserWarning: coil-coil distance rows: 107770 rows are within select_distance but only 80000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+==============================================================================================================
+                                                                 Start  -->   End
+Total (sum of squares):                                      9.969e+01  -->   1.094e+01, 
+Maximum absolute Boundary normal field error:                1.270e-01  -->   6.893e-02 (T m^2)
+Minimum absolute Boundary normal field error:                1.067e-05  -->   1.587e-06 (T m^2)
+Average absolute Boundary normal field error:                5.309e-02  -->   1.567e-02 (T m^2)
+Maximum absolute Boundary normal field error:                7.524e-01  -->   4.084e-01 (normalized)
+Minimum absolute Boundary normal field error:                6.324e-05  -->   9.405e-06 (normalized)
+Average absolute Boundary normal field error:                3.146e-01  -->   9.287e-02 (normalized)
+Summed coil current error:                                   0.000e+00  -->   0.000e+00 (A)
+Maximum Coil length:                                         3.602e+00  -->   5.200e+00 (m)
+Minimum Coil length:                                         3.456e+00  -->   5.200e+00 (m)
+Average Coil length:                                         3.544e+00  -->   5.200e+00 (m)
+Maximum Coil length:                                         6.391e+00  -->   9.225e+00 (normalized)
+Minimum Coil length:                                         6.132e+00  -->   9.225e+00 (normalized)
+Average Coil length:                                         6.288e+00  -->   9.225e+00 (normalized)
+Maximum Coil curvature:                                      1.709e+01  -->   1.200e+01 (m^-1)
+Minimum Coil curvature:                                      0.000e+00  -->   0.000e+00 (m^-1)
+Average Coil curvature:                                      3.365e+00  -->   3.577e+00 (m^-1)
+Maximum Coil curvature:                                      9.632e+00  -->   6.764e+00 (normalized)
+Minimum Coil curvature:                                      0.000e+00  -->   0.000e+00 (normalized)
+Average Coil curvature:                                      1.896e+00  -->   2.016e+00 (normalized)
+Maximum Coil-coil distance rows:                             1.017e+00  -->   1.866e-01 (m)
+Minimum Coil-coil distance rows:                             1.687e-01  -->   8.500e-02 (m)
+Average Coil-coil distance rows:                             2.061e-01  -->   1.445e-01 (m)
+Maximum Coil-coil distance rows:                             1.805e+00  -->   3.310e-01 (normalized)
+Minimum Coil-coil distance rows:                             2.993e-01  -->   1.508e-01 (normalized)
+Average Coil-coil distance rows:                             3.656e-01  -->   2.564e-01 (normalized)
+Maximum Minimum plasma-coil distance:                        2.582e-01  -->   2.327e-01 (m)
+Minimum Minimum plasma-coil distance:                        1.490e-01  -->   1.700e-01 (m)
+Average Minimum plasma-coil distance:                        2.022e-01  -->   1.857e-01 (m)
+Maximum Minimum plasma-coil distance:                        1.259e+00  -->   1.134e+00 (normalized)
+Minimum Minimum plasma-coil distance:                        7.265e-01  -->   8.288e-01 (normalized)
+Average Minimum plasma-coil distance:                        9.859e-01  -->   9.052e-01 (normalized)
+Maximum Hinge turning cos(angle):                            8.808e-01  -->   8.889e-01 (dimensionless)
+Minimum Hinge turning cos(angle):                            7.852e-01  -->   8.660e-01 (dimensionless)
+Average Hinge turning cos(angle):                            8.265e-01  -->   8.697e-01 (dimensionless)
+Maximum Coil current / average:                              1.000e+00  -->   1.500e+00 (dimensionless)
+Minimum Coil current / average:                              1.000e+00  -->   6.296e-01 (dimensionless)
+Average Coil current / average:                              1.000e+00  -->   1.000e+00 (dimensionless)
+==============================================================================================================
+
+SOLVER Augmented Lagrangian subproblems repeatedly stalled before reaching `gtol`/`ctol`; the result is not a KKT point. | 10 outer / 524 inner its, opt 5.39e-05, violation 4.39e-06, 645 s
+START  bn 1.1681e-01  L 0.6928  kappa 1.4245  dcc 1.9964  dpc 0.8723  -> FAILS kappa,dpc
+RESULT bn 3.6316e-02 max 1.910e-01  L 1.0000  kappa 1.0021  dcc 1.0056  dpc 0.9902  linked 0 -> FAILS L,kappa,dpc  active ['L', 'kappa', 'dcc', 'dpc']  {'I_over_avg': [1.5, 1.1857, 0.6847, 0.6296], 'fold_deg': [10.28, 13.11, 23.48, 23.41], 'turn_deg': [30.0, 30.0, 30.0, 30.0]}
+wrote /scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/paper/experiments/s1_faces/runs/QA/arc2/turn30/s3/result.h5, result.json, outer.json
