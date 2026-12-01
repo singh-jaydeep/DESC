@@ -99,3 +99,10 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   7637). The build does not warn on overflow (the top-k keeps the closest rows). Guard: 72 pair rows on QH.
   **Decisions (user)**: QH `--pc-k 40000`, QH arc2 `--cc-k 160000` (run_sweep.sh; EXPERIMENTS.md 1.4). PROBLEMS.md
   (2026-11-30, hard minimum) is not regenerated: it no longer describes the plasma-coil term or the guard rows.
+- **Cluster measurement (s1_measure, B200, commit 8e1d83808 settings)**: planar1/nocap/s0: gtol, 9 outer / 276 inner,
+  284 s solve, 6.5 min job; bn 2.83e-2; L 1.000, kappa 1.000, dcc 0.996, dpc 1.011, unlinked. arc2/turn30/s2: gtol,
+  8 / 543, 420 s, 8.8 min; bn **3.54e-2** (hard min 4.75e-2 infeasible, 64 x 64 rows 4.57e-2); L 1.000, kappa 1.002,
+  dcc 2.08, dpc 1.009, unlinked, feasible at 1%. The 3 mm margin held where d_pc binds. arc2/turn30/s2 lands in a
+  different optimum (longer, more tilted loops, coils far apart; R-Z render), to be judged in 3D with its class.
+  Cost: ~8 min per job, QA 118 remaining ~16 B200-h, 4 chains ~4 h wall.
+- **QA relaunched (user, 2026-12-01)**: `cluster_lists/s1_QA.txt`, 4 chains on gpu-short; the two measured runs are skipped (DONE).
