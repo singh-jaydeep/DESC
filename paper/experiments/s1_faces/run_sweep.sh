@@ -3,6 +3,7 @@
 #
 #   bash paper/experiments/s1_faces/run_sweep.sh [QA] [QH]                      every run (default both)
 #   CLASSES="arc4 arc5" CAPS="nocap 60" SEEDS="0 5" bash ...                    a subset (any combination)
+#   RUNS_ROOT=<dir> EXTRA_ARGS="--pc-mode rows" CLASSES=... bash ...            a test of a setting, kept apart
 #
 # Reads     inputs/starts/faces_pert/<CFG>_s<seed>/<class>.h5    (build_starts.sh)
 # Writes    runs/<CFG>/<class>/<cap>/s<seed>/                    stage2 records + score.json; table: table.py
@@ -43,6 +44,8 @@ for CFG in ${*:-QA QH}; do
           --maxiter "${MAXITER[$CFG]}"
         )
         [ "$CAP" != nocap ] && ARGS+=(--turn-max "$CAP")
+        # EXTRA_ARGS: tests of a setting before it is adopted (with RUNS_ROOT elsewhere); empty in the sweep
+        [ -n "${EXTRA_ARGS:-}" ] && read -ra EXTRA <<< "$EXTRA_ARGS" && ARGS+=("${EXTRA[@]}")
         run_step "$OUT" $PY "$CODE/stage2.py" "${ARGS[@]}" $DRYX
         grep -E "^SOLVER|^RESULT" "$OUT/run.log" 2>/dev/null | cut -c1-250
 
