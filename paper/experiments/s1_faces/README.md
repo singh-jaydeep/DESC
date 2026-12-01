@@ -22,7 +22,8 @@ Spec: `paper/experiments/EXPERIMENTS.md` section 1 (it governs). Status: **set u
 | QA, `faces_precise_QA.json`, maxiter 800 | seeds 0-3 x caps {none, 90, 60, 30} | seeds 0-3, no cap | 7x4x4 + 2x4 = 120 |
 | QH, `faces_precise_QH.json`, maxiter 800 (was 1600; 2026-11-30) | seeds 0-7 x the same caps | seeds 0-7 | 7x8x4 + 2x8 = 240 |
 
-Solver (EXPERIMENTS.md 1.4): plasma-coil top-k rows (32 x 32, 3 mm margin) and the link guard, both **since 2026-12-01 (user)**
+Solver (EXPERIMENTS.md 1.4): plasma-coil top-k rows (32 x 32, 3 mm margin; k 20000 QA, 40000 QH; QH arc2 cc-k
+160000) and the link guard, both **since 2026-12-01 (user)**
 after the first QA batch stalled (hard minimum) and linked (first inner step); LOG.md 2026-12-01. That batch is
 superseded.
 

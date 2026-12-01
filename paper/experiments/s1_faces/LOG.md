@@ -92,3 +92,10 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   341 inner, 590 s (hard min 595 s; 64 x 64 2128 s; 128 x 128 6175 s), no stall, damping <= 1; bn 2.83e-2, L 1.000,
   kappa 0.976, dcc 0.996, dpc 1.010: feasible. Adopted: `--pc-mode rows --pc-plasma-mn 32,32 --pc-gap 0.003
   --pc-k 20000` + the guard (run_sweep.sh, EXPERIMENTS.md 1.4).
+- Worst-case dry builds with the new settings (`runs/_dry_1201/`, untracked; 20 builds, all exit 0): per class the seed
+  whose start is closest to the plasma (QA s3, QH s7) plus the arc2 seed with the closest coils (QA s1, QH s0).
+  Rows in band at the start, coil-coil / plasma-coil: QA 1905-27545 / 945-1824 (k 80000 / 20000: fits). QH s7
+  6270-24351 / 23899-25045 in every class (plasma-coil over 20000), QH arc2 s7 **111841** / 23932 (QH arc2 s0 39825 /
+  7637). The build does not warn on overflow (the top-k keeps the closest rows). Guard: 72 pair rows on QH.
+  **Decisions (user)**: QH `--pc-k 40000`, QH arc2 `--cc-k 160000` (run_sweep.sh; EXPERIMENTS.md 1.4). PROBLEMS.md
+  (2026-11-30, hard minimum) is not regenerated: it no longer describes the plasma-coil term or the guard rows.

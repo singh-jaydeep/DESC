@@ -18,6 +18,9 @@ CLASSES=${CLASSES:-planar1 arc2 arc3 arc4 arc5 arc6 arc7 arc8 modular}
 ARC_CAPS=${CAPS:-nocap 90 60 30}   # arcs only: turning-angle cap per hinge (deg); planar1 and modular: nocap
 declare -A SEEDLIST=([QA]="0 1 2 3" [QH]="0 1 2 3 4 5 6 7")
 declare -A MAXITER=([QA]=800 [QH]=800)   # QH 1600 -> 800, decided 2026-11-30 (user): unconverged runs accepted, reported
+# row slots (top-k rule: hold every in-band row at the start with margin; worst-case dry builds 2026-12-01, user):
+# QH s7 starts at d_pc 0.37 of the bound, 25045 plasma-coil rows in band; QH arc2 s7 111841 coil-coil rows
+declare -A PCK=([QA]=20000 [QH]=40000)
 
 for CFG in ${*:-QA QH}; do
   EQ=precise_$CFG                                    # desc.examples, vacuum, fixed boundary
@@ -28,6 +31,7 @@ for CFG in ${*:-QA QH}; do
       for SEED in ${SEEDLIST[$CFG]}; do
         [[ -n "${SEEDS:-}" && " $SEEDS " != *" $SEED "* ]] && continue
         START=$INPUTS/starts/faces_pert/${CFG}_s$SEED/$CLS.h5
+        CCK=80000; [[ $CFG == QH && $CLS == arc2 ]] && CCK=160000
         OUT=$RUNS/$CFG/$CLS/$([ "$CAP" = nocap ] && echo nocap || echo turn$CAP)/s$SEED
         [ -f "$START" ] || { echo "=== MISSING start $START (run build_starts.sh)"; continue; }
 
@@ -36,11 +40,12 @@ for CFG in ${*:-QA QH}; do
           # objective: QuadraticFlux on LinearGrid(25, 25), coil field only (Biot-Savart on LinearGrid(N=50))
           --eval-mn 25,25 --field-n 50
           # hard constraints: the bounds; |kappa| on LinearGrid(N=300); coil-coil rows (gap from the coils,
-          # select 2.5 x bound, 80000 rows)
-          --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000
+          # select 2.5 x bound, 80000 rows; QH arc2 160000)
+          --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k "$CCK"
           # plasma-coil top-k rows on the hard minimum's 32 x 32 grid (half surface), a 3 mm margin per row,
-          # 20000 slots (decided 2026-12-01, user: the hard minimum stalled planar1 and arc2/turn30; LOG.md)
-          --pc-mode rows --pc-plasma-mn 32,32 --pc-gap 0.003 --pc-k 20000
+          # 20000 slots on QA, 40000 on QH (decided 2026-12-01, user: the hard minimum stalled planar1 and
+          # arc2/turn30; LOG.md)
+          --pc-mode rows --pc-plasma-mn 32,32 --pc-gap 0.003 --pc-k "${PCK[$CFG]}"
           # link guard: signed per-pair rows at initial penalty 1e8 (decided 2026-12-01, user: arc3/arc4 seeds
           # linked in the first inner step without it; LOG.md)
           --exp-pair-rows signed --link-mu 1e8

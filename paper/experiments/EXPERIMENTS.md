@@ -133,9 +133,13 @@ rotation-only arc seeds. The 2026-11-19 dense check of the circle starts against
 
 ### 1.4 Solver
 Section 0 defaults, with `--current-band 0.5 --maxiter 800` (QA and QH), `--curv-grid linear --curv-n 300`, `--eval-mn 25,25`, `--field-n 50`.
-Coil-coil rows: `--cc-gap coils --cc-sel 2.5 --cc-k 80000` (node grid set at build, gap <= 2% of d_cc; starting k
-RR-02's value). Plasma-coil: **top-k rows**, `--pc-mode rows --pc-plasma-mn 32,32 --pc-gap 0.003 --pc-k 20000` (half
-grid, 513 nodes per coil, a 3 mm margin per row). **Link guard on**: `--exp-pair-rows signed --link-mu 1e8`. Both
+Coil-coil rows: `--cc-gap coils --cc-sel 2.5 --cc-k 80000`, **QH arc2 `--cc-k 160000`** (node grid set at build, gap
+<= 2% of d_cc; starting k RR-02's value). Plasma-coil: **top-k rows**, `--pc-mode rows --pc-plasma-mn 32,32 --pc-gap
+0.003`, **`--pc-k` 20000 on QA, 40000 on QH** (half grid, 513 nodes per coil, a 3 mm margin per row). The k values are
+from worst-case dry builds (2026-12-01, user; the seed of each class whose start is closest to the plasma, and the arc2
+seed with the closest coils): QA at most 27545 coil-coil and 1824 plasma-coil rows in band at the start; QH seed 7
+(starts at d_pc 0.37 of the bound) 23899-25045 plasma-coil rows in every class, QH arc2 s7 111841 coil-coil rows (other
+QH classes <= 24351). **Link guard on**: `--exp-pair-rows signed --link-mu 1e8`. Both
 decided 2026-12-01 (user), below.
 
 **Plasma-coil rows and the link guard, decided 2026-12-01 (user).** Evidence (`s1_faces/LOG.md`, 2026-12-01; the first
