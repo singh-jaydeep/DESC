@@ -11,8 +11,9 @@ decays with a 15-day half-life).
   12.9 warns of silent data corruption.
 - Limits (QOS, per user): gpu-short (<= 4 h) and gpu-medium (<= 1 day) 10 running / 10 submitted; gpu-test 30 min.
   GPU billing 256 per GPU.
-- Run: from the checkout, `python paper/experiments/cloud/stellar/make_list.py s1_QA cluster_lists/s1_QA.txt`, then
-  `sbatch --array=0-3 paper/experiments/cloud/stellar/run_lane.sbatch cluster_lists/s1_QA.txt` (4 lanes = 4 GPUs).
+- Run (chains, since 2026-11-30): from the checkout, `python paper/experiments/cloud/stellar/make_list.py s1_QA cluster_lists/s1_QA.txt`, then
+  `bash paper/experiments/cloud/stellar/start_chains.sh cluster_lists/s1_QA.txt 4` (4 chains of 45 min gpu-short jobs =
+  at most 4 GPUs; `run_chain.sbatch`). `run_lane.sbatch` (one 8 h gpu-medium job per GPU) waited on a full partition.
   Logs `cluster_logs/`. Records land in the experiment's `runs/` and LOG.md; bring them back with rsync of
   `runs/` (text records are committed from the laptop).
 - Measured 2026-11-30: single-GPU jobs started within 30 s; QA arc4 6.6 min per run; QH arc8 24-31 min
