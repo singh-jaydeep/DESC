@@ -38,9 +38,9 @@ for CFG in ${*:-QA QH}; do
           # hard constraints: the bounds; |kappa| on LinearGrid(N=300); coil-coil rows (gap from the coils,
           # select 2.5 x bound, 80000 rows)
           --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000
-          # plasma-coil top-k rows on a 128 x 128 half grid, 20000 slots (decided 2026-12-01, user: the hard
-          # minimum stalled planar1 and arc2/turn30; LOG.md)
-          --pc-mode rows --pc-plasma-mn 128,128 --pc-k 20000
+          # plasma-coil top-k rows on the hard minimum's 32 x 32 grid (half surface), a 3 mm margin per row,
+          # 20000 slots (decided 2026-12-01, user: the hard minimum stalled planar1 and arc2/turn30; LOG.md)
+          --pc-mode rows --pc-plasma-mn 32,32 --pc-gap 0.003 --pc-k 20000
           # link guard: signed per-pair rows at initial penalty 1e8 (decided 2026-12-01, user: arc3/arc4 seeds
           # linked in the first inner step without it; LOG.md)
           --exp-pair-rows signed --link-mu 1e8

@@ -83,3 +83,12 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   top-k rows (`--pc-mode rows --pc-plasma-mn 128,128 --pc-k 20000`, the grid planned in 1.4). EXPERIMENTS.md 1.4,
   `run_sweep.sh`. The first batch is superseded: every s1 run is redone. Cost per run to be measured on the cluster
   before the relaunch (rows: more inner steps and ~2.5-6x the time per step locally).
+| 2026-12-01 15:32:47 | 15:43:32 | QA/planar1/nocap/s0 | 0 |
+- **Grid revised (user, 2026-12-01 evening): 32 x 32, not 128 x 128** ("otherwise it will take too long"). The rows'
+  default gap at 32 x 32 is 82 mm (48% of d_pc: a worst case over the grid). Measured error of each grid's closest
+  approach against the dense check, on four binding coilsets (hard-min planar1/s0 and arc2/turn30/s2, rows planar1/s0
+  and arc2/turn30/s2): 32 x 32 overestimates by 0.2-2.5 mm, 64 x 64 by <= 0.4 mm. New `stage2.py --pc-gap` (rows only;
+  default unchanged). planar1/nocap/s0 at 32 x 32, `--pc-gap 0.003`, guard on (`_local/rows32_gap3`): gtol, 9 outer /
+  341 inner, 590 s (hard min 595 s; 64 x 64 2128 s; 128 x 128 6175 s), no stall, damping <= 1; bn 2.83e-2, L 1.000,
+  kappa 0.976, dcc 0.996, dpc 1.010: feasible. Adopted: `--pc-mode rows --pc-plasma-mn 32,32 --pc-gap 0.003
+  --pc-k 20000` + the guard (run_sweep.sh, EXPERIMENTS.md 1.4).

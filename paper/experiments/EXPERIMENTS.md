@@ -26,7 +26,7 @@ Decided with the user 2026-11-17.
 | grids | moderate, what a practitioner would pick, not convergence-driven densities: curvature on `LinearGrid(N=300)` (`--curv-grid linear --curv-n 300`; misses interior |kappa| peaks by up to 0.12%, accepted); the dense check stays the judge of feasibility. Every section states its grids |
 | hinge turning-angle cap | **implemented 2026-11-17**: `HingeTurningAngle` (`desc/objectives/_piecewise_planar.py`): per hinge, the angle between the tangent arriving from one arc and the tangent leaving into the next, from the closed-form arc end tangents (transverse and polar arcs), bounded through its cosine; B rows per coil; no frozen orientation. `stage2.py --turn-max deg`, optional weighted term `single_stage.py --turn-max` (tolerance 2% of the cap). **Off by default**; an experiment uses it only after it has been discussed for that experiment (so far: the faces sweep). Always reported: `turn_deg` per coil in every arc run's logs and `result.json`, `corner_deg` in `faces/score.py` (equal to RR-02's corner_deg on its 98 arc optima to 6e-6 deg). Tests in `tests/test_piecewise_planar.py` |
 | coil-coil distance | `CoilSetDistanceRows` (unsigned top-k node-pair rows, each a lower bound: node distance minus a gap). Rows exist within `--cc-sel` x d_cc (2.5). `--cc-gap coils`: the node grid is chosen at build so the gap is <= 2% of d_cc (`--row-n` unused); `--cc-gap bounds`: 2 `--row-n` + 1 nodes per coil, gap from `node_gap_estimate`. Every section states `--cc-gap`, `--row-n` where used, `--cc-k` (starting k) |
-| plasma-coil distance | upstream hard minimum first (`--pc-mode min`: `PlasmaCoilSetMinDistance`, plasma `LinearGrid(M, N, NFP)` from `--pc-plasma-mn`, default 32 x 32 over the full surface, coil nodes 2 `--pc-row-n` + 1 per coil, default 513). Switch to top-k rows (`--pc-mode rows`) **only with user approval**, after evidence of a stall (inner subproblems ending non-KKT while d_pc is active). Every section states the starting `--pc-k` and plasma grid it would use. The rows subtract the grid gap (node spacing and surface curvature), so they are conservative: a run that binds d_pc ends about one gap above the bound (64 x 64 on precise_QA: 21-24 mm, 12-14% of d_pc; 128 x 128: 5.5 mm, 3%). **Rows in s1 since 2026-12-01 (user)**: section 1.4 |
+| plasma-coil distance | upstream hard minimum first (`--pc-mode min`: `PlasmaCoilSetMinDistance`, plasma `LinearGrid(M, N, NFP)` from `--pc-plasma-mn`, default 32 x 32 over the full surface, coil nodes 2 `--pc-row-n` + 1 per coil, default 513). Switch to top-k rows (`--pc-mode rows`) **only with user approval**, after evidence of a stall (inner subproblems ending non-KKT while d_pc is active). Every section states the starting `--pc-k` and plasma grid it would use. The rows subtract the grid gap (node spacing and surface curvature), so they are conservative: a run that binds d_pc ends about one gap above the bound (64 x 64 on precise_QA: 21-24 mm, 12-14% of d_pc; 128 x 128: 5.5 mm, 3%; 32 x 32: 82 mm, 48%). That gap is a worst case over the whole grid; `--pc-gap` sets it explicitly (measured error at 32 x 32 on binding coilsets: 0.2-2.5 mm). **Rows in s1 since 2026-12-01 (user)**: section 1.4 |
 | top-k slot rule | the starting k must hold every in-band candidate at the start with margin; `run.log` prints `active X of k` at build and the dense check flags overflow. On overflow the closest rows are kept, but raise k and rerun rather than accept it |
 | link stop (decided 2026-11-30, user) | `stage2.py` checks the coils' linking numbers every 25 accepted inner steps (`--link-check-every`, `dense_check.linked_pairs` on 129-node polylines) and stops a run once a pair is linked; the records are written as usual, `result.json` `solver.link_stop` holds the step and the pairs. Not a guard: it changes nothing for a run that stays unlinked, only saves the compute of a run that would be rejected |
 | link guard | off. The agent may propose `--exp-pair-rows signed --link-mu 1e8` **to the user** after a run ends linked; it is turned on only with approval, and then for every run of that experiment. **On in s1 since 2026-12-01 (user)**: section 1.4 |
@@ -134,8 +134,9 @@ rotation-only arc seeds. The 2026-11-19 dense check of the circle starts against
 ### 1.4 Solver
 Section 0 defaults, with `--current-band 0.5 --maxiter 800` (QA and QH), `--curv-grid linear --curv-n 300`, `--eval-mn 25,25`, `--field-n 50`.
 Coil-coil rows: `--cc-gap coils --cc-sel 2.5 --cc-k 80000` (node grid set at build, gap <= 2% of d_cc; starting k
-RR-02's value). Plasma-coil: **top-k rows**, `--pc-mode rows --pc-plasma-mn 128,128 --pc-k 20000` (half grid, 513 nodes
-per coil). **Link guard on**: `--exp-pair-rows signed --link-mu 1e8`. Both decided 2026-12-01 (user), below.
+RR-02's value). Plasma-coil: **top-k rows**, `--pc-mode rows --pc-plasma-mn 32,32 --pc-gap 0.003 --pc-k 20000` (half
+grid, 513 nodes per coil, a 3 mm margin per row). **Link guard on**: `--exp-pair-rows signed --link-mu 1e8`. Both
+decided 2026-12-01 (user), below.
 
 **Plasma-coil rows and the link guard, decided 2026-12-01 (user).** Evidence (`s1_faces/LOG.md`, 2026-12-01; the first
 QA batch on the cluster, 47 runs, and local runs with per-step diagnostics, `stage2.py --verbose 3`):
@@ -145,9 +146,16 @@ QA batch on the cluster, 47 runs, and local runs with per-step diagnostics, `sta
   the subproblem stops at a step of 1e-14. The hard minimum on the 32 x 32 grid has many near-tied closest pairs for a
   coil pressed against the plasma. With the rows the same runs converge (KKT, no stall, damping <= 1 apart from single
   spikes up to 4.5 that recover within a few steps) and are feasible: planar1/s0 2.84e-2 at 128 x 128 (hard min:
-  2.82e-2, infeasible); arc2/turn30/s2 4.57e-2 at 64 x 64 (hard min: 4.75e-2, infeasible). Grid: 128 x 128 as planned
-  above. 64 x 64 ran ~3x faster but its 21 mm gap held planar1 at d_pc 1.12 and cost 3% in B.n (2.93e-2). The rows need
-  more inner steps (planar1 433-495 vs 268; arc2/turn30/s2 760 of the 800); runs stopped by maxiter are reported (1.7).
+  2.82e-2, infeasible); arc2/turn30/s2 4.57e-2 at 64 x 64 (hard min: 4.75e-2, infeasible).
+- *Grid and margin.* Each row is node distance minus a gap; the default gap is a worst case (largest cell diagonal and
+  largest surface curvature anywhere, x 1.5): 5.5 mm at 128 x 128, 21 mm at 64 x 64, 82 mm at 32 x 32, so the runs end
+  that far above the bound (planar1 d_pc 1.031 / 1.121; 64 x 64 cost 3% in B.n) and 128 x 128 took 10x the hard min's
+  time. The measured error of the 32 x 32 grid against the dense check on four binding coilsets was 0.2-2.5 mm, so the
+  margin is set to 3 mm (`--pc-gap 0.003`, 1.8% of d_pc) on the hard minimum's 32 x 32 grid: planar1/s0 then converges
+  (KKT, 9 outer / 341 inner, 590 s locally, the hard min's time), 2.83e-2, feasible (dpc 1.010, dcc 0.996, L 1.000).
+  The rows can need more inner steps than the hard min (arc2/turn30/s2 at 64 x 64: 760 of the 800); runs stopped by
+  maxiter are reported (1.7). Not yet run with these settings: arc2/turn30/s2, where the 32 x 32 error was largest
+  (2.5 mm); the dense check judges every run.
 - *Linking.* arc3 s2 (every cap) and arc4 s1, s2 were stopped linked (the link stop). arc3/nocap/s2 with the rows and no
   guard links in its **first** inner step: the first step moves the coil parameters by up to 1.1 (damping 0.064, penalty
   mu = 10) against a coil spacing of ~0.11 m, carrying a pair (and its symmetry images) through each other, which no

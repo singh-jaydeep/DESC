@@ -150,6 +150,14 @@ ap.add_argument("--pc-k", type=int, default=20000, help="pc row slots")
 ap.add_argument(
     "--pc-sel", type=float, default=1.2, help="pc select distance / d_pc bound"
 )
+ap.add_argument(
+    "--pc-gap",
+    type=float,
+    default=None,
+    help="rows only: margin (m) subtracted from every pc row. Default: the worst-case "
+    "node gap from the grids (82 mm at 32,32 on precise_QA); the error measured at "
+    "32,32 on binding coilsets was 0.2-2.5 mm",
+)
 ap.add_argument("--jac-chunk", type=int, default=16, help="jac_chunk_size")
 ap.add_argument(
     "--exp-pair-rows",
@@ -482,6 +490,7 @@ else:
         coil_grid=pc_grid,
         eq_fixed=True,
         max_active_rows=a.pc_k,
+        gap=a.pc_gap,
         jac_chunk_size=jcs,
     )
 term(
