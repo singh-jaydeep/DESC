@@ -168,7 +168,7 @@ class ITGProxy(_Objective):
         params : dict
             Dictionary of equilibrium degrees of freedom.
         constants : dict
-            Dictionary of constant data. Defaults to self.constants.
+            Dictionary of constant data. Defaults to self._constants.
 
         Returns
         -------
@@ -177,7 +177,7 @@ class ITGProxy(_Objective):
 
         """
         if constants is None:
-            constants = self.constants
+            constants = self._constants
         eq = self.things[0]
 
         # Compute iota on the iota grid
@@ -823,7 +823,7 @@ class NNITGProxy(_Objective):
         params : dict
             Dictionary of equilibrium degrees of freedom.
         constants : dict
-            Dictionary of constant data. Defaults to self.constants.
+            Dictionary of constant data. Defaults to self._constants.
         return_signals : bool, optional
             If True, also return the 7 GX input features used for CNN inference.
             Useful for debugging and validation. Default False.
@@ -853,7 +853,7 @@ class NNITGProxy(_Objective):
 
         """
         if constants is None:
-            constants = self.constants
+            constants = self._constants
 
         eq = self.things[0]
         rho_arr = jnp.asarray(constants["rho"])

@@ -702,19 +702,19 @@ def test_nnitgproxy_build(dshape_eq):
         obj.build(use_jit=False, verbose=0)
 
     # Check constants are populated
-    assert "rho" in obj.constants
-    assert "alpha" in obj.constants
-    assert "toroidal_turns" in obj.constants
-    assert "target_length" in obj.constants
-    assert "a" in obj.constants
+    assert "rho" in obj._constants
+    assert "alpha" in obj._constants
+    assert "toroidal_turns" in obj._constants
+    assert "target_length" in obj._constants
+    assert "a" in obj._constants
     assert hasattr(obj, "_models") and len(obj._models) > 0
-    assert "a_over_LT" in obj.constants
-    assert "a_over_Ln" in obj.constants
+    assert "a_over_LT" in obj._constants
+    assert "a_over_Ln" in obj._constants
 
     # Check values are reasonable
-    assert obj.constants["toroidal_turns"] > 0
-    assert obj.constants["target_length"] > 0
-    assert obj.constants["a"] > 0
+    assert obj._constants["toroidal_turns"] > 0
+    assert obj._constants["target_length"] > 0
+    assert obj._constants["a"] > 0
     assert len(obj._models) == 1
     assert callable(obj._models[0])
 
