@@ -829,6 +829,59 @@ def test_nnitgproxy_ensemble_std(ensemble_obj):
 
 
 @pytest.mark.unit
+def test_nnitgproxy_per_field_line(dshape_eq, ensemble_obj):
+    """per_field_line=True gives one residual per (rho, alpha) tube, rho-major."""
+    pytest.importorskip("torch")
+    from unittest.mock import patch
+
+    from desc.compute._turbulence import _make_jit_forward
+    from desc.objectives import ObjectiveFunction
+    from desc.objectives._turbulence import NNITGProxy
+
+    mock_weights = _make_mock_weights()
+    np.random.seed(123)
+    mock_weights2 = _make_mock_weights()
+    with patch(
+        "desc.objectives._turbulence._load_ensemble_weights_cached",
+        return_value=(
+            [mock_weights, mock_weights2],
+            [_make_jit_forward(mock_weights), _make_jit_forward(mock_weights2)],
+        ),
+    ):
+        obj = NNITGProxy(
+            dshape_eq,
+            rho=[0.4, 0.6],
+            alpha=[0, np.pi / 2],
+            ensemble_dir="/fake/dir",
+            ensemble_csv="/fake/results.csv",
+            nz_internal=_TEST_NZ_INTERNAL,
+            per_field_line=True,
+        )
+        obj.build(use_jit=False, verbose=0)
+    params = dshape_eq.params_dict
+    num_rho, num_alpha = 2, 2
+    assert obj.dim_f == num_rho * num_alpha
+
+    Q = obj.compute(params)
+    Q_pa = obj.compute(params, return_per_alpha=True)
+    assert Q.shape == (num_rho * num_alpha,)
+    np.testing.assert_allclose(Q, np.asarray(Q_pa).reshape(-1))
+    # The same tubes as the default objective, which averages over alpha.
+    np.testing.assert_allclose(
+        np.asarray(Q_pa).mean(axis=1), ensemble_obj.compute(params), rtol=1e-6
+    )
+    Q_flat, Q_std = obj.compute(params, return_std=True)
+    assert Q_std.shape == (num_rho * num_alpha,)
+    assert np.all(Q_std >= 0)
+
+    objective = ObjectiveFunction(obj, use_jit=False)
+    objective.build(verbose=0)
+    assert objective.compute_scaled_error(objective.x(dshape_eq)).shape == (
+        num_rho * num_alpha,
+    )
+
+
+@pytest.mark.unit
 def test_nnitgproxy_single_model_std(single_model_obj):
     """Test return_std with single model returns zero std."""
     pytest.importorskip("torch")

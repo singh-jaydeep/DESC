@@ -291,6 +291,10 @@ class NNITGProxy(_Objective):
         If True, re-solve for exact poloidal_turns per rho at compute time to
         maintain the target flux tube length as iota changes during optimization.
         More accurate but slower (loses rho-batching). Default False.
+    per_field_line : bool, optional
+        If True, the objective has one value per flux tube, shape
+        (num_rho * num_alpha,) ordered rho-major, so that each tube is its own
+        residual. If False (default), one value per rho, the mean over alpha.
 
     """
 
@@ -314,6 +318,7 @@ class NNITGProxy(_Objective):
         "_ensemble_csv",
         "_n_ensemble",
         "_solve_length_at_compute",
+        "_per_field_line",
         "_models",
     ]
 
@@ -343,6 +348,7 @@ class NNITGProxy(_Objective):
         ensemble_csv=None,
         n_ensemble=10,
         solve_length_at_compute=False,
+        per_field_line=False,
         name="NN ITG Proxy",
         jac_chunk_size=None,
     ):
@@ -372,6 +378,7 @@ class NNITGProxy(_Objective):
         self._ensemble_csv = ensemble_csv
         self._n_ensemble = n_ensemble
         self._solve_length_at_compute = solve_length_at_compute
+        self._per_field_line = per_field_line
         self._rho = np.atleast_1d(rho)
         self._alpha = np.atleast_1d(setdefault(alpha, jnp.array([0.0])))
 
@@ -427,7 +434,7 @@ class NNITGProxy(_Objective):
             NFP=eq.NFP,
             sym=eq.sym,
         )
-        self._dim_f = len(self._rho)
+        self._dim_f = len(self._rho) * (len(self._alpha) if self._per_field_line else 1)
         transforms = get_transforms(self._iota_keys, eq, iota_grid)
         profiles = get_profiles(self._iota_keys + self._gx_keys, eq, iota_grid)
 
@@ -745,6 +752,7 @@ class NNITGProxy(_Objective):
         return_signals,
         return_per_alpha,
         Q_std_all_per_alpha=None,
+        flatten=False,
     ):
         """Build final return value with optional signals info.
 
@@ -762,6 +770,9 @@ class NNITGProxy(_Objective):
             If True, return Q per field line. If False, average over alpha.
         Q_std_all_per_alpha : list of ndarray or None
             List of std arrays per rho if return_std, else None.
+        flatten : bool, optional
+            If True (with return_per_alpha), return Q and Q_std flattened to
+            shape (num_rho * num_alpha,), rho-major.
 
         Returns
         -------
@@ -777,6 +788,8 @@ class NNITGProxy(_Objective):
 
         if return_per_alpha:
             Q_result = Q_stacked  # (num_rho, num_alpha)
+            if flatten:
+                Q_result = Q_result.reshape(-1)
         else:
             Q_result = jnp.mean(Q_stacked, axis=-1)  # (num_rho,)
 
@@ -786,6 +799,8 @@ class NNITGProxy(_Objective):
             Q_std_stacked = jnp.stack(Q_std_all_per_alpha)  # (num_rho, num_alpha)
             if return_per_alpha:
                 Q_std_result = Q_std_stacked
+                if flatten:
+                    Q_std_result = Q_std_result.reshape(-1)
             else:
                 # When averaging Q over alpha, propagate std via quadrature
                 # std(mean) = sqrt(sum(std_i^2)) / N
@@ -813,7 +828,7 @@ class NNITGProxy(_Objective):
         params,
         constants=None,
         return_signals=False,
-        return_per_alpha=False,
+        return_per_alpha=None,
         return_std=False,
     ):
         """Compute the NN ITG heat flux prediction.
@@ -829,8 +844,10 @@ class NNITGProxy(_Objective):
             Useful for debugging and validation. Default False.
         return_per_alpha : bool, optional
             If True, return Q values for each field line (alpha) separately,
-            with shape (num_rho, num_alpha). If False (default), return the
-            mean over alpha with shape (num_rho,).
+            with shape (num_rho, num_alpha). If False, return the mean over
+            alpha with shape (num_rho,). If None (default), follow
+            ``per_field_line``: the mean over alpha, or one value per tube with
+            shape (num_rho * num_alpha,), rho-major.
         return_std : bool, optional
             If True, also return ensemble std of predictions. Requires ensemble
             model (not single model). The std represents model uncertainty.
@@ -840,8 +857,10 @@ class NNITGProxy(_Objective):
         -------
         Q : ndarray
             Predicted heat flux for each flux surface.
-            Shape (num_rho,) if return_per_alpha=False (default).
+            Shape (num_rho,) if return_per_alpha=False.
             Shape (num_rho, num_alpha) if return_per_alpha=True.
+            Shape (num_rho * num_alpha,) if return_per_alpha=None and
+            per_field_line=True.
         Q_std : ndarray, optional
             Only returned if return_std=True. Ensemble std of predictions,
             same shape as Q.
@@ -854,6 +873,9 @@ class NNITGProxy(_Objective):
         """
         if constants is None:
             constants = self._constants
+        flatten = return_per_alpha is None and self._per_field_line
+        if return_per_alpha is None:
+            return_per_alpha = self._per_field_line
 
         eq = self.things[0]
         rho_arr = jnp.asarray(constants["rho"])
@@ -919,6 +941,7 @@ class NNITGProxy(_Objective):
                 return_signals,
                 return_per_alpha,
                 return_std,
+                flatten,
             )
 
         # =====================================================================
@@ -1031,6 +1054,7 @@ class NNITGProxy(_Objective):
             return_signals,
             return_per_alpha,
             Q_std_all_per_alpha,
+            flatten,
         )
 
     def _compute_with_length_solving(
@@ -1051,6 +1075,7 @@ class NNITGProxy(_Objective):
         return_signals,
         return_per_alpha,
         return_std=False,
+        flatten=False,
     ):
         """Compute with exact flux tube length solving per rho.
 
@@ -1176,4 +1201,5 @@ class NNITGProxy(_Objective):
             return_signals,
             return_per_alpha,
             Q_std_all_per_alpha,
+            flatten,
         )
