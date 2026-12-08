@@ -34,3 +34,13 @@ submit step 3: it finds `runs/<D>/2_fb12/`.
 time only), job on an A100-SXM4-40GB, 1.5 min, `DONE`. `harvest.py s1_faces` copied the step back
 (`runs/_dry/QA/arc4/turn60/s1/`, `launch.txt`: `where modal:NVIDIA A100-SXM4-40GB`), every `.h5` readable. The cloud
 build's start check equals the laptop's to every printed digit (bn 1.2056e-01, d_cc 1.4135, d_pc 1.0253).
+
+## GPU nufft (2026-12-08)
+
+PyPI has only CPU wheels of jax-finufft, so the image used to fall back to the CPU build. The transport metrics
+(eps_eff, Gamma_c in `make_metrics.py`) then failed on the GPU with `MLIR translation rule for primitive 'nufft2' not
+found for platform cuda` (s2 step 6). The image now starts from `nvidia/cuda:12.9.1-devel-ubuntu24.04` and compiles
+jax-finufft with nvcc for sm 80 (A100) and 90 (H100), using gcc because `add_python` sets `CC=clang`. The build fails
+if `jax_finufft.jax_finufft_gpu` is missing. The compile takes ~5 min the first time; Modal caches the image after
+that. Check: `--jobs smoke_nufft` (`check_nufft.py`, one nufft2 on GPU vs CPU in double precision) at 4d5cafcf9 on an
+A100-SXM4-40GB: max relative difference 2.54e-10, the same as the laptop.

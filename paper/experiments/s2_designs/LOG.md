@@ -308,3 +308,5 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
 - Final coils looked at (`6_metrics/figures/coils.png`): tidy.
 - Modal Volume: the accepted `2b_gate_trace/` records of B and F uploaded over the Volume's older copies
   (`modal volume put --force`, every file checked byte for byte), so later harvests leave them alone.
+- Modal image: jax-finufft now built with CUDA (cloud/README.md "GPU nufft"; smoke_nufft passed at 4d5cafcf9), so
+  step 6 transport runs on Modal from now on. The s2 numbers (laptop, same jax-finufft 1.3.1) stand.
