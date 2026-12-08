@@ -106,3 +106,29 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   different optimum (longer, more tilted loops, coils far apart; R-Z render), to be judged in 3D with its class.
   Cost: ~8 min per job, QA 118 remaining ~16 B200-h, 4 chains ~4 h wall.
 - **QA relaunched (user, 2026-12-01)**: `cluster_lists/s1_QA.txt`, 4 chains on gpu-short; the two measured runs are skipped (DONE).
+
+### 2026-12-08: QA sweep finished (stellar-AI, jobs 75107-75110, relaunched 2026-12-01 19:22)
+
+- Results pulled 2026-12-08 after the cluster's maintenance (`runs/QA/`, 120 runs, committed). **All 120 gtol (KKT),
+  all feasible at 1%, none linked.** Solve time mean 5.9 min, max 13.7 min, total 11.7 h (B200).
+- Best of 4 seeds, mean B.n (seed, max/min over seeds):
+
+| class | nocap | turn90 | turn60 | turn30 |
+|---|---|---|---|---|
+| planar1 | 2.827e-2 (s0, 1.0) | | | |
+| arc2 | 1.107e-3 (s3, 2.4) | 1.652e-3 (s3, 1.9) | 8.622e-3 (s2, 1.7) | 2.948e-2 (s1, 1.4) |
+| arc3 | 4.034e-4 (s0, 1.3) | 4.025e-4 (s0, 1.2) | 5.224e-4 (s1, 1.2) | 1.998e-3 (s3, 1.2) |
+| arc4 | 3.330e-4 (s1, 1.1) | 3.341e-4 (s1, 1.0) | 3.352e-4 (s2, 1.0) | 3.745e-4 (s2, 1.0) |
+| arc5 | 3.201e-4 (s0, 1.0) | 3.167e-4 (s0, 1.0) | 3.173e-4 (s0, 1.0) | 3.215e-4 (s0, 1.1) |
+| arc6 | 3.077e-4 (s1, 1.0) | 3.074e-4 (s1, 1.0) | 3.061e-4 (s1, 1.0) | 3.053e-4 (s1, 1.1) |
+| arc7 | 3.013e-4 (s0, 1.0) | 3.048e-4 (s1, 1.0) | 3.027e-4 (s1, 1.0) | 3.045e-4 (s3, 1.0) |
+| arc8 | 2.921e-4 (s1, 1.0) | 2.956e-4 (s1, 1.0) | 2.955e-4 (s0, 1.0) | 2.958e-4 (s0, 1.0) |
+| modular | 2.902e-4 (s0, 1.0) | | | |
+
+- Against the superseded batch (45 runs in common; old best counted only if feasible and unlinked): best of seeds
+  equal within 1% except arc2/turn30 -11%, arc2/turn60 -18%, arc4/nocap -5%, arc4/turn90 -6% (new better) and
+  **arc3/turn60 +19%** (old best s0 4.40e-4, new s0 5.88e-4: a different optimum; new best s1 5.22e-4). Per run,
+  6 got worse by >5% (arc2/nocap/s1 +41%, arc3/turn60/s0 +34%, arc2/turn30/s3 +13%, arc2/turn90/s2 +11%,
+  arc3/turn60/s3 +8%, arc2/turn90/s1 +7%); 17 better, 12 of which were linked or infeasible before.
+- Not yet rendered (rule: look before calling a result better): to do for the best per class/cap and the
+  arc3/turn60 regression.
