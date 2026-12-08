@@ -253,9 +253,13 @@ if modal is not None:
         .pip_install_from_requirements(reqs)  # jax-finufft from the CPU wheel first
         .env(
             {
+                # add_python sets CC=clang, which this base image does not have
+                "CC": "gcc",
+                "CXX": "g++",
+                "CUDAHOSTCXX": "g++",
                 "CMAKE_ARGS": "-DJAX_FINUFFT_USE_CUDA=ON "
                 "-DCMAKE_CUDA_ARCHITECTURES=80;90 "
-                "-DFINUFFT_ARCH_FLAGS=-march=x86-64-v3"
+                "-DFINUFFT_ARCH_FLAGS=-march=x86-64-v3",
             }
         )
         .run_commands(
