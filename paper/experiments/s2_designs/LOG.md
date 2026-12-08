@@ -258,3 +258,44 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
 - **Step 5 accepted (user, 2026-12-08)**, iota and A misses noted for findings. Step 6 prepared for Modal (group
   `s2_metrics`): the zoomed edge trace of the final coils (`FINAL=<RUNG> POLISH=jac 3b_trace.sh`, new option,
   -> `runs/<RUNG>/6b_trace/`), then `6_metrics.sh <RUNG> jac`. F60's `5_fb14/eq_fb.h5` is ready for s3.
+| 2026-11-30 18:46:46 | 19:00:03 | B/2b_gate_trace | 0 (cloud) |
+| 2026-11-30 19:00:04 | 19:05:45 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:06:18 | 19:11:44 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:12:52 | 19:18:21 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:32:46 | 19:36:34 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 20:00:04 | 21:30:55 | F/3_single_stage/from_k4 | 0 (cloud) |
+| 2026-12-08 16:59:55 | 17:06:52 | F60/4_polish/jac | 0 (cloud) |
+| 2026-12-08 17:06:52 | 17:09:57 | F60/4_polish/ones | 1 (cloud) |
+| 2026-12-08 17:10:06 | 17:17:15 | F60/4_polish/pert | 0 (cloud) |
+| 2026-12-08 17:21:22 | 17:35:46 | F60/4_polish/ones | 0 (cloud) |
+| 2026-12-08 17:45:35 | 18:11:43 | B/5_fb14 | 0 (cloud) |
+| 2026-12-08 19:03:38 | 19:14:13 | F60/6b_trace | 0 (cloud) |
+| 2026-12-08 19:14:13 | 19:24:32 | F60/6_metrics | 1 (cloud) |
+| 2026-12-08 19:25:13 | 19:35:13 | F60/6_metrics | 1 (cloud) |
+| 2026-12-08 19:43:04 | 19:53:28 | F60/6_metrics | 1 (cloud) |
+
+### 2026-12-08: step 6 (edge trace on Modal; metrics eq/coils/trace on Modal, transport/figures/md on the laptop)
+
+- Modal: transport failed in both jobs (`NotImplementedError: MLIR translation rule for primitive 'nufft2' not found
+  for platform cuda`: the image's jax-finufft has no GPU build), figures then crashed; Modal retried twice. Ran
+  `make_metrics.py --stages transport,figures,md` locally (laptop jax-finufft 1.3.1 has cuda; data/ links recreated,
+  the harvest does not copy them). The harvest replaced the accepted 2b_gate_trace records again; restored.
+- Edge trace (`6b_trace/`, 13 lines, 150 transits): B nested except a thin 2/9 chain at 0.065-0.070 m (step 3 had it at
+  0.065 m), smooth from 0.075 m on; F60 nested to 0.080 m (past the edge), 1/3 between 0.080 and 0.085 m (outside),
+  one line at 0.020 m on 3/8 (iota 0.3748; step 3 had iota 0.378 there).
+- Dense trace (80 lines x 2000 periods): all confined, no island candidates in either design; |iota_traced - iota_eq|
+  <= 3.9e-4 (B), 2.8e-4 (F60). Rationals inside: B 4/17, 2/9; F60 8/21, 3/8, 4/11, 6/17.
+- Against the poster's final designs (`DESC2-poster/coil_sandbox/from_axis/final/design{B,F}/METRICS.md`):
+
+| | A | iota axis / edge | QS L2 % rho .25/.5/.75/1 | eps_eff hi .25/.5/.75 | B.n rms / max |
+|---|---|---|---|---|---|
+| B poster | 7.26 | 0.237 / 0.218 | 0.23 / 0.28 / 0.49 / 0.90 | 6.4e-4 / 6.7e-4 / 1.3e-3 | 8.7e-6 / 4.2e-5 |
+| **B paper** | 7.82 | 0.244 / 0.215 | 0.44 / 0.45 / 0.71 / 1.30 (1.9 / 1.6 / 1.4 / 1.4x) | 1.9e-3 / 1.5e-3 / 2.7e-3 (3.0 / 2.2 / 2.1x) | 9.1e-6 / 3.2e-5 |
+| F poster | 7.59 | 0.383 / 0.351 | 0.27 / 0.32 / 0.49 / 0.97 | 7.0e-4 / 7.4e-4 / 1.6e-3 | 3.8e-5 / 2.8e-4 |
+| **F60 paper** | 7.60 | 0.382 / 0.349 | 0.64 / 0.64 / 1.07 / 1.96 (2.4 / 2.0 / 2.2 / 2.0x) | 1.8e-3 / 1.8e-3 / 3.9e-3 (2.5 / 2.4 / 2.4x) | 1.9e-5 / 9.1e-5 |
+
+  The poster's edge iota is under the same floors (B 0.218, F 0.351). **QS L2 is 2.0-2.4x the poster's for F60 at
+  every radius** (the spec's "~2x at any radius" regression line) and 1.4-1.9x for B; eps_eff 2-3x. B.n of the
+  final coils on the free boundary is equal (B) or 2-3x better (F). Reported to the user.
