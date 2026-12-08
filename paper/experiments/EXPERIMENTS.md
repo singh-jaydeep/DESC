@@ -51,7 +51,7 @@ further):
 | per-configuration bounds files; `gil_qa_a0p12.json` confirmed by the user | all | **done** 2026-11-19 |
 | seeds: perturbed shapes (section 0), faces and Jorge built | 1, 4 | **done** 2026-11-20 (replaced the r/a starts) |
 | s3 drivers; hinged starts at the z = 0 crossings (no lens builder) | 3 | **done** 2026-11-19; starts after 2 |
-| s4 drivers (ladder -> C, controls, trace) | 4 | **done** 2026-11-19 |
+| s4 drivers (ladder -> C, controls, trace) | 4 | done 2026-11-19; **replaced 2026-12-08** by the faces sweep on Jorge (`run_sweep.sh JORGE`, section 4) |
 | flatten the near-axis MixedCoilSet (`lib/flatten_coils.py`, in `2_fb12.sh`) | 2 | **done** 2026-11-19 |
 | dry builds of every driver (`DRY=1`, `PROBLEMS.md`) | all | **done**: s1 QA, s4, s2 steps 3-4 (prototype); s1 QH open |
 | Modal wrapper (`experiments/cloud/`) | 1, 2 | **done**, local test passes; Modal smoke test open |
@@ -468,95 +468,44 @@ comparison, not a target.
 
 ---
 
-## 4. Jorge 2022 QI stage 2 (hinged C at a 2% cap; planar and free controls)
+## 4. Jorge 2022 QI: the faces sweep on a QI (rewritten 2026-12-08)
 
-Status: **READY once the bounds file is confirmed with the user and the starts and cut-down driver exist** (decided
-2026-11-17). Keep it simple: the quickest path to the result.
+Status: **dry builds** (decided 2026-12-08, user: "this is a simpler approach. The paper should be compact anyway").
+The previous plan (hinged fold ladder 10 -> 60 from the poster's `J_arc90`, a tilt + 2% cap step, planar and free
+controls; drivers `s4_jorge/1_ladder.sh` .. `4_trace.sh`) is replaced: the same faces sweep as QA/QH (section 1) runs
+on Jorge, so the paper has one experiment on three configurations. s4 keeps only what is specific to QI (4.4).
 
-Equilibrium `inputs/equilibria/jorge_vac.h5` (Jorge 2022 one-period QI, vacuum, NFP 1), 12 unique coils per half period (24 in all), bounds
-bounds `gil_jorge_L40.json` (4.2). Driver
-`paper/experiments/s4_jorge/` (drivers per step, README). Poster record: memory `paper-scope-decisions` and
-PORT_PLAN 9.4 (relax_vs_cap).
+Equilibrium `inputs/equilibria/jorge_vac.h5` (Jorge 2022 one-period QI, vacuum, NFP 1), 12 unique coils per half
+period (24 in all). Driver: `s1_faces/run_sweep.sh JORGE`; starts `s1_faces/build_starts.sh JORGE`; runs in
+`s1_faces/runs/JORGE/<class>/<cap>/s<seed>/`; cloud group `s1_JORGE`.
 
-### 4.1 Path (decided 2026-11-17)
-- **Hinged**: fold ladder with level hinges (+-0.025 m of the axis) 10 -> 20 -> 30 -> 45 -> 60 from `J_arc90`
-  (= R0, poster 1.41e-2 / 17.5%), then **directly** tilt <= 20 deg + pointwise |B.n|/|B| cap 2% on R0 (one step;
-  replaces the poster's A3 -> C_bn004 -> C_bn002 sequence; poster C_bn002 5.30e-3 mean / 2.3% max).
-- **Planar** (FourierPlanar N 8) and **free** (FourierXYZ N 8, phase pin + speed bounds): controls.
-- **Multistart** for every arm: 4 seeds (r/a around 3.6; the hinged arm's seeds carry through its ladder).
-- Field-line trace (`trace_lines.py`, then `zoom_poincare.py`) of the best hinged run; poster C_bn002 nested out to
-  offset ~0.18 m.
+### 4.1 Matrix (cut down from section 1)
+- Classes `planar1`, `arc2`, `arc3`, `arc4`, `arc6`, `modular` (QA/QH flatten by ~arc4; arc6 checks whether a QI needs
+  more faces); turning caps `nocap` and `60` on the arcs; 4 seeds. 2 + 4 x 2 = 10 cells x 4 seeds = **40 runs**.
+- Seeds: seed 0 = the poster's r/a 3.6 circles (`starts/jorge/s1/planar.h5`), seeds 1-3 = s4's perturbed seeds
+  (0.5 a, `starts/jorge/s2..s4`); `planar1` and `modular` are s4's checked starts, the arcs are fitted like QA/QH's
+  (free hinges, phase rule).
 
-### 4.2 Decisions (2026-11-17)
-- **Controls uncapped**: planar and free run once each per seed with no pointwise cap. Comparison on mean B.n
-  (the cap moved the hinged mean only 6.43e-3 -> 5.30e-3); the hinged 2% max is reported next to the controls'
-  uncapped max as a property of the hinged result.
-- **Plasma-coil rows pre-approved for planar** on the poster evidence (P0/P0b: the hard minimum stalled every
-  subproblem while d_pc was active): `--pc-mode rows --pc-plasma-mn 128,512 --pc-k 40000` (starting k; row gap
-  5.8 mm on Jorge's boundary, curvature up to 100 /m), `--row-n 384`. Hinged and free arms: hard minimum first
-  (section 0).
-- **Bounds (decided 2026-11-17: option (i))**: `inputs/bounds/gil_jorge_L40.json`: the paper convention (section 0)
-  at DESC's a = 0.12498 m (kappa 14 /m, d_cc 0.059 m, d_pc 0.11 m; rounded from 13.602, 0.05881, 0.11028) with one stated **exception, the
-  length**: L = 40 m x f = 2.9407 m, rounded to 2.9 m per coil, Gil's per-coil value for 4 coils per half period. The convention's
-  split (160 m x f over 12 unique coils per half period = 0.98 m) cannot enclose the plasma (a coil that clears it
-  by d_pc needs >~ 1.5 m). Rationale for the paper: there is no settled bound set for QI coils. Provenance
-  (corrected 2026-11-19 against the PRE): this is **Gil's QH set** (section 0), not a "Table III bound set"; Gil's
-  only QI example (Stellaris, Table IV, a = 1.3 m, NFP 4) states no bounds, only "thresholds similar to Proxima's
-  coilset". **Decided 2026-11-19 (user): keep the QH set.** The alternative considered: a QI set read off
-  Stellaris No. 1's achieved values (5 coils/hp: 130 m per half period, kappa 1.57 /m, d_cc 0.8 m, d_cs 1.38 m)
-  scaled by a/1.3: at Jorge's a = 0.12498 m, kappa 16.33 /m, d_cc 0.0769 m, d_pc 0.1327 m, and the same length
-  problem (130 m x f over 12 coils = 1.04 m; Stellaris' per-coil 26 m x f = 2.50 m). Against the poster's `qi_jorge2022.json` (retired; L 2.9495, kappa 13.594, d_cc 0.04, d_pc 0.1106)
-  the change is mainly d_cc 0.04 -> 0.059 m (+48%). Confirm the file with the user before use; results are not
-  expected to match the poster's; regressions are discussed with the user (section 0).
-- **No published-coil reference (decided 2026-11-17).** The Jorge 2022 paper's coil figure shows 30 coils, and the
-  authors' public data (`paper/jorge/reference/QI_NFP1_Jorge2022`, copied by the user, not committed) has no coil
-  files; its two coil paths (REGCOIL cut into 20 coils per field period; a simsopt stage-2 tutorial with 12 unique
-  coils, a soft length cost, a 0.1 m distance penalty and no curvature term) were switched off for the published run.
-  So there is nothing to match. Instead:
-  - **Bounds reasonable by eye**: before the first production run, render the starts and the R0 result against
-    `gil_jorge_L40.json`, mainly the per-coil length (2.9 m) and coil-coil distance (0.059 m): coils of that length
-    should wrap the plasma without slack loops, and the clearance should look like a real gap between neighbours at
-    12 coils per half period. Show the renders to the user and confirm before running the chain.
-    Starts: confirmed 2026-11-30 (user). R0: still to show after the first ladder rung.
-  - **One bound set for every arm**: hinged, planar and free all run with `gil_jorge_L40.json` (and the same current
-    band, distances, grids and maxiter), so the comparison is at equal bounds.
+### 4.2 Settings: section 1's, with three stated differences
+- **Bounds** `inputs/bounds/gil_jorge_L40.json`: Gil's QH set at Jorge's a = 0.12498 m (kappa 14 /m, d_cc 0.059 m,
+  d_pc 0.11 m) with one exception, the length: 2.9 m per coil (Gil's per-coil 40 m x f; the convention's split over
+  12 coils, 0.98 m, cannot enclose the plasma). Decided 2026-11-17 / 2026-11-19 (user). There is no settled bound set
+  for QI coils, and no published Jorge coil set to compare with (the authors' data has none).
+- **Plasma-coil rows on 48 x 96** (half surface) instead of 32 x 32: NFP 1 and boundary curvature up to ~100 /m.
+  pc-k from the dry builds.
+- **Row slots** (cc-k, pc-k) from the dry builds (top-k rule of section 1).
+- Everything else as section 1 (objective on LinearGrid(25, 25), curvature on N = 300, coil-coil rows `--cc-gap coils
+  --cc-sel 2.5`, link guard, current band 0.5, maxiter 800).
 
-### 4.3 Settings
-Common (from `chain.sh` BASE): `--vacuum --current-band 0.5 --maxiter 800 --cc-gap bounds --row-n 512
---cc-k 30000` (1025 nodes per coil, gap from `node_gap_estimate`; coil-coil starting k) `--pc-plasma-mn 48,96
---pc-plasma-sym half --pc-row-n 128` (hard minimum on the stellarator-symmetric half surface, 257 nodes per coil),
-`--curv-grid linear --curv-n 300` (section 0). Objective eval grid `LinearGrid(M=25, N=25, NFP=1, sym)` as the poster:
-51 toroidal planes around the whole one-period torus for 12 coils (see open item below). Dense-check B.n grid 96
-(theta) x 113 (zeta).
-- Hinged ladder: `--horizontal-hinges --hinge-zmax-rel 0.025 --fold-max F` for F = 10, 20, 30, 45, 60, each from
-  the previous; from F20 on `--fold-sides-from <F10>/result.json`.
-- Hinged C (one step from R0 = F60): `--hinge-tilt-max 20 --hinge-zmax-rel 0.025 --fold-max 60 --fold-sides-from
-  <F10>/result.json --bn-max 0.02 --bn-max-grid 48,96 --jac-chunk 16`. On an 8 GB GPU
-  `XLA_PYTHON_CLIENT_MEM_FRACTION=0.92`.
-- Planar: as above plus the rows of 4.2. Free: FourierXYZ N 8 with the phase pin and speed bounds +-0.5.
-- Trace: `trace_lines.py --ntransit 150 --offsets 0.02,0.04,...,0.20` (axis from the coils, surface fits M 16 N 16,
-  residual tolerance 5e-3), then `experiments/s4_jorge/zoom_poincare.py --band 0.15:0.20:0.005` (600 transits) at the edge.
-- Objective eval grid (decided 2026-11-19, user): keep 25 x 25 at NFP 1 (~2 toroidal nodes per coil; the poster ran it
-  and its dense B.n agreed; the PointwiseBn cap grid is 48 x 96 and the dense check 96 x 113).
+### 4.3 Metrics and acceptance
+As section 1: best-of-seeds mean and max B.n per cell with the spread, margins, convergence and feasibility counts;
+every best run rendered. Poster references (different bounds, d_cc 0.04 m): hinged R0 1.41e-2 / 17.5%, C_bn002
+5.30e-3 / 2.3%, planar P0c 3.34e-2 / 22.4%.
 
-### 4.4 Starts
-4 seeds per arm (seed rule changed 2026-11-19: perturbed shapes). Seed 1 = the poster's r/a 3.6 start
-(`J_planar_r3.6.h5`, `J_arc90.h5`), so the poster's R0 lineage is seed 1. Seeds 2-4: seed 1's circles with an
-in-plane low-mode shape change of 0.5 a (section 0 seeds row); hinged = two-face arcs fitted to them (`--rep arc --B 2
---M 5 --chord-angle 90`, flattened; lens starts broke L by 8-56% on Jorge, so arcs are fitted); free = FourierXYZ N 8
-fitted to them. Each start unlinked, its margins logged (`score_<arm>.json`). Built by
-`experiments/s4_jorge/build_starts.sh` into `inputs/starts/jorge/s<k>/`, added to `MANIFEST.sha256`.
-
-### 4.5 Driver (written 2026-11-19)
-`paper/experiments/s4_jorge/`: `build_starts.sh`, `render.sh`, `1_ladder.sh`, `2_C.sh` (tilt + 2% cap directly),
-`3_controls.sh` (planar and free per seed, then the summary), `4_trace.sh`. The poster's A3, 4% step and P cap ladder
-are dropped (`jorge/chain.sh` removed; in git history).
-
-### 4.6 Metrics and acceptance
-Per arm: best-of-4 mean and max B.n with the spread, margins; recovery `R = log(planar/hinged) / log(planar/free)`
-as in section 3. Every run KKT, feasible on the dense check, unlinked, rendered; >= 3 converged seeds per arm. The
-best hinged run's zoomed trace nested to the plasma edge (poster: to offset ~0.18 m). Poster references: R0
-1.41e-2 / 17.5%, C_bn002 5.30e-3 / 2.3%, planar P0c 3.34e-2 / 22.4%; the poster has no free-coil reference on Jorge.
+### 4.4 What stays in s4 (after the sweep)
+- **Level hinges + 2% cap**, one step from the best `arc2` run: `--horizontal-hinges --hinge-zmax-rel 0.025
+  --hinge-tilt-max 20 --bn-max 0.02 --bn-max-grid 48,96` (the QI engineering class; `s4_jorge/2_C.sh` adapted).
+- **Edge trace** of that result (`trace_lines.py`, then `zoom_poincare.py`; poster C_bn002 nested out to ~0.18 m).
 
 ---
 

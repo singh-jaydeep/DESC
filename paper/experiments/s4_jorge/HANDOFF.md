@@ -1,5 +1,9 @@
 # Handoff: s4_jorge (Jorge 2022 QI, stage 2), 2026-11-30
 
+> **SUPERSEDED 2026-12-08 (user):** Jorge now runs as the faces sweep from s1 (`s1_faces/run_sweep.sh JORGE`,
+> EXPERIMENTS.md section 4). This handoff's ladder / C step / controls are not run. What stays in s4: level hinges +
+> 2% cap from the best arc2 run, and the edge trace (EXPERIMENTS.md 4.4). Kept below as provenance.
+
 **Mission.** On Jorge et al.'s 2022 one-period QI (vacuum, NFP 1, 12 coils per half period), compare hinged coils
 (fold ladder, then the C step: tilt <= 20 deg and a pointwise |B.n|/|B| <= 2% cap) with planar and free controls,
 4 seeds each, at Gil's QH bounds (`gil_jorge_L40.json`, per-coil length 2.9 m). Spec: `EXPERIMENTS.md` section 4.

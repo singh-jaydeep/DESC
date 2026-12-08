@@ -1,7 +1,7 @@
 """Cloud jobs: one section driver command each, run unchanged by app.py.
 
 Names: s1_<CFG>_<class>_<cap>_s<seed> (one faces run), s2_ss_<D>[_<variant>] (a single
-stage), s4_<step>. Groups: s1_QA, s1_QH (the whole sweep per configuration),
+stage), s4_<step>. Groups: s1_QA, s1_QH, s1_JORGE (the whole sweep per configuration),
 s1_<CFG>_<class> (one class, every cap and seed), s1_smoke (one quick QA run to test the
 plumbing), s2_ss (B and F baselines), s2_gate (the step-2 gate checks), s2_polish
 (step 4, B and F), s2_fb14 (step 5, B and F60), s2_metrics (step 6); smoke_dry: a
@@ -19,10 +19,20 @@ def job(name, section, cmd, what, env=None):
 
 # ---- s1: faces sweep, one container per run (EXPERIMENTS.md 1.8) ----
 CLASSES = ["planar1", "arc2", "arc3", "arc4", "arc5", "arc6", "arc7", "arc8", "modular"]
-for cfg, seeds in (("QA", range(4)), ("QH", range(8))):
+# JORGE (EXPERIMENTS.md 4, 2026-12-08): the cut-down matrix, caps nocap and 60
+SWEEP = {
+    "QA": (CLASSES, ["nocap", "90", "60", "30"], range(4)),
+    "QH": (CLASSES, ["nocap", "90", "60", "30"], range(8)),
+    "JORGE": (
+        ["planar1", "arc2", "arc3", "arc4", "arc6", "modular"],
+        ["nocap", "60"],
+        range(4),
+    ),
+}
+for cfg, (classes, arc_caps, seeds) in SWEEP.items():
     GROUPS[f"s1_{cfg}"] = []
-    for cls in CLASSES:
-        caps = ["nocap", "90", "60", "30"] if cls.startswith("arc") else ["nocap"]
+    for cls in classes:
+        caps = arc_caps if cls.startswith("arc") else ["nocap"]
         GROUPS[f"s1_{cfg}_{cls}"] = []
         for cap in caps:
             for k in seeds:
