@@ -1,0 +1,36 @@
+DESC /repo/desc
+DEVICE requested=gpu obtained=gpu (NVIDIA A100-SXM4-40GB)
+[eq] A 7.604 iota 0.3821 -> 0.3486  QS L2 % 0.635 / 0.639 / 1.070 / 1.956  max % 0.427 / 0.215 / 0.374 / 0.631  (1.0 min)
+=== stage eq done in 1.0 min
+/repo/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 2.
+  warnings.warn(msg, err)
+/repo/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 2.
+  warnings.warn(msg, err)
+[coils] FAILS L,kappa  L 1.0000  kappa 1.0015  dcc 1.0097  dpc 1.4153  B.n rms 1.87e-05 max 9.10e-05  hinge |z| max 0.0000  tilt max 0.00 deg  (0.8 min)
+=== stage coils done in 0.8 min
+[trace] axis offset 0.339 mm, iota 0.3818 -> 0.3493, |iota_trace - iota_eq| <= 2.8e-04, rationals ['8/21', '3/8', '4/11', '6/17'], flagged 0 (7.8 min)
+=== stage trace done in 7.8 min
+[transport] lo effective ripple NotImplementedError("MLIR translation rule for primitive 'nufft2' not found for platform cuda") (7 s)
+[transport] lo Gamma_c          NotImplementedError("MLIR translation rule for primitive 'nufft2' not found for platform cuda") (2 s)
+[transport] lo Gamma_c Velasco  NotImplementedError("MLIR translation rule for primitive 'nufft2' not found for platform cuda") (1 s)
+[transport] hi effective ripple NotImplementedError("MLIR translation rule for primitive 'nufft2' not found for platform cuda") (2 s)
+[transport] hi Gamma_c          NotImplementedError("MLIR translation rule for primitive 'nufft2' not found for platform cuda") (1 s)
+[transport] hi Gamma_c Velasco  NotImplementedError("MLIR translation rule for primitive 'nufft2' not found for platform cuda") (1 s)
+=== stage transport done in 0.4 min
+Traceback (most recent call last):
+  File "/repo/paper/experiments/s2_designs/code/make_metrics.py", line 746, in <module>
+    dict(eq=stage_eq, coils=stage_coils, trace=stage_trace, transport=stage_transport, figures=stage_figures,
+  File "/repo/paper/experiments/s2_designs/code/make_metrics.py", line 552, in stage_figures
+    ax.semilogy(tr["rho"], tr["hi"][q], "ko-", lw=2, label=name)
+  File "/usr/local/lib/python3.12/site-packages/matplotlib/axes/_axes.py", line 1946, in semilogy
+    return self.plot(
+           ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/matplotlib/axes/_axes.py", line 1792, in plot
+    lines = [*self._get_lines(self, *args, data=data, **kwargs)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 331, in __call__
+    yield from self._plot_args(
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 509, in _plot_args
+    raise ValueError(f"x and y must have same first dimension, but "
+ValueError: x and y must have same first dimension, but have shapes (3,) and (1,)
