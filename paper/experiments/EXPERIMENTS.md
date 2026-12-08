@@ -328,7 +328,8 @@ before the polish, and the back-offs.
 4. **Distances**: single stage uses smooth top-k rows for both terms (weighted least squares on a moving boundary;
    the plasma rows follow the boundary): starting `--cc-rows 40000 --pc-rows 32000` (driver defaults), `--rows-select
    1.6`, `--plasma-mn 40,40`. Stage-2 polish follows section 0 (plasma-coil hard minimum first; coil-coil rows).
-5. **Uniform settings**: current band +-0.5 in single stage and polish for both; A in [6.6, 7.6]; iota floor =
+5. **Uniform settings**: current band +-0.5 in the single stage for both (dropped from the stage-2 polish, decided
+   2026-12-08 (user): "the coil current constraint seems unnecessary"); A in [6.6, 7.6]; iota floor =
    (nearest low-order rational below the edge) + 0.025: B 0.22 (edge clear of 1/5), F 0.36 (clear of 1/3);
    k = 1..6 at basis 12; the weights of 2.3 as the baseline (but see 7); final free boundary at basis 14;
    curvature on LinearGrid(N = 300) (section 0).
@@ -374,7 +375,9 @@ weight, not proportionally better QS.
 
 **Stage-2 polish** (`stage2.py`, section 0 otherwise; on `eq_k6.h5`, or F60's final equilibrium for the 45/30 rungs):
 `--bounds gil_qa_a0p12.json --vacuum --fix-hinge-z 0 [--fold-max 60|45|30]
---current-band 0.5 --maxiter 800 --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000`;
+--maxiter 800 --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000` (F: `--cc-k 200000`, 147584
+rows in band at F60's start, dry build 2026-12-08). **No current band in the polish (decided 2026-12-08, user):**
+only the sum of the currents is fixed.
 plasma-coil hard minimum on `LinearGrid(M=32, N=32)`, 513 nodes per coil. Fold sides from the start (default). No
 bound back-offs (the poster's L x 0.9999, kappa x 0.995 are replaced by the 1% feasibility reading of section 0).
 Best of 3: x_scale "jac" plus two variants chosen by the agent (e.g. `--options '{"x_scale": ...}'` or starts

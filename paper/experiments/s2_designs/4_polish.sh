@@ -13,8 +13,9 @@ D=${1:?design B or F}; SS_VARIANT=${2:-base}
 
 # ---- settings ----
 case $D in
-  B) RUNG=B; PER_DESIGN=() ;;
-  F) RUNG=F${FOLD:-60}; PER_DESIGN=(--fold-max "${FOLD:-60}") ;;
+  B) RUNG=B; PER_DESIGN=(--cc-k 80000) ;;
+  # F: 147584 coil-coil rows in band at F60's start (dry build 2026-12-08), so 200000 slots
+  F) RUNG=F${FOLD:-60}; PER_DESIGN=(--fold-max "${FOLD:-60}" --cc-k 200000) ;;
   *) echo "design B or F"; exit 1 ;;
 esac
 SS=$RESULTS/$D/3_single_stage/$SS_VARIANT
@@ -26,11 +27,12 @@ COMMON=(
   --eq "$EQ" --vacuum
   # objective: QuadraticFlux on the fixed boundary, LinearGrid(25,25)
   # hard constraints: Gil's QA set at a = 0.12 m; |kappa| on LinearGrid(N=300); coil-coil rows (gap from the coils,
-  # select 2.5 x bound, 80000 rows); plasma-coil hard minimum (32 x 32, the default)
+  # select 2.5 x bound; k per design above: B 80000, F 200000); plasma-coil hard minimum (32 x 32, the default)
   --bounds "$INPUTS/bounds/gil_qa_a0p12.json"
-  --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k 80000
-  # coil class: hinges on z = 0, currents within 1 -+ 0.5 of the mean
-  --fix-hinge-z 0 --current-band 0.5 "${PER_DESIGN[@]}"
+  --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5
+  # coil class: hinges on z = 0; currents free apart from the fixed sum (no current band in the polish:
+  # decided 2026-12-08, user: "the coil current constraint seems unnecessary")
+  --fix-hinge-z 0 "${PER_DESIGN[@]}"
   # solver: lsq-auglag-composite (section 0 defaults)
   --maxiter 800
 )

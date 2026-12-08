@@ -181,3 +181,18 @@ scale)). Step 3 (B base, F from_k4) ran with the tau form; its effective weights
 d_cc 1673, d_pc 836.7, fold 55.13 (F), band 100. The driver now carries them rounded to 2 significant figures
 (320, 180, 14, 450 / 280, 700, 28, 23, 1700, 840, 55, 100: every change <= 2.6%), so a rerun of step 3 would not
 be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
+
+### 2026-12-08: step 4 settings (dry builds with the rounded bounds)
+
+- Dry builds of `4_polish.sh B` and `F from_k4` with the rounded `gil_qa_a0p12` (L 3.6, kappa 17, d_cc 0.06,
+  d_pc 0.12), all 6 exit 0; PROBLEMS.md regenerated. Starts (dense check): B bn 8.62e-4, L 1.0011, kappa 0.981,
+  dcc 1.014, dpc 1.454; F bn 1.55e-3, L 1.0016, kappa 0.982, dcc 1.002, dpc 1.423 (pert: dcc 0.994). Only L is
+  over, by 0.1-0.2%.
+- **F's coil-coil rows overflowed**: 147584 in band at the start against k 80000 (the build does not warn; the
+  top-k keeps the closest). F now `--cc-k 200000` (B stays 80000: 30526 in band).
+- **Decision (user): no current band in the polish** ("the coil current constraint seems unnecessary"): only the sum
+  of the currents is fixed. The single stage keeps its band. EXPERIMENTS.md 2.2 item 5 and 2.3; `4_polish.sh`.
+- Kept as specified (user: "fine as written"): plasma-coil hard minimum on 32 x 32 (the starts sit at 1.42-1.45 of
+  d_pc, so the s1 kink stall, which needs a binding d_pc, is unlikely), no link guard (polish from converged coils;
+  the guard's rows would change x_scale, which chose the basin in 8a).
+- Modal jobs `s2_polish_B`, `s2_polish_F` (group `s2_polish`; three starts one after another per design).

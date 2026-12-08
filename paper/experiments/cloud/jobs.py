@@ -3,8 +3,8 @@
 Names: s1_<CFG>_<class>_<cap>_s<seed> (one faces run), s2_ss_<D>[_<variant>] (a single
 stage), s4_<step>. Groups: s1_QA, s1_QH (the whole sweep per configuration),
 s1_<CFG>_<class> (one class, every cap and seed), s1_smoke (one quick QA run to test the
-plumbing), s2_ss (B and F baselines), s2_gate (the step-2 gate checks); smoke_dry: a
-build-only plumbing test.
+plumbing), s2_ss (B and F baselines), s2_gate (the step-2 gate checks), s2_polish
+(step 4, B and F); smoke_dry: a build-only plumbing test.
 """
 
 JOBS, GROUPS = {}, {}
@@ -61,6 +61,22 @@ for d in ("B", "F"):
         "re-score",
     )
 GROUPS["s2_gate"] = ["s2_gate_B", "s2_gate_F"]
+# step 4: stage-2 polish, the three starts (jac, ones, pert) one after another per
+# design; reads runs/<D>/3_single_stage/<variant>/{eq_k6,coils_k6}.h5 on the Volume
+job(
+    "s2_polish_B",
+    "s2_designs",
+    "bash paper/experiments/s2_designs/4_polish.sh B",
+    "design B stage-2 polish (step 4), best of 3 starts",
+)
+job(
+    "s2_polish_F",
+    "s2_designs",
+    "bash paper/experiments/s2_designs/4_polish.sh F from_k4",
+    "design F, fold-60 rung, stage-2 polish (step 4) from the shell-4 single stage, "
+    "best of 3 starts",
+)
+GROUPS["s2_polish"] = ["s2_polish_B", "s2_polish_F"]
 
 # ---- plumbing tests: build-only (DRY=1), minutes ----
 job(

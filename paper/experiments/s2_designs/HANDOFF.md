@@ -44,8 +44,9 @@ After step 3 (dense check, value/bound vs `gil_qa_a0p12.json`):
    bash paper/experiments/s2_designs/4_polish.sh B
    bash paper/experiments/s2_designs/4_polish.sh F from_k4                      # writes runs/F60/4_polish/
    ```
-   Six stage-2 runs (maxiter 800 each). No Modal job exists for them yet: add `s2_polish_<D>` to `cloud/jobs.py`, or
-   run them on the cluster or the laptop GPU. Pick the best start per design by B.n among feasible, unlinked, tidy
+   Six stage-2 runs (maxiter 800 each). Dry builds and PROBLEMS.md redone 2026-12-08 (rounded bounds; F `--cc-k
+   200000`; no current band in the polish, user). On Modal: `modal run --detach paper/experiments/cloud/app.py --jobs
+   s2_polish`, then `python paper/experiments/cloud/harvest.py s2_designs`. Pick the best start per design by B.n among feasible, unlinked, tidy
    results (render them: `render.sh` has a `step3` mode; add the polished coils the same way); note the choice in LOG.
 2. **Report to the user**: B.n after polish vs the poster; the renders.
 3. **Step 5, final free boundary at basis 14** (1.4-2.4 h each on the laptop):
