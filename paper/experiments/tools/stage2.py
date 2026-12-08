@@ -798,6 +798,10 @@ def save_x(x):
 
 
 options = {"outer_callback": report, "callback": save_x, **json.loads(a.options)}
+# x_scale is an argument of Optimizer.optimize, not a solver option (lsq_composite
+# rejects unknown options): taken out of --options, e.g. '{"x_scale": 1.0}';
+# default "auto" = "jac"
+x_scale = options.pop("x_scale", "auto")
 if a.link_mu is not None:
     if a.exp_pair_rows != "signed":
         raise SystemExit("--link-mu needs --exp-pair-rows signed")
@@ -818,6 +822,7 @@ if a.link_mu is not None:
     xtol=0,
     gtol=a.gtol,
     ctol=a.ctol,
+    x_scale=x_scale,
     options=options,
     copy=True,
 )
