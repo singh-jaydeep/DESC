@@ -132,3 +132,13 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   arc3/turn60/s3 +8%, arc2/turn90/s1 +7%); 17 better, 12 of which were linked or infeasible before.
 - Not yet rendered (rule: look before calling a result better): to do for the best per class/cap and the
   arc3/turn60 regression.
+- **QA review with the user (2026-12-08)**: renders (top + R-Z): arc3-arc8 and modular tidy and alike; arc2 nocap orderly
+  but angular; planar1 and arc2/turn30 untidy (long tilted blades through the hole, d_pc binding); every coilset large
+  (R 0.3-2.1 m, Z +-0.9 m around a = 0.17 m): only L and kappa bind. Checked against Gil Sec. III A: the scaling is
+  right (precise_QA = Landreman-Paul QA at R0 1.03, f 1.03); 5.0 m per coil = 25 m / 5 coils (Kaptanoglu study) =
+  L20 / 4 coils (Table II, reactor scale x 10.13: 202.6 m); Wechsung's L18 = 4.6 m per coil at our a. Not enforced:
+  MSC (decision (b), 2026-11-17); measured max MSC / (6 / f^2 = 5.65): arc2-4 0.60-0.80, arc8 1.25, planar1 1.36,
+  modular 1.43, arc2/turn30 2.31. vs RR-02 (QH set on QA, L 4.04): arc2 / modular 3.8x (RR-02 1.9x), absolute B.n
+  ~10x lower (longer coils). **User: no fundamental problem; launch QH.**
+- **QH launched (user, 2026-12-08)**: `cluster_lists/s1_QH.txt` (240), 4 chains on gpu-short, jobs 80411-80414, at
+  cee2c6862 (settings of 1.4 unchanged since 2026-12-01).
