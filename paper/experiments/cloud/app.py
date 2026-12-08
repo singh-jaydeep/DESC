@@ -241,7 +241,12 @@ if modal is not None:
     # with nvcc (GPU nufft for the transport metrics; 2026-12-08). The build machine has
     # no GPU, so the architectures are named: 80 = A100, 90 = H100.
     reqs = os.path.join(HERE, "requirements.txt")
-    finufft = [r for r in open(reqs).read().split() if r.startswith("jax-finufft==")]
+    # read locally only: the container re-imports this file without requirements.txt
+    finufft = (
+        [r for r in open(reqs).read().split() if r.startswith("jax-finufft==")]
+        if os.path.exists(reqs)
+        else []
+    )
     image = (
         modal.Image.from_registry(
             "nvidia/cuda:12.9.1-devel-ubuntu24.04", add_python="3.12"
