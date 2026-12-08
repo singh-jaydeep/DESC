@@ -117,13 +117,6 @@ Verdicts:
   the axis; iota falls from 0.42 to ~0.35 across the plasma, through 2/5.
 | 2026-11-30 14:53:20 | 15:02:49 | B/2b_gate_trace | 0 |
 | 2026-11-30 15:02:49 | 15:14:32 | F/2b_gate_trace | 0 |
-| 2026-11-30 18:46:46 | 19:00:03 | B/2b_gate_trace | 0 (cloud) |
-| 2026-11-30 19:00:04 | 19:05:45 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:06:18 | 19:11:44 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:12:52 | 19:18:21 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:32:46 | 19:36:34 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
 | 2026-11-30 20:00:04 | 21:30:55 | F/3_single_stage/from_k4 | 0 (cloud) |
 | 2026-11-30 16:31:31 | 16:37:54 | F/3b_trace/from_k4 | 0 |
 | 2026-11-30 16:37:54 | 16:44:40 | B/3b_trace/base | 0 |
@@ -196,14 +189,6 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
   d_pc, so the s1 kink stall, which needs a binding d_pc, is unlikely), no link guard (polish from converged coils;
   the guard's rows would change x_scale, which chose the basin in 8a).
 - Modal jobs `s2_polish_B`, `s2_polish_F` (group `s2_polish`; three starts one after another per design).
-| 2026-11-30 18:46:46 | 19:00:03 | B/2b_gate_trace | 0 (cloud) |
-| 2026-11-30 19:00:04 | 19:05:45 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:06:18 | 19:11:44 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:12:52 | 19:18:21 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:32:46 | 19:36:34 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
-| 2026-11-30 20:00:04 | 21:30:55 | F/3_single_stage/from_k4 | 0 (cloud) |
 | 2026-12-08 16:59:55 | 17:06:52 | F60/4_polish/jac | 0 (cloud) |
 | 2026-12-08 17:06:52 | 17:09:57 | F60/4_polish/ones | 1 (cloud) |
 | 2026-12-08 17:10:06 | 17:17:15 | F60/4_polish/pert | 0 (cloud) |
@@ -236,3 +221,8 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
 - Active at the optimum: L and kappa (B, F), dcc too (F jac, ones). d_pc is far from binding (1.41-1.45).
 - **Gap to the poster unchanged**: poster 7.8e-5 (B), 5.8e-5 (F); now 11x (B) and 27x (F). Step 4 recovers none of
   it. Reported to the user before step 5.
+- **Decision (user, 2026-12-08)**: the polish changes nothing that matters ("fine without the polish"); step 5 takes
+  the jac polish of each design (= the step-3 coils within millimetres, L exactly at its bound). Modal jobs
+  `s2_fb14_B` (`5_fb14.sh B jac base`), `s2_fb14_F60` (`5_fb14.sh F60 jac from_k4`), group `s2_fb14`.
+  free_boundary.py has no dry mode (the driver passes no build-only flag), so no dry build for step 5. (The harvest
+  had appended the 2026-11-30 cloud rows a second time; duplicates removed.)

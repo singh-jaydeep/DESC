@@ -4,7 +4,8 @@ Names: s1_<CFG>_<class>_<cap>_s<seed> (one faces run), s2_ss_<D>[_<variant>] (a 
 stage), s4_<step>. Groups: s1_QA, s1_QH (the whole sweep per configuration),
 s1_<CFG>_<class> (one class, every cap and seed), s1_smoke (one quick QA run to test the
 plumbing), s2_ss (B and F baselines), s2_gate (the step-2 gate checks), s2_polish
-(step 4, B and F); smoke_dry: a build-only plumbing test.
+(step 4, B and F), s2_fb14 (step 5, B and F60); smoke_dry: a build-only plumbing
+test.
 """
 
 JOBS, GROUPS = {}, {}
@@ -77,6 +78,22 @@ job(
     "best of 3 starts",
 )
 GROUPS["s2_polish"] = ["s2_polish_B", "s2_polish_F"]
+# step 5: final free boundary at basis 14 with the jac polish (the three starts agreed;
+# user 2026-12-08); reads runs/<D>/3_single_stage/<variant>/eq_k6.h5 and the polish
+job(
+    "s2_fb14_B",
+    "s2_designs",
+    "bash paper/experiments/s2_designs/5_fb14.sh B jac base",
+    "design B final free boundary at basis 14 (step 5), jac polish coils",
+)
+job(
+    "s2_fb14_F60",
+    "s2_designs",
+    "bash paper/experiments/s2_designs/5_fb14.sh F60 jac from_k4",
+    "design F, fold-60 rung, final free boundary at basis 14 (step 5), "
+    "jac polish coils",
+)
+GROUPS["s2_fb14"] = ["s2_fb14_B", "s2_fb14_F60"]
 
 # ---- plumbing tests: build-only (DRY=1), minutes ----
 job(
