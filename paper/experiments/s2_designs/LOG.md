@@ -196,3 +196,43 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
   d_pc, so the s1 kink stall, which needs a binding d_pc, is unlikely), no link guard (polish from converged coils;
   the guard's rows would change x_scale, which chose the basin in 8a).
 - Modal jobs `s2_polish_B`, `s2_polish_F` (group `s2_polish`; three starts one after another per design).
+| 2026-11-30 18:46:46 | 19:00:03 | B/2b_gate_trace | 0 (cloud) |
+| 2026-11-30 19:00:04 | 19:05:45 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:06:18 | 19:11:44 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:12:52 | 19:18:21 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:32:46 | 19:36:34 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 20:00:04 | 21:30:55 | F/3_single_stage/from_k4 | 0 (cloud) |
+| 2026-12-08 16:59:55 | 17:06:52 | F60/4_polish/jac | 0 (cloud) |
+| 2026-12-08 17:06:52 | 17:09:57 | F60/4_polish/ones | 1 (cloud) |
+| 2026-12-08 17:10:06 | 17:17:15 | F60/4_polish/pert | 0 (cloud) |
+| 2026-12-08 17:21:22 | 17:35:46 | F60/4_polish/ones | 0 (cloud) |
+
+### 2026-12-08: step 4 results (Modal A100, commits 42a4c3f9b / 73a40a34f)
+
+- First launch: the `ones` starts (both designs) failed at once: `--options '{"x_scale": 1.0}'` reached lsq_composite as
+  a solver option ("Unknown options: ['x_scale']"). Fixed in stage2.py (x_scale taken out of --options and passed to
+  Optimizer.optimize; 73a40a34f), checked locally (3 iterations, different optimality scale), and the two `ones`
+  reran alone (jac, pert DONE). The 8a basin study must have set x_scale another way.
+- Memory check before launch: F at `--cc-k 200000`, 5 iterations on the laptop GPU: peak 4.5 GB GPU, 4.9 GB host.
+- Results (every start gtol, unlinked; margins value/bound; feasible at 1%):
+
+| rung | start | B.n mean | B.n max | L | kappa | dcc | dpc | outer / inner | s |
+|---|---|---|---|---|---|---|---|---|---|
+| B | (step 3) | 8.622e-4 | 5.71e-3 | 1.0011 | 0.981 | 1.014 | 1.454 | | |
+| B | jac | 8.637e-4 | 5.51e-3 | 1.0000 | 1.001 | 1.017 | 1.455 | 15 / 38 | 214 |
+| B | ones | 8.637e-4 | 5.51e-3 | 1.0000 | 1.002 | 1.017 | 1.455 | 7 / 85 | 281 |
+| B | pert | 8.637e-4 | 5.51e-3 | 1.0000 | 1.001 | 1.017 | 1.454 | 7 / 31 | 174 |
+| F60 | (step 3) | 1.546e-3 | 9.93e-3 | 1.0016 | 0.982 | 1.002 | 1.423 | | |
+| F60 | jac | 1.5445e-3 | 1.01e-2 | 1.0000 | 1.002 | 1.010 | 1.413 | 13 / 66 | 325 |
+| F60 | ones | 1.5445e-3 | 1.01e-2 | 1.0000 | 1.002 | 1.010 | 1.414 | 11 / 293 | 772 |
+| F60 | pert | 1.5445e-3 | 1.01e-2 | 1.0000 | 1.002 | 1.010 | 1.414 | 15 / 67 | 342 |
+
+- **One optimum per design**: the three starts agree to 4 digits. The polish only removes the 0.1-0.2% length excess;
+  B.n does not move. Coils moved from step 3 by mean 2.5-3.1 mm, max 13.7 mm (B); mean 6.2-6.8 mm, max 33 mm (F);
+  overlaid on the step-3 coils they are indistinguishable at plot scale (scratchpad PNG; `render.sh step4` writes
+  `runs/renders/{B,F60}_step4.html`). Currents without the band: 0.91-1.24 (B), 0.89-1.12 (F) of the mean.
+- Active at the optimum: L and kappa (B, F), dcc too (F jac, ones). d_pc is far from binding (1.41-1.45).
+- **Gap to the poster unchanged**: poster 7.8e-5 (B), 5.8e-5 (F); now 11x (B) and 27x (F). Step 4 recovers none of
+  it. Reported to the user before step 5.
