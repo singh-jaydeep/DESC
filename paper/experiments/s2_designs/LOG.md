@@ -255,3 +255,6 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
   A 7.82 (window [6.6, 7.6]); F iota edge 0.349 (floor 0.36; 1/3 at 0.333), A 7.60. Step 3 was already at the edge
   (B 0.2196, 7.61; F 0.3566). B's iota profile changed shape at basis 14 (axis 0.226 -> 0.244). Reported to the user.
 - The harvest again replaced the accepted 2b_gate_trace records with the Volume's older copies; restored from git.
+- **Step 5 accepted (user, 2026-12-08)**, iota and A misses noted for findings. Step 6 prepared for Modal (group
+  `s2_metrics`): the zoomed edge trace of the final coils (`FINAL=<RUNG> POLISH=jac 3b_trace.sh`, new option,
+  -> `runs/<RUNG>/6b_trace/`), then `6_metrics.sh <RUNG> jac`. F60's `5_fb14/eq_fb.h5` is ready for s3.
