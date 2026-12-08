@@ -237,13 +237,33 @@ if modal is not None:
         "cloud/_harvest/**",
         "cloud/_local/**",
     ]
+    # CUDA devel base: jax-finufft has CPU-only wheels on PyPI, so it is compiled here
+    # with nvcc (GPU nufft for the transport metrics; 2026-12-08). The build machine has
+    # no GPU, so the architectures are named: 80 = A100, 90 = H100.
+    reqs = os.path.join(HERE, "requirements.txt")
+    finufft = [r for r in open(reqs).read().split() if r.startswith("jax-finufft==")]
     image = (
-        modal.Image.debian_slim(python_version="3.12")
+        modal.Image.from_registry(
+            "nvidia/cuda:12.9.1-devel-ubuntu24.04", add_python="3.12"
+        )
         .apt_install(
-            "git", "libtk8.6"
+            "git", "libtk8.6", "build-essential"
         )  # desc/plotting.py imports tkinter (free_boundary.py)
         .env({"MPLBACKEND": "Agg", "XLA_FLAGS": "--xla_gpu_autotune_level=0"})
-        .pip_install_from_requirements(os.path.join(HERE, "requirements.txt"))
+        .pip_install_from_requirements(reqs)  # jax-finufft from the CPU wheel first
+        .env(
+            {
+                "CMAKE_ARGS": "-DJAX_FINUFFT_USE_CUDA=ON "
+                "-DCMAKE_CUDA_ARCHITECTURES=80;90 "
+                "-DFINUFFT_ARCH_FLAGS=-march=x86-64-v3"
+            }
+        )
+        .run_commands(
+            "pip install --force-reinstall --no-deps --no-binary jax-finufft "
+            + " ".join(finufft),
+            # fail the image build if the GPU extension is missing
+            "python -c 'import jax_finufft.jax_finufft_gpu'",
+        )
         .add_local_dir(
             os.path.join(REPO, "desc"),
             f"{REMOTE_REPO}/desc",

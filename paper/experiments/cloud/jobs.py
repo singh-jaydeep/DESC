@@ -5,7 +5,7 @@ stage), s4_<step>. Groups: s1_QA, s1_QH (the whole sweep per configuration),
 s1_<CFG>_<class> (one class, every cap and seed), s1_smoke (one quick QA run to test the
 plumbing), s2_ss (B and F baselines), s2_gate (the step-2 gate checks), s2_polish
 (step 4, B and F), s2_fb14 (step 5, B and F60), s2_metrics (step 6); smoke_dry: a
-build-only plumbing test.
+build-only plumbing test; smoke_nufft: jax-finufft on the GPU (the image's own build).
 """
 
 JOBS, GROUPS = {}, {}
@@ -113,4 +113,10 @@ job(
     "DRY=1 CLASSES=arc4 CAPS=60 SEEDS=1 "
     "bash paper/experiments/s1_faces/run_sweep.sh QA",
     "plumbing test: one faces problem built and checked, no solve",
+)
+job(
+    "smoke_nufft",
+    "s1_faces",
+    "python paper/experiments/cloud/check_nufft.py",
+    "plumbing test: one nufft2 on the GPU vs the CPU (jax-finufft built with CUDA)",
 )
