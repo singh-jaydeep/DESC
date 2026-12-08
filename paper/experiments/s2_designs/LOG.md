@@ -299,3 +299,12 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
   The poster's edge iota is under the same floors (B 0.218, F 0.351). **QS L2 is 2.0-2.4x the poster's for F60 at
   every radius** (the spec's "~2x at any radius" regression line) and 1.4-1.9x for B; eps_eff 2-3x. B.n of the
   final coils on the free boundary is equal (B) or 2-3x better (F). Reported to the user.
+
+### 2026-12-08: designs accepted, findings.md (user)
+
+- User: "accept the designs and write findings.md". No QS pass (step 3 with a larger `--w-qs`); the QS / eps_eff
+  regression against the poster (1.4-2.4x / 2-3x) is recorded in `findings.md` with its cause (tighter bounds, L and
+  kappa active from k = 3) and the window misses (B A 7.82; edge iota B 0.215, F60 0.349).
+- Final coils looked at (`6_metrics/figures/coils.png`): tidy.
+- Modal Volume: the accepted `2b_gate_trace/` records of B and F uploaded over the Volume's older copies
+  (`modal volume put --force`, every file checked byte for byte), so later harvests leave them alone.
