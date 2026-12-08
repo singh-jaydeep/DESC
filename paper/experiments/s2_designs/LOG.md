@@ -226,3 +226,32 @@ be bit-identical to the accepted runs. EXPERIMENTS.md 2.3 lists both.
   `s2_fb14_B` (`5_fb14.sh B jac base`), `s2_fb14_F60` (`5_fb14.sh F60 jac from_k4`), group `s2_fb14`.
   free_boundary.py has no dry mode (the driver passes no build-only flag), so no dry build for step 5. (The harvest
   had appended the 2026-11-30 cloud rows a second time; duplicates removed.)
+| 2026-11-30 18:46:46 | 19:00:03 | B/2b_gate_trace | 0 (cloud) |
+| 2026-11-30 19:00:04 | 19:05:45 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:06:18 | 19:11:44 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:12:52 | 19:18:21 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:32:46 | 19:36:34 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:37:08 | 19:40:50 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 19:41:52 | 19:45:32 | B/2c_final_repair/repair | 1 (cloud) |
+| 2026-11-30 20:00:04 | 21:30:55 | F/3_single_stage/from_k4 | 0 (cloud) |
+| 2026-12-08 16:59:55 | 17:06:52 | F60/4_polish/jac | 0 (cloud) |
+| 2026-12-08 17:06:52 | 17:09:57 | F60/4_polish/ones | 1 (cloud) |
+| 2026-12-08 17:10:06 | 17:17:15 | F60/4_polish/pert | 0 (cloud) |
+| 2026-12-08 17:21:22 | 17:35:46 | F60/4_polish/ones | 0 (cloud) |
+| 2026-12-08 17:45:35 | 18:11:43 | B/5_fb14 | 0 (cloud) |
+
+### 2026-12-08: step 5 (Modal A100, 25 min each; jac polish coils)
+
+| | A | iota min .. max | QS Boozer rho .25 / .5 / .75 / 1 | coil B.n rms | neg Jacobian |
+|---|---|---|---|---|---|
+| B step 3 (basis 12) | 7.612 | 0.2196 .. 0.2261 | .0047 / .0046 / .0072 / .0135 | | |
+| **B step 5 (basis 14)** | **7.824** | **0.2150 .. 0.2440** | .0044 / .0045 / .0071 / .0130 | 9.1e-6 | 0 / 0 |
+| F step 3 | 7.558 | 0.3566 .. 0.3872 | .0066 / .0063 / .0104 / .0196 | | |
+| **F60 step 5** | **7.604** | **0.3486 .. 0.3821** | .0064 / .0064 / .0108 / .0197 | 1.9e-5 | 0 / 0 |
+
+- Both converged (xtol), Poincare plots nested to the boundary on all six cuts, no visible chains. Coils (dense):
+  L 1.000, kappa 1.001, dcc 1.017 (B) / 1.010 (F), dpc 1.47 / 1.42.
+- QS within 5% of step 3 at every radius. **Outside the design windows by a little**: B iota edge 0.215 (floor 0.22),
+  A 7.82 (window [6.6, 7.6]); F iota edge 0.349 (floor 0.36; 1/3 at 0.333), A 7.60. Step 3 was already at the edge
+  (B 0.2196, 7.61; F 0.3566). B's iota profile changed shape at basis 14 (axis 0.226 -> 0.244). Reported to the user.
+- The harvest again replaced the accepted 2b_gate_trace records with the Volume's older copies; restored from git.
