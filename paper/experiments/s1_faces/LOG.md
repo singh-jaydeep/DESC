@@ -211,3 +211,10 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   `sbatch --array=0-3 run_lane.sbatch` = 4 lanes x 8 h gpu-medium (B200), job 81681, submitted 2026-12-09 ~14:00 EST.
   The partial Modal folders are overwritten (their logs stay in git). A lane that reaches 8 h leaves its last runs
   undone; resubmitting the same list skips DONE runs. Stellar's untracked QH copy moved to `runs/_QH_cluster_1209`.
+- **Cancelled before it started (2026-12-09, user)**: the killed Modal runs' logs give 12.6-15.7 s per iteration
+  for arc4 and 21-22 s for arc6 on the A100 (QH arc3 1.5 s on the B200): NFP 1 means 12 unique coils (3x the DOFs of
+  QH) and 3-6x the candidate distance pairs per iteration (coil-coil 57.9M vs 9.8M, plasma-coil 116.7M vs 35.3M), and
+  several runs go to maxiter 800. 8-h lanes would have cut most runs; moved to Modal.
+- **Matrix cut to 32 (user, EXPERIMENTS.md 4.1)**: arc4/turn60 and arc6/turn60 dropped. The 14 remaining runs
+  (arc4 nocap x4, arc6 nocap x4, modular x4, planar1/s3, arc3/turn60/s0) on Modal A100-40GB, cap 45 GPU-h
+  (auto-stop at 43), estimate 32-43 GPU-h.

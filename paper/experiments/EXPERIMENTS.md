@@ -482,6 +482,9 @@ period (24 in all). Driver: `s1_faces/run_sweep.sh JORGE`; starts `s1_faces/buil
 ### 4.1 Matrix (cut down from section 1)
 - Classes `planar1`, `arc2`, `arc3`, `arc4`, `arc6`, `modular` (QA/QH flatten by ~arc4; arc6 checks whether a QI needs
   more faces); turning caps `nocap` and `60` on the arcs; 4 seeds. 2 + 4 x 2 = 10 cells x 4 seeds = **40 runs**.
+- **Cut to 32 runs (2026-12-09, user, GPU cost):** the turn-60 cells of arc4 and arc6 are dropped (8 runs, ~25-30
+  A100 GPU-h at 13-22 s per iteration). The cap comparison is kept on arc2 and arc3 (4 seeds each), where it matters
+  on QA/QH; from arc4 on it cost <= 6% there.
 - Seeds: seed 0 = the poster's r/a 3.6 circles (`starts/jorge/s1/planar.h5`), seeds 1-3 = s4's perturbed seeds
   (0.5 a, `starts/jorge/s2..s4`); `planar1` and `modular` are s4's checked starts, the arcs are fitted like QA/QH's
   (free hinges, phase rule).
