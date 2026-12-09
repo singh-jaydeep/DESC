@@ -1,0 +1,164 @@
+DESC /scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/desc/__init__.py at cee2c6862; device gpu
+eq precise_QH NFP 4; start /scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/paper/experiments/inputs/starts/faces_pert/QH_s2/arc7.h5: 4 PiecewisePlanarArcCoil; vacuum
+BOUNDS {'L': 2.9, 'kappa': 14.0, 'dcc': 0.059, 'dpc': 0.11, 'a': 0.1243342242006913, 'f': 0.07313777894158312, 'scale': 'absolute', 'not_enforced': []}
+BUILD 18.6 s; cc gap 1.043 mm on 315 nodes/coil, active 9267 of 80000; pc rows: gap 3.000 mm on 518 nodes/coil x 8580 plasma points, active 15639 of 40000
+  coil length                      rows 4
+  coil curvature                   rows 2404
+  coil-coil distance rows          rows 7144200
+  plasma-coil distance rows        rows 35555520
+  coil pair closest nodes          rows 72
+  hinge turning angle              rows 28
+  coil current band                rows 4
+INFO {'kind': 'PiecewisePlanarArcCoil', 'field_grid': 168, 'curvature_nodes': 601, 'experimental': 'per-pair closest-node rows (signed)', 'fold_sides': [[-1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0], [-1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0], [-1.0, 1.0, 1.0, -1.0, 1.0, 1.0, -1.0]], 'cc_gap': 0.0010426704485207545, 'pc_mode': 'rows', 'pc_plasma': '32,32 half', 'pc_gap': 0.003, 'cc_nodes': 315, 'pc_nodes': 518}
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=4, sym=True) | nodes 1326 | source composite GL 24 per arc (168 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term coil length | bound <= 2.9 m | grid composite GL 24 per arc (168 nodes) | rows 4 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 14 /m | grid LinearGrid(N=300) (601 nodes) | rows 2404 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.059 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 7144200 candidates, 9267 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (top-k rows) | bound >= 0.11 m | grid plasma LinearGrid(M=32, N=32) half surface (2145 nodes) x 518 coil nodes, rows within 1.2 d_pc, k = 40000 | rows 35555520 candidates, 15639 active at start | kind nonlinear (AL)
+PROBLEM term turning angle at hinges | bound <= 30.0 deg | rows 28 | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 4 | kind nonlinear (AL)
+PROBLEM term frozen arc frame (rotmat, shift, arc_ref) | bound fixed (Optimizer adds FixParameters) | kind linear (eliminated)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 800 (inner, total), options {}, jac_chunk 16
+START  bn 1.2085e-01 max 2.932e-01  L 0.7049  kappa 0.4977  dcc 0.8934  dpc 0.7532  linked 0 -> FAILS dcc,dpc  {'I_over_avg': [1.0, 1.0, 1.0, 1.0], 'fold_deg': [0.0, 0.0, 0.0, 0.0], 'turn_deg': [5.56, 6.65, 5.57, 7.54]}
+LINK GUARD: initial mu 1e+08 on 72 signed pair rows
+Building objective: fixed shift
+Building objective: fixed rotation
+Building objective: fixed arc reference
+Number of parameters: 255
+Number of objectives: 1326
+Number of equality constraints: 0
+Number of inequality constraints: 122512
+
+Starting optimization
+Using method: lsq-auglag-composite
+Outer Inner its  Optimality     gtolk  Violation     ctolk   mu mean   max |y|
+    1        43   9.292e-04  1.00e-03  3.016e-03  7.94e-03  5.88e+04  0.00e+00
+[outer 1] 43 inner its, opt 9.29e-04 (gtolk 1.0e-03, met), violation 3.02e-03 (ctolk 7.9e-03), 203 s
+   coil length                    rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 3.02e-03
+   coil curvature                 rows   2404 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 6.78e-04
+   coil-coil distance rows        rows  11639 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 2.88e-03
+   plasma-coil distance rows      rows    171 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows     72 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     28 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 2.26e-03
+   coil current band              rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.2983e-03  L 1.0003  kappa 1.0030  dcc 0.9984  dpc 1.1470  linked 0  {'I_over_avg': [1.1174, 1.1594, 0.9113, 0.8119], 'fold_deg': [159.71, 83.41, 140.09, 152.7], 'turn_deg': [30.09, 30.12, 30.07, 30.26]}
+    2        34   8.653e-05  1.00e-04  8.256e-04  1.00e-03  5.88e+04  3.02e-02
+[outer 2] 34 inner its, opt 8.65e-05 (gtolk 1.0e-04, met), violation 8.26e-04 (ctolk 1.0e-03), 275 s
+   coil length                    rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 3.02e-02 (nonzero 1) max viol 7.41e-04
+   coil curvature                 rows   2404 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 6.78e-03 (nonzero 8) max viol 5.70e-04
+   coil-coil distance rows        rows  12930 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 2.88e-02 (nonzero 45) max viol 8.26e-04
+   plasma-coil distance rows      rows     14 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows     72 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     28 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 2.26e-02 (nonzero 15) max viol 5.66e-05
+   coil current band              rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 1.1766e-03  L 1.0001  kappa 1.0018  dcc 1.0103  dpc 1.1944  linked 0  {'I_over_avg': [0.9916, 0.9982, 0.9532, 1.0571], 'fold_deg': [165.68, 102.06, 169.94, 153.29], 'turn_deg': [29.97, 30.01, 30.0, 29.82]}
+    3       153   9.687e-06  1.00e-05  1.511e-03  1.26e-04  5.88e+04  2.98e-02
+[outer 3] 153 inner its, opt 9.69e-06 (gtolk 1.0e-05, met), violation 1.51e-03 (ctolk 1.3e-04), 581 s
+   coil length                    rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 7.41e-03 (nonzero 4) max viol 0.00e+00
+   coil curvature                 rows   2404 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 5.70e-03 (nonzero 8) max viol 2.88e-04
+   coil-coil distance rows        rows  13735 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 2.98e-02 (nonzero 30) max viol 1.51e-03
+   plasma-coil distance rows      rows    322 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows     72 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     28 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 7.03e-03 (nonzero 8) max viol 1.32e-04
+   coil current band              rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 9.5930e-04  L 1.0000  kappa 1.0032  dcc 1.0028  dpc 1.1367  linked 0  {'I_over_avg': [1.0015, 0.9997, 0.8924, 1.1064], 'fold_deg': [124.19, 134.27, 174.49, 157.57], 'turn_deg': [29.99, 30.02, 30.0, 30.01]}
+    4         1   6.966e-05  1.41e-04  6.730e-04  6.53e-03  5.88e+04  4.81e-03
+[outer 4] 1 inner its, opt 6.97e-05 (gtolk 1.4e-04, met), violation 6.73e-04 (ctolk 6.5e-03), 588 s
+   coil length                    rows      4 mu 4.9e+01/4.9e+01/4.9e+01 max|y| 4.81e-03 (nonzero 4) max viol 2.95e-06
+   coil curvature                 rows   2404 mu 4.9e+01/4.9e+01/1.0e+02 max|y| 1.23e-03 (nonzero 16) max viol 4.58e-05
+   coil-coil distance rows        rows  13724 mu 4.9e+01/4.9e+01/1.0e+02 max|y| 1.01e-03 (nonzero 13) max viol 6.73e-04
+   plasma-coil distance rows      rows    328 mu 4.9e+01/4.9e+01/4.9e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows     72 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     28 mu 4.9e+01/4.9e+01/1.0e+02 max|y| 2.27e-03 (nonzero 9) max viol 2.28e-05
+   coil current band              rows      4 mu 4.9e+01/4.9e+01/4.9e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 9.6081e-04  L 1.0000  kappa 1.0032  dcc 1.0049  dpc 1.1360  linked 0  {'I_over_avg': [1.0017, 0.9998, 0.8919, 1.1066], 'fold_deg': [124.07, 134.26, 174.46, 157.56], 'turn_deg': [30.0, 30.0, 30.0, 30.0]}
+    5       468   1.561e-06  1.74e-06  3.339e-04  1.25e-04  5.88e+04  6.73e-02
+[outer 5] 468 inner its, opt 1.56e-06 (gtolk 1.7e-06, met), violation 3.34e-04 (ctolk 1.3e-04), 1506 s
+   coil length                    rows      4 mu 6.9e+01/6.9e+01/6.9e+01 max|y| 4.91e-03 (nonzero 4) max viol 2.52e-06
+   coil curvature                 rows   2404 mu 6.9e+01/6.9e+01/1.0e+02 max|y| 4.58e-03 (nonzero 15) max viol 3.74e-05
+   coil-coil distance rows        rows  16744 mu 6.9e+01/6.9e+01/1.0e+02 max|y| 6.73e-02 (nonzero 13) max viol 3.34e-04
+   plasma-coil distance rows      rows    212 mu 6.9e+01/6.9e+01/6.9e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows     72 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     28 mu 6.9e+01/6.9e+01/1.0e+02 max|y| 2.85e-03 (nonzero 9) max viol 0.00e+00
+   coil current band              rows      4 mu 6.9e+01/6.9e+01/6.9e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 9.2035e-04  L 1.0000  kappa 1.0044  dcc 1.0031  dpc 1.1632  linked 0  {'I_over_avg': [1.0155, 0.9851, 0.8764, 1.123], 'fold_deg': [118.28, 125.72, 172.29, 137.02], 'turn_deg': [29.09, 30.0, 30.0, 30.0]}
+    6         1   2.251e-05  7.32e-05  9.451e-05  6.12e-03  5.89e+04  8.32e-03
+[outer 6] 1 inner its, opt 2.25e-05 (gtolk 7.3e-05, met), violation 9.45e-05 (ctolk 6.1e-03), 1513 s
+   coil length                    rows      4 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 4.60e-03 (nonzero 4) max viol 2.24e-07
+   coil curvature                 rows   2404 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 2.57e-03 (nonzero 21) max viol 3.80e-05
+   coil-coil distance rows        rows  16741 mu 1.0e+02/1.0e+02/6.9e+02 max|y| 8.32e-03 (nonzero 20) max viol 9.45e-05
+   plasma-coil distance rows      rows    213 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows     72 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     28 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 1.06e-03 (nonzero 7) max viol 4.63e-07
+   coil current band              rows      4 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 9.2073e-04  L 1.0000  kappa 1.0044  dcc 1.0037  dpc 1.1631  linked 0  {'I_over_avg': [1.0156, 0.9851, 0.8763, 1.123], 'fold_deg': [118.35, 125.72, 172.31, 137.03], 'turn_deg': [29.08, 30.0, 30.0, 30.0]}
+    7       100   8.723e-05  1.00e-06  8.023e-05  6.43e-05  5.89e+04  6.50e-02  (stalled)
+[outer 7] 100 inner its, opt 8.72e-05 (gtolk 1.0e-06, NOT met), violation 8.02e-05 (ctolk 6.4e-05), 1712 s
+   coil length                    rows      4 mu 1.3e+02/1.3e+02/1.3e+02 max|y| 4.60e-03 (nonzero 4) max viol 9.77e-06
+   coil curvature                 rows   2404 mu 1.3e+02/1.3e+02/1.3e+02 max|y| 5.22e-03 (nonzero 19) max viol 1.20e-05
+   coil-coil distance rows        rows  17184 mu 1.3e+02/1.3e+02/6.9e+02 max|y| 6.50e-02 (nonzero 13) max viol 8.02e-05
+   plasma-coil distance rows      rows    203 mu 1.3e+02/1.3e+02/1.3e+02 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows     72 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     28 mu 1.3e+02/1.3e+02/1.3e+02 max|y| 1.10e-03 (nonzero 7) max viol 2.00e-06
+   coil current band              rows      4 mu 1.3e+02/1.3e+02/1.3e+02 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 9.1857e-04  L 1.0000  kappa 1.0044  dcc 1.0036  dpc 1.1654  linked 0  {'I_over_avg': [1.0168, 0.9832, 0.8751, 1.1248], 'fold_deg': [113.82, 124.45, 171.51, 132.43], 'turn_deg': [24.41, 30.0, 30.0, 30.0]}
+Warning: Maximum number of iterations has been exceeded.
+         Max scaled gradient: 8.723e-05
+         Max constraint violation: 8.023e-05
+         Outer iterations: 7
+         Iterations: 800
+         Function evaluations: 1192
+         Jacobian evaluations: 801
+==============================================================================================================
+                                                                 Start  -->   End
+Total (sum of squares):                                      2.233e+02  -->   1.315e-02, 
+Maximum absolute Boundary normal field error:                1.188e-01  -->   1.378e-03 (T m^2)
+Minimum absolute Boundary normal field error:                2.270e-04  -->   5.462e-07 (T m^2)
+Average absolute Boundary normal field error:                5.048e-02  -->   3.720e-04 (T m^2)
+Maximum absolute Boundary normal field error:                1.094e+00  -->   1.269e-02 (normalized)
+Minimum absolute Boundary normal field error:                2.091e-03  -->   5.030e-06 (normalized)
+Average absolute Boundary normal field error:                4.648e-01  -->   3.426e-03 (normalized)
+Summed coil current error:                                   0.000e+00  -->   0.000e+00 (A)
+Maximum Coil length:                                         2.044e+00  -->   2.900e+00 (m)
+Minimum Coil length:                                         1.907e+00  -->   2.900e+00 (m)
+Average Coil length:                                         1.968e+00  -->   2.900e+00 (m)
+Maximum Coil length:                                         6.528e+00  -->   9.261e+00 (normalized)
+Minimum Coil length:                                         6.088e+00  -->   9.261e+00 (normalized)
+Average Coil length:                                         6.284e+00  -->   9.261e+00 (normalized)
+Maximum Coil curvature:                                      6.967e+00  -->   1.400e+01 (m^-1)
+Minimum Coil curvature:                                      0.000e+00  -->   0.000e+00 (m^-1)
+Average Coil curvature:                                      2.950e+00  -->   4.136e+00 (m^-1)
+Maximum Coil curvature:                                      2.182e+00  -->   4.384e+00 (normalized)
+Minimum Coil curvature:                                      0.000e+00  -->   0.000e+00 (normalized)
+Average Coil curvature:                                      9.238e-01  -->   1.295e+00 (normalized)
+Maximum Coil-coil distance rows:                             2.201e-01  -->   1.475e-01 (m)
+Minimum Coil-coil distance rows:                             5.183e-02  -->   5.897e-02 (m)
+Average Coil-coil distance rows:                             1.440e-01  -->   1.405e-01 (m)
+Maximum Coil-coil distance rows:                             7.030e-01  -->   4.710e-01 (normalized)
+Minimum Coil-coil distance rows:                             1.655e-01  -->   1.883e-01 (normalized)
+Average Coil-coil distance rows:                             4.598e-01  -->   4.485e-01 (normalized)
+Maximum Plasma-coil distance rows:                           1.320e-01  -->   1.320e-01 (m)
+Minimum Plasma-coil distance rows:                           8.041e-02  -->   1.253e-01 (m)
+Average Plasma-coil distance rows:                           1.251e-01  -->   1.320e-01 (m)
+Maximum Plasma-coil distance rows:                           9.007e-01  -->   9.007e-01 (normalized)
+Minimum Plasma-coil distance rows:                           5.487e-01  -->   8.548e-01 (normalized)
+Average Plasma-coil distance rows:                           8.533e-01  -->   9.006e-01 (normalized)
+Maximum Coil pair closest nodes:                             1.824e+00  -->   1.948e+00 (m)
+Minimum Coil pair closest nodes:                             5.272e-02  -->   5.985e-02 (m)
+Average Coil pair closest nodes:                             9.399e-01  -->   8.101e-01 (m)
+Maximum Coil pair closest nodes:                             5.823e+00  -->   6.221e+00 (normalized)
+Minimum Coil pair closest nodes:                             1.684e-01  -->   1.911e-01 (normalized)
+Average Coil pair closest nodes:                             3.001e+00  -->   2.587e+00 (normalized)
+Maximum Hinge turning cos(angle):                            1.000e+00  -->   9.932e-01 (dimensionless)
+Minimum Hinge turning cos(angle):                            9.914e-01  -->   8.660e-01 (dimensionless)
+Average Hinge turning cos(angle):                            9.972e-01  -->   9.262e-01 (dimensionless)
+Maximum Coil current / average:                              1.000e+00  -->   1.125e+00 (dimensionless)
+Minimum Coil current / average:                              1.000e+00  -->   8.751e-01 (dimensionless)
+Average Coil current / average:                              1.000e+00  -->   1.000e+00 (dimensionless)
+==============================================================================================================
+
+SOLVER Maximum number of iterations has been exceeded. | 7 outer / 800 inner its, opt 8.72e-05, violation 8.02e-05, 1738 s
+START  bn 1.2085e-01  L 0.7049  kappa 0.4977  dcc 0.8934  dpc 0.7532  -> FAILS dcc,dpc
+RESULT bn 9.1857e-04 max 5.491e-03  L 1.0000  kappa 1.0044  dcc 1.0036  dpc 1.1654  linked 0 -> FAILS L,kappa  active ['L', 'kappa', 'dcc']  {'I_over_avg': [1.0168, 0.9832, 0.8751, 1.1248], 'fold_deg': [113.82, 124.45, 171.51, 132.43], 'turn_deg': [24.41, 30.0, 30.0, 30.0]}
+wrote /scratch/gpfs/EKOLEMEN/jaydeeps/DESC2-paper/paper/experiments/s1_faces/runs/QH/arc7/turn30/s2/result.h5, result.json, outer.json

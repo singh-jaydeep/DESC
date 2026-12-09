@@ -1,0 +1,60 @@
+[
+ {
+  "term": "objective QuadraticFlux (weight 1)",
+  "what": "area-weighted B.n on rho = 1, normalized by B R0 a; coil field only",
+  "grid": "LinearGrid(M=25, N=25, NFP=4, sym=True)",
+  "nodes": 1326,
+  "source": "composite GL 24 per arc (96 nodes per coil)"
+ },
+ {
+  "term": "sum of coil currents",
+  "bound": "fixed at the start",
+  "grid": "",
+  "rows": 1,
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "coil length",
+  "bound": "<= 2.9 m",
+  "grid": "composite GL 24 per arc (96 nodes)",
+  "rows": 4,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "|curvature|",
+  "bound": "<= 14 /m",
+  "grid": "LinearGrid(N=300) (601 nodes)",
+  "rows": 2404,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "coil-coil distance (CoilSetDistanceRows, top-k node pairs)",
+  "bound": ">= 0.059 m",
+  "grid": "--cc-gap coils, rows within 2.5 d_cc, k = 80000",
+  "rows": "11520000 candidates, 15360 active at start",
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "plasma-coil distance (top-k rows)",
+  "bound": ">= 0.11 m",
+  "grid": "plasma LinearGrid(M=32, N=32) half surface (2145 nodes) x 516 coil nodes, rows within 1.2 d_pc, k = 40000",
+  "rows": "35418240 candidates, 14845 active at start",
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "current band",
+  "bound": "I / <I> in [0.5, 1.5]",
+  "grid": "",
+  "rows": 4,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "frozen arc frame (rotmat, shift, arc_ref)",
+  "bound": "fixed (Optimizer adds FixParameters)",
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "solver lsq-auglag-composite",
+  "what": "gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 800 (inner, total), options {}, jac_chunk 16"
+ }
+]

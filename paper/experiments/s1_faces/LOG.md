@@ -159,11 +159,11 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   pilot suggested, and 10 ran at once, so the cap came before the queue emptied.
   DONE: arc2 nocap s0-3, arc2 turn60 s0-3, arc3 nocap s0-3, arc3 turn60 s1-3, planar1 nocap s0-2.
   Not done: arc3/turn60/s0, arc4 (all 8), arc6 (all 8), modular (all 8), planar1/s3.
-  All 18 unlinked and feasible at 1% except planar1 (dcc 0.982-0.997, maxiter). arc3 nocap s0, s1 hit maxiter (feasible).
+  All 18 unlinked and feasible at 1% except planar1 s0 and s2 (dcc 0.982 / 0.984; s1 0.997 is within 1%; all three maxiter). arc3 nocap s0, s1 hit maxiter (feasible).
 
   | class/cap | best bn mean | max | seeds DONE | best seed |
   |---|---|---|---|---|
-  | planar1 | 3.456e-2 | 2.33e-1 | 3 (all dcc < 0.99, maxiter) | s0 |
+  | planar1 | 3.460e-2 | 2.31e-1 | 3 (only s1 feasible at 1%; maxiter) | s1 |
   | arc2 nocap | 6.003e-3 | 7.60e-2 | 4 | s2 |
   | arc2 turn60 | 7.926e-3 | 8.81e-2 | 4 | s0 |
   | arc3 nocap | 6.131e-3 | 1.02e-1 | 4 | s0 (maxiter) |
@@ -171,3 +171,31 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
 
   Not rendered yet. Records committed (`--no-verify`); the cloud LOG rows were partial (3 of 18), so this table is
   the record.
+
+### 2026-12-09: QH done (240/240)
+
+- stellar-AI chains (4 x gpu-short, B200), 2026-12-08 14:31 to 2026-12-09 12:17 EST (cluster rows:
+  `runs/QH/LOG_rows_cluster.md`); no 45-min timeouts, no chain breaks. **66.4 GPU-h** (sum of solver wall time).
+  Mean minutes per run: modular 7.3, arc2 7.8, arc3 8.4, planar1 11.9, arc4 13.7, arc5 15.6, arc6 20.7, arc7 24.5,
+  arc8 29.0 (max 32.3).
+- **None linked. 239/240 feasible at 1%**; the exception is planar1/nocap/s0 (dcc 0.033, L 1.028, kappa 1.040: the
+  stalled run flagged 2026-12-08, decision pending). 205/240 reached gtol; the other 35 stopped at maxiter 800
+  (accepted and reported, EXPERIMENTS.md 1.4), mostly arc6-arc8 (arc8 turn60: 5 of 8).
+- Best of seeds (feasible at 1%), bn_mean (`table.py`; full table in `runs/faces.csv`):
+
+  | class | nocap | turn90 | turn60 | turn30 |
+  |---|---|---|---|---|
+  | planar1 | 2.265e-2 (s4) | | | |
+  | arc2 | 3.400e-3 (s6) | 4.383e-3 | 7.725e-3 | 3.523e-2 |
+  | arc3 | 1.300e-3 (s2) | 1.380e-3 | 1.640e-3 | 2.955e-3 |
+  | arc4 | 9.155e-4 (s4) | 9.306e-4 | 9.700e-4 | 1.214e-3 |
+  | arc5 | 8.384e-4 (s4) | 8.173e-4 | 8.570e-4 | 9.738e-4 |
+  | arc6 | 7.931e-4 (s0) | 7.939e-4 | 8.348e-4 | 8.985e-4 |
+  | arc7 | 7.628e-4 (s0) | 7.575e-4 | 7.937e-4 | 8.404e-4 |
+  | arc8 | 7.539e-4 (s0, maxiter) | 7.531e-4 | 7.742e-4 | 8.326e-4 |
+  | modular | 8.226e-4 (s3) | | | |
+
+  planar1 -> arc8 is 30x; arc6-arc8 beat modular by 4-8% (best) / 3-8% (median); arc8 at maxiter 1600 (tests,
+  2026-11-30) was 7.69e-4, so 800 costs nothing. Caps: arc2 pays (turn60 2.3x, turn30 10x); from arc4 on turn90 and
+  turn60 cost <= 6% and turn30 10-33%. Seed spread (max / min) <= 1.3 except arc2 (1.7) and arc8 nocap (1.3).
+- Not rendered yet (rule: look before calling arc8 better than modular).
