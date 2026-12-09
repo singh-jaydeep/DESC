@@ -142,3 +142,12 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   ~10x lower (longer coils). **User: no fundamental problem; launch QH.**
 - **QH launched (user, 2026-12-08)**: `cluster_lists/s1_QH.txt` (240), 4 chains on gpu-short, jobs 80411-80414, at
   cee2c6862 (settings of 1.4 unchanged since 2026-12-01).
+
+### 2026-12-08: JORGE added (EXPERIMENTS.md 4, user: "this is a simpler approach")
+
+- Starts `inputs/starts/faces_pert/JORGE_s0-3` (`build_starts.sh JORGE`): planar1 / modular = s4's checked starts
+  (`starts/jorge/s1-s4`), arc2/3/4/6 fitted (free hinges, phase rule). All 24 unlinked. Arcs over L up to 1.06 of the
+  bound, arc2 over kappa up to 1.69 (like s4's hinged starts); every other margin >= 1.19.
+- Dry builds (laptop, worst seeds 1 and 2; arc2, planar1, modular, arc6; `runs/_dry/JORGE/`): 8/8 build in 14-17 s.
+  Rows in band at the start: coil-coil <= 11318 of 80000 (arc2 s1), plasma-coil <= 5 of 40000 (48 x 96 half surface,
+  9457 points). The slots stay at QA/QH's (80000, 40000).
