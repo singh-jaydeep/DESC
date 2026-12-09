@@ -197,5 +197,9 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
 
   planar1 -> arc8 is 30x; arc6-arc8 beat modular by 4-8% (best) / 3-8% (median); arc8 at maxiter 1600 (tests,
   2026-11-30) was 7.69e-4, so 800 costs nothing. Caps: arc2 pays (turn60 2.3x, turn30 10x); from arc4 on turn90 and
-  turn60 cost <= 6% and turn30 10-33%. Seed spread (max / min) <= 1.3 except arc2 (1.7) and arc8 nocap (1.3).
-- Not rendered yet (rule: look before calling arc8 better than modular).
+  turn60 cost <= 6% and turn30 10-33%. Seed spread (max / min) <= 1.3 except arc2 (1.15-1.71).
+- Rendered (3D, best nocap per class + arc2 caps, arc8 turn90/turn30, planar1/s0; scratchpad renders, not committed):
+  arc4-arc8 and modular are near copies of one another (same lobes, same placement), so the 4-8% edge of arc6-arc8 over
+  modular is the same coil shape, not a tidier one. arc2 angular (long straight chords), more so under turn60/turn30;
+  planar1 untidy (long loops through the hole); planar1/s0 tangled (dcc 0.033). As on QA, every coilset is large and
+  lobed: L binds everywhere, kappa at the bound. To review with the user, as QA was.
