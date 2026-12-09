@@ -221,6 +221,6 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
 - Launched 2026-12-09 15:04 EST (app ap-IoVCVvoAxo6gUoCXA1Yri1, commit b2ddc9083). Modal preempted 3 containers
   (arc4/nocap/s1 after 75 min, modular/s1 after 4 min, modular/s2 after 60 min); Modal restarts them from scratch
   (~2.3 GPU-h lost). The ledger counted their open attempts as running (13 vs 10 tasks; the same likely inflated
-  the 12-09 night's 47.1 GPU-h) until 17:29; fixed (an open attempt ends at the job's last heartbeat) and the monitor
+  the 12-08 overnight run's 47.1 GPU-h) until 17:29; fixed (an open attempt ends at the job's last heartbeat) and the monitor
   now checks ledger running == app tasks <= 10 (Modal runs at most 10 at once). 23.3 GPU-h at 17:29, projection
   40-49: **cap raised to 50 GPU-h (user), auto-stop at 48**.
