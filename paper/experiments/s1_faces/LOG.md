@@ -203,3 +203,11 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   modular is the same coil shape, not a tidier one. arc2 angular (long straight chords), more so under turn60/turn30;
   planar1 untidy (long loops through the hole); planar1/s0 tangled (dcc 0.033). As on QA, every coilset is large and
   lobed: L binds everywhere, kappa at the bound. To review with the user, as QA was.
+
+### 2026-12-09: JORGE remainder on stellar-AI (user: gpu-medium, "the more honest option")
+
+- The 22 runs not DONE on Modal (arc6 x8, arc4 x8, arc3/turn60/s0, modular x4, planar1/s3) from scratch, same
+  settings (run_sweep.sh JORGE, commit 18b8e661f): `cluster_lists/s1_JORGE_rest.txt` (heaviest classes first),
+  `sbatch --array=0-3 run_lane.sbatch` = 4 lanes x 8 h gpu-medium (B200), job 81681, submitted 2026-12-09 ~14:00 EST.
+  The partial Modal folders are overwritten (their logs stay in git). A lane that reaches 8 h leaves its last runs
+  undone; resubmitting the same list skips DONE runs. Stellar's untracked QH copy moved to `runs/_QH_cluster_1209`.
