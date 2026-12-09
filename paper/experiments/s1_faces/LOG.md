@@ -151,3 +151,6 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
 - Dry builds (laptop, worst seeds 1 and 2; arc2, planar1, modular, arc6; `runs/_dry/JORGE/`): 8/8 build in 14-17 s.
   Rows in band at the start: coil-coil <= 11318 of 80000 (arc2 s1), plasma-coil <= 5 of 40000 (48 x 96 half surface,
   9457 points). The slots stay at QA/QH's (80000, 40000).
+- Pilot `s1_JORGE_arc2_nocap_s0` (Modal A100-40GB, commit 868a1ad1f): gtol, 9 outer / 268 inner, solve 2670 s, job
+  47.2 min. bn 6.664e-3 mean, 9.08e-2 max; L 1.0000, kappa 1.0008, dcc 2.41, dpc 1.23 (feasible at 1%), linked 0;
+  active L, kappa. Currents 0.71-1.35 of the mean. (Poster hinged R0 1.41e-2, other bounds and level hinges.)
