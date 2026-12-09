@@ -1,0 +1,51 @@
+DESC /repo/desc/__init__.py at ; device gpu
+eq /repo/paper/experiments/inputs/equilibria/jorge_vac.h5 NFP 1; start /repo/paper/experiments/inputs/starts/faces_pert/JORGE_s1/arc4.h5: 12 PiecewisePlanarArcCoil; vacuum
+BOUNDS {'L': 2.9, 'kappa': 14.0, 'dcc': 0.059, 'dpc': 0.11, 'a': 0.12498053241363712, 'f': 0.07351796024331596, 'scale': 'absolute', 'not_enforced': []}
+BUILD 27.1 s; cc gap 1.055 mm on 472 nodes/coil, active 1747 of 80000; pc rows: gap 3.000 mm on 516 nodes/coil x 9457 plasma points, active 0 of 40000
+  coil length                      rows 12
+  coil curvature                   rows 7212
+  coil-coil distance rows          rows 32080896
+  plasma-coil distance rows        rows 117115488
+  coil pair closest nodes          rows 144
+  coil current band                rows 12
+INFO {'kind': 'PiecewisePlanarArcCoil', 'field_grid': 96, 'curvature_nodes': 601, 'experimental': 'per-pair closest-node rows (signed)', 'fold_sides': [[-1.0, 1.0, 1.0, -1.0], [1.0, -1.0, -1.0, -1.0], [1.0, -1.0, -1.0, 1.0], [-1.0, -1.0, -1.0, -1.0], [1.0, -1.0, 1.0, -1.0], [1.0, -1.0, 1.0, 1.0], [-1.0, -1.0, 1.0, 1.0], [1.0, -1.0, -1.0, 1.0], [-1.0, 1.0, 1.0, -1.0], [-1.0, 1.0, -1.0, 1.0], [-1.0, 1.0, -1.0, -1.0], [-1.0, -1.0, 1.0, -1.0]], 'cc_gap': 0.0010554680518759393, 'pc_mode': 'rows', 'pc_plasma': '48,96 half', 'pc_gap': 0.003, 'cc_nodes': 472, 'pc_nodes': 516}
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=1, sym=True) | nodes 1326 | source composite GL 24 per arc (96 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term coil length | bound <= 2.9 m | grid composite GL 24 per arc (96 nodes) | rows 12 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 14 /m | grid LinearGrid(N=300) (601 nodes) | rows 7212 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.059 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 32080896 candidates, 1747 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (top-k rows) | bound >= 0.11 m | grid plasma LinearGrid(M=48, N=96) half surface (9457 nodes) x 516 coil nodes, rows within 1.2 d_pc, k = 40000 | rows 117115488 candidates, 0 active at start | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 12 | kind nonlinear (AL)
+PROBLEM term frozen arc frame (rotmat, shift, arc_ref) | bound fixed (Optimizer adds FixParameters) | kind linear (eliminated)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 800 (inner, total), options {}, jac_chunk 16
+START  bn 9.6919e-02 max 3.316e-01  L 1.0281  kappa 0.3469  dcc 1.9907  dpc 1.3793  linked 0 -> FAILS L  {'I_over_avg': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'fold_deg': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'turn_deg': [9.93, 11.82, 10.33, 12.07, 9.37, 10.07, 11.48, 9.42, 11.57, 9.83, 11.07, 11.38]}
+LINK GUARD: initial mu 1e+08 on 144 signed pair rows
+Building objective: fixed shift
+Building objective: fixed rotation
+Building objective: fixed arc reference
+Number of parameters: 443
+Number of objectives: 1326
+Number of equality constraints: 0
+Number of inequality constraints: 127380
+
+Starting optimization
+Using method: lsq-auglag-composite
+Outer Inner its  Optimality     gtolk  Violation     ctolk   mu mean   max |y|
+    1        31   8.178e-04  1.00e-03  1.279e-02  7.94e-03  1.13e+05  0.00e+00
+[outer 1] 31 inner its, opt 8.18e-04 (gtolk 1.0e-03, met), violation 1.28e-02 (ctolk 7.9e-03), 604 s
+   coil length                    rows     12 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 1.28e-02
+   coil curvature                 rows   7212 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 3.03e-04
+   coil-coil distance rows        rows    133 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   plasma-coil distance rows      rows      2 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows    144 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil current band              rows     12 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 5.9208e-03  L 1.0020  kappa 1.0011  dcc 2.4629  dpc 1.1835  linked 0  {'I_over_avg': [1.2433, 1.0806, 1.0956, 1.0615, 1.1522, 0.9986, 1.1105, 1.0272, 0.8393, 0.8306, 0.7952, 0.7655], 'fold_deg': [76.6, 60.42, 49.57, 77.0, 72.43, 59.22, 51.25, 44.9, 72.77, 77.49, 78.72, 73.51], 'turn_deg': [43.16, 45.34, 47.38, 119.5, 59.4, 50.7, 36.92, 35.42, 33.14, 22.92, 22.7, 37.3]}
+    2        50   2.077e-04  2.25e-04  1.158e-03  6.84e-03  1.13e+05  5.22e-02
+[outer 2] 50 inner its, opt 2.08e-04 (gtolk 2.3e-04, met), violation 1.16e-03 (ctolk 6.8e-03), 1273 s
+   coil length                    rows     12 mu 2.9e+01/2.9e+01/1.0e+02 max|y| 5.22e-02 (nonzero 9) max viol 1.16e-03
+   coil curvature                 rows   7212 mu 2.9e+01/2.9e+01/2.9e+01 max|y| 3.03e-03 (nonzero 2) max viol 0.00e+00
+   coil-coil distance rows        rows    358 mu 2.9e+01/2.9e+01/2.9e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   plasma-coil distance rows      rows    470 mu 2.9e+01/2.9e+01/2.9e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil pair closest nodes        rows    144 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil current band              rows     12 mu 2.9e+01/2.9e+01/2.9e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 6.5124e-03  L 1.0002  kappa 0.9031  dcc 2.3523  dpc 1.0422  linked 0  {'I_over_avg': [1.3128, 1.0964, 1.0669, 1.1171, 1.1649, 0.9238, 1.0648, 1.0437, 0.8181, 0.8317, 0.7866, 0.7733], 'fold_deg': [53.43, 74.95, 47.87, 72.72, 90.68, 67.44, 50.71, 77.83, 78.23, 74.98, 75.72, 67.74], 'turn_deg': [26.85, 37.28, 49.89, 54.85, 65.27, 28.52, 38.81, 49.71, 50.35, 23.45, 33.23, 36.28]}

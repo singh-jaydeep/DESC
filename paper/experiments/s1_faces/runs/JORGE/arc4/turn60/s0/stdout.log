@@ -1,0 +1,125 @@
+DESC /repo/desc/__init__.py at ; device gpu
+eq /repo/paper/experiments/inputs/equilibria/jorge_vac.h5 NFP 1; start /repo/paper/experiments/inputs/starts/faces_pert/JORGE_s0/arc4.h5: 12 PiecewisePlanarArcCoil; vacuum
+BOUNDS {'L': 2.9, 'kappa': 14.0, 'dcc': 0.059, 'dpc': 0.11, 'a': 0.12498053241363712, 'f': 0.07351796024331596, 'scale': 'absolute', 'not_enforced': []}
+BUILD 27.1 s; cc gap 1.049 mm on 388 nodes/coil, active 877 of 80000; pc rows: gap 3.000 mm on 516 nodes/coil x 9457 plasma points, active 0 of 40000
+  coil length                      rows 12
+  coil curvature                   rows 7212
+  coil-coil distance rows          rows 21678336
+  plasma-coil distance rows        rows 117115488
+  coil pair closest nodes          rows 144
+  hinge turning angle              rows 48
+  coil current band                rows 12
+INFO {'kind': 'PiecewisePlanarArcCoil', 'field_grid': 96, 'curvature_nodes': 601, 'experimental': 'per-pair closest-node rows (signed)', 'fold_sides': [[1.0, -1.0, -1.0, 1.0], [1.0, -1.0, -1.0, 1.0], [-1.0, 1.0, 1.0, -1.0], [-1.0, -1.0, 1.0, 1.0], [1.0, -1.0, 1.0, -1.0], [1.0, 1.0, 1.0, -1.0], [-1.0, -1.0, 1.0, -1.0], [-1.0, 1.0, -1.0, 1.0], [-1.0, -1.0, 1.0, 1.0], [1.0, 1.0, 1.0, -1.0], [1.0, -1.0, -1.0, 1.0], [1.0, 1.0, -1.0, 1.0]], 'cc_gap': 0.0010492683602701142, 'pc_mode': 'rows', 'pc_plasma': '48,96 half', 'pc_gap': 0.003, 'cc_nodes': 388, 'pc_nodes': 516}
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=1, sym=True) | nodes 1326 | source composite GL 24 per arc (96 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term coil length | bound <= 2.9 m | grid composite GL 24 per arc (96 nodes) | rows 12 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 14 /m | grid LinearGrid(N=300) (601 nodes) | rows 7212 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.059 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 21678336 candidates, 877 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (top-k rows) | bound >= 0.11 m | grid plasma LinearGrid(M=48, N=96) half surface (9457 nodes) x 516 coil nodes, rows within 1.2 d_pc, k = 40000 | rows 117115488 candidates, 0 active at start | kind nonlinear (AL)
+PROBLEM term turning angle at hinges | bound <= 60.0 deg | rows 48 | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 12 | kind nonlinear (AL)
+PROBLEM term frozen arc frame (rotmat, shift, arc_ref) | bound fixed (Optimizer adds FixParameters) | kind linear (eliminated)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 800 (inner, total), options {}, jac_chunk 16
+START  bn 9.4853e-02 max 3.409e-01  L 0.9748  kappa 0.2112  dcc 2.0462  dpc 1.6335  linked 0 -> FEASIBLE  {'I_over_avg': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'fold_deg': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'turn_deg': [7.68, 7.68, 7.68, 7.68, 7.68, 7.68, 7.68, 7.68, 7.68, 7.68, 7.68, 7.68]}
+LINK GUARD: initial mu 1e+08 on 144 signed pair rows
+/repo/desc/utils.py:665: UserWarning: At least 1 sub-objective has use_jit=False. Setting use_jit=False for the whole ObjectiveFunction. Sub-objectives with use_jit=False: ['FixSumCoilCurrent']
+  warnings.warn(msg, err)
+Building objective: fixed shift
+Building objective: fixed rotation
+Building objective: fixed arc reference
+Number of parameters: 443
+Number of objectives: 1326
+Number of equality constraints: 0
+Number of inequality constraints: 127428
+
+Starting optimization
+Using method: lsq-auglag-composite
+/repo/desc/utils.py:665: FutureWarning: constants is deprecated and will be removed in a future release. Users should not include constants in the arguments of their objective compute methods. Instead declare all the constants in the build method and use as self._constants.
+  warnings.warn(msg, err)
+/repo/desc/utils.py:665: FutureWarning: constants is deprecated and will be removed in a future release. Users should not include constants in the arguments of their objective compute methods. Instead declare all the constants in the build method and use as self._constants.
+  warnings.warn(msg, err)
+Outer Inner its  Optimality     gtolk  Violation     ctolk   mu mean   max |y|
+/repo/desc/utils.py:665: UserWarning: plasma-coil distance rows: 107142 rows are within select_distance but only 40000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    1        34   7.529e-04  1.00e-03  1.279e-02  7.94e-03  1.13e+05  0.00e+00
+[outer 1] 34 inner its, opt 7.53e-04 (gtolk 1.0e-03, met), violation 1.28e-02 (ctolk 7.9e-03), 654 s
+   coil length                    rows     12 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 1.28e-02
+   coil curvature                 rows   7212 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil-coil distance rows        rows    345 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   plasma-coil distance rows      rows    520 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 3.30e-04
+   coil pair closest nodes        rows    144 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     48 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil current band              rows     12 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 5.9518e-03  L 1.0020  kappa 0.7537  dcc 2.3237  dpc 1.0202  linked 0  {'I_over_avg': [1.2606, 1.0691, 1.0623, 1.1305, 1.111, 1.0036, 1.1132, 1.0194, 0.8177, 0.8322, 0.7953, 0.7851], 'fold_deg': [52.33, 74.03, 60.65, 67.85, 79.92, 54.1, 57.85, 40.35, 66.88, 74.84, 68.97, 68.31], 'turn_deg': [40.46, 24.64, 34.55, 38.46, 38.5, 40.4, 33.68, 31.26, 59.91, 56.3, 43.61, 31.83]}
+    2        15   2.608e-04  2.95e-04  1.276e-03  7.03e-03  1.13e+05  7.29e-02
+[outer 2] 15 inner its, opt 2.61e-04 (gtolk 3.0e-04, met), violation 1.28e-03 (ctolk 7.0e-03), 864 s
+   coil length                    rows     12 mu 2.3e+01/2.3e+01/1.0e+02 max|y| 7.29e-02 (nonzero 10) max viol 1.28e-03
+   coil curvature                 rows   7212 mu 2.3e+01/2.3e+01/2.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil-coil distance rows        rows    357 mu 2.3e+01/2.3e+01/2.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   plasma-coil distance rows      rows    530 mu 2.3e+01/2.3e+01/2.3e+01 max|y| 3.30e-03 (nonzero 2) max viol 7.04e-04
+   coil pair closest nodes        rows    144 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     48 mu 2.3e+01/2.3e+01/2.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   coil current band              rows     12 mu 2.3e+01/2.3e+01/2.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 6.1634e-03  L 1.0002  kappa 0.9378  dcc 2.2590  dpc 1.0219  linked 0  {'I_over_avg': [1.2904, 1.0796, 1.0682, 1.1302, 1.0968, 0.9912, 1.0951, 1.0274, 0.8137, 0.829, 0.7954, 0.783], 'fold_deg': [48.36, 74.68, 62.67, 57.51, 86.48, 56.64, 73.66, 41.57, 69.32, 77.46, 72.22, 68.2], 'turn_deg': [35.46, 23.64, 40.11, 32.32, 43.81, 40.91, 44.75, 39.1, 59.85, 56.7, 44.04, 34.07]}
+    3       401   6.039e-06  7.02e-06  6.656e-04  2.43e-04  1.13e+05  1.28e-01
+[outer 3] 401 inner its, opt 6.04e-06 (gtolk 7.0e-06, met), violation 6.66e-04 (ctolk 2.4e-04), 6190 s
+   coil length                    rows     12 mu 3.3e+01/3.3e+01/1.0e+02 max|y| 1.28e-01 (nonzero 12) max viol 6.66e-04
+   coil curvature                 rows   7212 mu 3.3e+01/3.3e+01/3.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 1.53e-05
+   coil-coil distance rows        rows    255 mu 3.3e+01/3.3e+01/3.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   plasma-coil distance rows      rows    606 mu 3.3e+01/3.3e+01/3.3e+01 max|y| 1.89e-02 (nonzero 3) max viol 2.79e-04
+   coil pair closest nodes        rows    144 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     48 mu 3.3e+01/3.3e+01/3.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 4.19e-05
+   coil current band              rows     12 mu 3.3e+01/3.3e+01/3.3e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 6.8421e-03  L 1.0001  kappa 1.0015  dcc 2.3003  dpc 1.0251  linked 0  {'I_over_avg': [1.3239, 1.1038, 1.0918, 1.1243, 1.1661, 0.9564, 0.9989, 1.0572, 0.8198, 0.8151, 0.7765, 0.7662], 'fold_deg': [48.41, 67.91, 65.94, 55.58, 139.65, 69.68, 129.13, 95.74, 59.72, 71.56, 76.37, 76.2], 'turn_deg': [33.41, 33.1, 29.82, 48.4, 60.0, 49.39, 54.65, 38.68, 60.0, 41.68, 49.28, 39.23]}
+    4         1   1.155e-05  8.37e-05  6.696e-05  6.20e-03  1.13e+05  1.04e-01
+[outer 4] 1 inner its, opt 1.16e-05 (gtolk 8.4e-05, met), violation 6.70e-05 (ctolk 6.2e-03), 6211 s
+   coil length                    rows     12 mu 8.2e+01/8.2e+01/3.3e+02 max|y| 1.04e-01 (nonzero 12) max viol 6.70e-05
+   coil curvature                 rows   7212 mu 8.2e+01/8.2e+01/8.2e+01 max|y| 5.06e-04 (nonzero 5) max viol 1.25e-06
+   coil-coil distance rows        rows    255 mu 8.2e+01/8.2e+01/8.2e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   plasma-coil distance rows      rows    601 mu 8.2e+01/8.2e+01/3.3e+02 max|y| 1.82e-03 (nonzero 1) max viol 4.07e-05
+   coil pair closest nodes        rows    144 mu 1.0e+08/1.0e+08/1.0e+08 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   hinge turning angle            rows     48 mu 8.2e+01/8.2e+01/8.2e+01 max|y| 1.39e-03 (nonzero 2) max viol 2.85e-07
+   coil current band              rows     12 mu 8.2e+01/8.2e+01/8.2e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 6.8402e-03  L 1.0000  kappa 1.0015  dcc 2.3005  dpc 1.0258  linked 0  {'I_over_avg': [1.3238, 1.1038, 1.0918, 1.1243, 1.166, 0.9565, 0.9989, 1.0573, 0.8198, 0.8151, 0.7765, 0.7662], 'fold_deg': [48.41, 67.92, 65.94, 55.59, 139.63, 69.67, 129.12, 95.74, 59.72, 71.57, 76.37, 76.21], 'turn_deg': [33.4, 33.09, 29.83, 48.4, 60.0, 49.38, 54.66, 38.67, 60.0, 41.69, 49.29, 39.24]}
+Traceback (most recent call last):
+  File "/repo/paper/experiments/s1_faces/code/stage2.py", line 815, in <module>
+    (cs1,), res = Optimizer("lsq-auglag-composite").optimize(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/desc/optimize/optimizer.py", line 318, in optimize
+    result = optimizers[method]["fun"](
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/desc/optimize/_desc_wrappers.py", line 618, in _optimize_desc_aug_lagrangian_composite
+    result = lsq_auglag_composite(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/desc/optimize/aug_lagrangian_composite.py", line 314, in lsq_auglag_composite
+    res = lsq_composite(
+          ^^^^^^^^^^^^^^
+  File "/repo/desc/optimize/least_squares_composite.py", line 244, in lsq_composite
+    if ys > 0:
+       ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/array.py", line 295, in __bool__
+    return bool(self._value)
+                ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/profiler.py", line 384, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/array.py", line 641, in _value
+    npy_value, did_copy = self._single_device_array_to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: CpuCallback error calling callback: Traceback (most recent call last):
+  File "/repo/paper/experiments/s1_faces/code/stage2.py", line 815, in <module>
+  File "/repo/desc/optimize/optimizer.py", line 318, in optimize
+  File "/repo/desc/optimize/_desc_wrappers.py", line 618, in _optimize_desc_aug_lagrangian_composite
+  File "/repo/desc/optimize/aug_lagrangian_composite.py", line 314, in lsq_auglag_composite
+  File "/repo/desc/optimize/least_squares_composite.py", line 217, in lsq_composite
+  File "/repo/desc/optimize/aug_lagrangian_composite.py", line 217, in jac_all
+  File "/repo/desc/optimize/_constraint_wrappers.py", line 393, in jac_scaled
+  File "/repo/desc/optimize/_constraint_wrappers.py", line 374, in _jac
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/traceback_util.py", line 196, in reraise_with_filtered_traceback
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/pjit.py", line 256, in cache_miss
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/pjit.py", line 141, in _run_python_pjit
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/pjit.py", line 1182, in _pjit_call_impl_python
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/profiler.py", line 384, in wrapper
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/interpreters/pxla.py", line 1354, in __call__
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/callback.py", line 816, in _wrapped_callback
+KeyboardInterrupt: 

@@ -27,7 +27,6 @@ already on the unperturbed QA circle); d_cc 0.56-1.98; d_pc 0.37-1.06. QA: d_pc 
 start inside d_pc, as the unperturbed circles already are (s0 d_pc 0.86, d_cc 0.70); deepest s7 (d_pc 0.37) and s4
 (0.51). The AL starts from infeasible points; watch QH s4/s7 in the first runs.
 Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS.md`.
-| 2026-11-30 21:59:40 | 22:08:44 | QA/arc4/nocap/s0 | 0 (cloud) |
 
 **2026-11-30 evening, the stellar-AI cluster** (B200; `cloud/stellar/README.md`).
 - cuda12 pins warn on B200 (cuBLAS 12.9: silent data corruption with concurrent kernels); user chose a cuda13 env
@@ -154,3 +153,21 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
 - Pilot `s1_JORGE_arc2_nocap_s0` (Modal A100-40GB, commit 868a1ad1f): gtol, 9 outer / 268 inner, solve 2670 s, job
   47.2 min. bn 6.664e-3 mean, 9.08e-2 max; L 1.0000, kappa 1.0008, dcc 2.41, dpc 1.23 (feasible at 1%), linked 0;
   active L, kappa. Currents 0.71-1.35 of the mean. (Poster hinged R0 1.41e-2, other bounds and level hinges.)
+- Sweep `s1_JORGE` (Modal app ap-6YxR9u5BDZfOBkRekRyGUP, launched 2026-12-08 21:18 EST, 39 jobs + the pilot).
+  **Stopped at the user's GPU cap** (50 GPU-h; auto-stop at 47) on 2026-12-09 01:33 EST: 47.0-47.2 GPU-h used,
+  18/40 DONE, 12 killed mid-run, 10 never started. Jobs ran 30-160 min (arc3/nocap/s1 2 h 39 min), longer than the
+  pilot suggested, and 10 ran at once, so the cap came before the queue emptied.
+  DONE: arc2 nocap s0-3, arc2 turn60 s0-3, arc3 nocap s0-3, arc3 turn60 s1-3, planar1 nocap s0-2.
+  Not done: arc3/turn60/s0, arc4 (all 8), arc6 (all 8), modular (all 8), planar1/s3.
+  All 18 unlinked and feasible at 1% except planar1 (dcc 0.982-0.997, maxiter). arc3 nocap s0, s1 hit maxiter (feasible).
+
+  | class/cap | best bn mean | max | seeds DONE | best seed |
+  |---|---|---|---|---|
+  | planar1 | 3.456e-2 | 2.33e-1 | 3 (all dcc < 0.99, maxiter) | s0 |
+  | arc2 nocap | 6.003e-3 | 7.60e-2 | 4 | s2 |
+  | arc2 turn60 | 7.926e-3 | 8.81e-2 | 4 | s0 |
+  | arc3 nocap | 6.131e-3 | 1.02e-1 | 4 | s0 (maxiter) |
+  | arc3 turn60 | 5.909e-3 | 1.03e-1 | 3 | s3 |
+
+  Not rendered yet. Records committed (`--no-verify`); the cloud LOG rows were partial (3 of 18), so this table is
+  the record.
