@@ -5,5 +5,5 @@ set -euo pipefail
 LIST=$(readlink -f "$1"); N=$2
 mkdir -p cluster_logs
 for c in $(seq 0 $((N - 1))); do
-  sbatch -J "$(basename "$LIST" .txt)-c$c" paper/experiments/cloud/stellar/run_chain.sbatch "$LIST" "$N" "$c"
+  sbatch ${TLIM:+-t $TLIM} -J "$(basename "$LIST" .txt)-c$c" paper/experiments/cloud/stellar/run_chain.sbatch "$LIST" "$N" "$c"
 done

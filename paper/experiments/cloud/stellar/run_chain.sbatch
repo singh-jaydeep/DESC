@@ -42,7 +42,7 @@ next_index() {  # the next line of this chain whose run is not finished, or empt
 submit_next() {  # $1 = extra sbatch flags
   local j; j=$(next_index)
   [ -z "$j" ] && { echo "chain ends after line $I"; return 0; }
-  sbatch $1 -J "$SLURM_JOB_NAME" "$ME" "$LIST" "$N" "$j"
+  sbatch $1 ${TLIM:+-t $TLIM} -J "$SLURM_JOB_NAME" "$ME" "$LIST" "$N" "$j"
 }
 
 NAME=$(sed -n "$((I + 1))p" "$LIST")

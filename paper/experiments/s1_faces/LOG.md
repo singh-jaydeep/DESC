@@ -273,3 +273,11 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   --cc-neighbors 5 --eval-mn 25,100`, everything else as the sweep, on stellar gpu-short. Expect ~0.5-1.5 h per run
   (planar1 less, modular more; worst case 800 its x 7 s = 1.6 h), ~25-40 B200 GPU-h total. The chains' 45-min jobs
   are too short: run_chain with `-t 02:00:00` (resume not needed at <= 1.6 h), up to 10 chains.
+
+### 2026-12-10: JORGE rerun on stellar (user: go; at most 2 jobs at once, other sessions use stellar too)
+
+- Settings: the test's (`--eval-mn 25,100 --cc-k 30000 --cc-neighbors 5`), now run_sweep.sh's JORGE defaults
+  (EXPERIMENTS.md 4.2); QA/QH unchanged (dry print checked). jobs.py: s1_JORGE = the 32 runs.
+- The Modal results moved to `runs/_JORGE_modal_1209/` (superseded: aliased objective grid).
+- 2 chains (`cloud/stellar/s1_JORGE_1210.txt`, longest classes first), gpu-short, `TLIM=02:00:00` per job (new option
+  in start_chains.sh / run_chain.sbatch; a run takes <= ~1.6 h at 800 its). Expect ~25-40 GPU-h, ~12-20 h wall.

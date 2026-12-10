@@ -19,7 +19,8 @@ def job(name, section, cmd, what, env=None):
 
 # ---- s1: faces sweep, one container per run (EXPERIMENTS.md 1.8) ----
 CLASSES = ["planar1", "arc2", "arc3", "arc4", "arc5", "arc6", "arc7", "arc8", "modular"]
-# JORGE (EXPERIMENTS.md 4, 2026-12-08): the cut-down matrix, caps nocap and 60
+# JORGE (EXPERIMENTS.md 4, 2026-12-08): the cut-down matrix, caps nocap and 60 (arc2/arc3 only since
+# 2026-12-09: 32 runs)
 SWEEP = {
     "QA": (CLASSES, ["nocap", "90", "60", "30"], range(4)),
     "QH": (CLASSES, ["nocap", "90", "60", "30"], range(8)),
@@ -33,6 +34,8 @@ for cfg, (classes, arc_caps, seeds) in SWEEP.items():
     GROUPS[f"s1_{cfg}"] = []
     for cls in classes:
         caps = arc_caps if cls.startswith("arc") else ["nocap"]
+        if cfg == "JORGE" and cls in ("arc4", "arc6"):
+            caps = ["nocap"]
         GROUPS[f"s1_{cfg}_{cls}"] = []
         for cap in caps:
             for k in seeds:

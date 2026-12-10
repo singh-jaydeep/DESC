@@ -29,11 +29,14 @@ declare -A PCK=([QA]=20000 [QH]=40000 [JORGE]=40000)
 for CFG in ${*:-QA QH}; do
   EQ=precise_$CFG                                    # desc.examples, vacuum, fixed boundary
   BOUNDS=$INPUTS/bounds/faces_precise_$CFG.json      # Gil's QA set on QA, QH set on QH
-  CLASSES=$CLS_ALL; ARC_CAPS=$CAPS_ALL; PCMN=32,32
+  CLASSES=$CLS_ALL; ARC_CAPS=$CAPS_ALL; PCMN=32,32; EVALMN=25,25; CFGX=()
   if [ "$CFG" = JORGE ]; then
     EQ=$INPUTS/equilibria/jorge_vac.h5               # vacuum, fixed boundary (s4's)
     BOUNDS=$INPUTS/bounds/gil_jorge_L40.json         # Gil's QH set at Jorge's a, L 2.9 m per coil (4.2)
     CLASSES=${USER_CLASSES:-planar1 arc2 arc3 arc4 arc6 modular}; ARC_CAPS=${USER_CAPS:-nocap 60}; PCMN=48,96
+    # objective on 25 x 100 (NFP 1: 25 x 25 over the whole torus was aliased, 4.7x on arc4), coil-coil rows
+    # among each coil's 5 nearest coils, 30000 slots (decided 2026-12-10, user; test 82292, s1 LOG)
+    EVALMN=25,100; CFGX=(--cc-neighbors 5)
   fi
   for CLS in $CLASSES; do
     [[ $CLS == arc* ]] && caps=$ARC_CAPS || caps=nocap
@@ -41,14 +44,14 @@ for CFG in ${*:-QA QH}; do
       for SEED in ${SEEDLIST[$CFG]}; do
         [[ -n "${SEEDS:-}" && " $SEEDS " != *" $SEED "* ]] && continue
         START=$INPUTS/starts/faces_pert/${CFG}_s$SEED/$CLS.h5
-        CCK=80000; [[ $CFG == QH && $CLS == arc2 ]] && CCK=160000
+        CCK=80000; [[ $CFG == QH && $CLS == arc2 ]] && CCK=160000; [[ $CFG == JORGE ]] && CCK=30000
         OUT=$RUNS/$CFG/$CLS/$([ "$CAP" = nocap ] && echo nocap || echo turn$CAP)/s$SEED
         [ -f "$START" ] || { echo "=== MISSING start $START (run build_starts.sh)"; continue; }
 
         ARGS=(
           --eq "$EQ" --vacuum --start "$START" --bounds "$BOUNDS" --out "$OUT"
           # objective: QuadraticFlux on LinearGrid(25, 25), coil field only (Biot-Savart on LinearGrid(N=50))
-          --eval-mn 25,25 --field-n 50
+          --eval-mn "$EVALMN" --field-n 50
           # hard constraints: the bounds; |kappa| on LinearGrid(N=300); coil-coil rows (gap from the coils,
           # select 2.5 x bound, 80000 rows; QH arc2 160000)
           --curv-grid linear --curv-n 300 --cc-gap coils --cc-sel 2.5 --cc-k "$CCK"
@@ -61,6 +64,7 @@ for CFG in ${*:-QA QH}; do
           --exp-pair-rows signed --link-mu 1e8
           # each current within 1 -+ 0.5 of the mean (their sum is fixed)
           --current-band 0.5
+          "${CFGX[@]}"
           # solver: lsq-auglag-composite (section 0 defaults)
           --maxiter "${MAXITER[$CFG]}"
         )

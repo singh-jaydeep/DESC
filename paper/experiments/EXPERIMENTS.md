@@ -489,7 +489,7 @@ period (24 in all). Driver: `s1_faces/run_sweep.sh JORGE`; starts `s1_faces/buil
   (0.5 a, `starts/jorge/s2..s4`); `planar1` and `modular` are s4's checked starts, the arcs are fitted like QA/QH's
   (free hinges, phase rule).
 
-### 4.2 Settings: section 1's, with three stated differences
+### 4.2 Settings: section 1's, with four stated differences
 - **Bounds** `inputs/bounds/gil_jorge_L40.json`: Gil's QH set at Jorge's a = 0.12498 m (kappa 14 /m, d_cc 0.059 m,
   d_pc 0.11 m) with one exception, the length: 2.9 m per coil (Gil's per-coil 40 m x f; the convention's split over
   12 coils, 0.98 m, cannot enclose the plasma). Decided 2026-11-17 / 2026-11-19 (user). There is no settled bound set
@@ -497,8 +497,13 @@ period (24 in all). Driver: `s1_faces/run_sweep.sh JORGE`; starts `s1_faces/buil
 - **Plasma-coil rows on 48 x 96** (half surface) instead of 32 x 32: NFP 1 and boundary curvature up to ~100 /m.
   pc-k from the dry builds.
 - **Row slots** (cc-k, pc-k) from the dry builds (top-k rule of section 1).
-- Everything else as section 1 (objective on LinearGrid(25, 25), curvature on N = 300, coil-coil rows `--cc-gap coils
-  --cc-sel 2.5`, link guard, current band 0.5, maxiter 800).
+- **Objective on LinearGrid(M=25, N=100)** (5226 nodes) instead of 25 x 25, and **coil-coil rows among each coil's 5
+  nearest coils, cc-k 30000** (decided 2026-12-10, user). On NFP 1 the 25 x 25 grid spans the whole torus and was
+  aliased: the Modal results (`runs/_JORGE_modal_1209/`, superseded) had fine-grid B.n up to 7.8x the objective's, worse
+  with more faces. Test arc4/nocap/s0 (s1 LOG 2026-12-10): ratio 1.00, B.n 3.27e-3 vs 6.71e-3, 324 vs 722 iterations.
+  Within 2.5 d_cc every pair in 54 Jorge coilsets was among a coil's 3 nearest (4 once).
+- Everything else as section 1 (curvature on N = 300, coil-coil rows `--cc-gap coils --cc-sel 2.5`, link guard,
+  current band 0.5, maxiter 800).
 
 ### 4.3 Metrics and acceptance
 As section 1: best-of-seeds mean and max B.n per cell with the spread, margins, convergence and feasibility counts;
