@@ -11,14 +11,17 @@ Data: per-run records in `runs/<CFG>/<class>/<cap>/s<seed>/` (run.log, score.jso
 coilsets in the data tarball, gitignored); all rows in `runs/faces.csv` (regenerate: `python table.py`).
 Narrative and best-of-seeds discussion: `LOG.md` 2026-12-08 (QA) and 2026-12-09 (QH).
 
-Open (with the user): QH renders review; **to do (user, 2026-12-10): rerun QH planar1/s0.** It is not a bad seed (all
-8 planar1 starts violate d_cc/d_pc; s7's is worse): the AL stalled after outer 1 (0 inner iterations in outers 2-4,
-'subproblems repeatedly stalled', not KKT) and ended tangled (d_cc 0.033 of the bound). Seeds s1-s7 all reach
-2.27e-2 within 1%.
+Open (with the user): QH renders review.
 
-Paper point (user, 2026-12-10): every reported coilset satisfies every stated bound to within 1% (L, kappa, d_cc,
-d_pc; the strict check's "FAILS" are kappa/L at 1.000-1.004 of the bound) - state this once the planar1/s0 rerun
-closes the last exception.
+QH planar1/s0 (decided 2026-12-10, user): the AL stalls after outer 1 (0 inner iterations in outers 2-4,
+"subproblems repeatedly stalled", not KKT) and ends tangled (d_cc 0.033 of the bound). An identical rerun on other
+hardware (laptop RTX 5070 vs stellar B200, `runs/_tests_1210_p1s0/`) reproduced it to 4 digits: deterministic, not a
+bad seed (every planar1 start violates d_cc/d_pc; s7's more). No setting is changed for it (section 0: x_scale "jac"
+everywhere); the record stays.
+
+**Paper wording (user, 2026-12-10):** "One of the 360 QA/QH runs (QH planar1, seed 0) stalls before convergence. The
+best of the seeds is unaffected, because seeds 1-7 agree to within 0.5% (2.265-2.278e-2). Every converged coilset
+meets every stated bound to within 1%."
 
 ## Summary table (`python table.py`, bn_mean = mean |B.n| / mean |B| on the dense check; feasible = strict / within 1%)
 
