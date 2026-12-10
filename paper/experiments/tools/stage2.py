@@ -109,6 +109,12 @@ ap.add_argument("--row-n", type=int, default=256, help="cc rows: ~2 N + 1 nodes/
 ap.add_argument("--cc-k", type=int, default=10000, help="cc row slots")
 ap.add_argument("--cc-sel", type=float, default=2.5, help="cc select distance / d_cc")
 ap.add_argument(
+    "--cc-neighbors",
+    type=int,
+    default=None,
+    help="cc candidate pairs: each coil vs its N nearest coils (default: all)",
+)
+ap.add_argument(
     "--cc-gap",
     choices=["bounds", "coils"],
     default="bounds",
@@ -466,6 +472,7 @@ cc = CoilSetDistanceRows(
     gap=gap if a.cc_gap == "bounds" else None,
     max_active_rows=a.cc_k,
     jac_chunk_size=jcs,
+    n_neighbors=a.cc_neighbors,
 )
 pM, pN = (int(v) for v in a.pc_plasma_mn.split(","))
 pc_grid = _coil_node_grid(cs0, 2 * a.pc_row_n + 1) if arc else LinearGrid(N=a.pc_row_n)
@@ -497,7 +504,8 @@ term(
     cc,
     "coil-coil distance (CoilSetDistanceRows, top-k node pairs)",
     f">= {P['dcc']:.6g} m",
-    f"--cc-gap {a.cc_gap}, rows within {a.cc_sel} d_cc, k = {a.cc_k}",
+    f"--cc-gap {a.cc_gap}, rows within {a.cc_sel} d_cc, k = {a.cc_k}, "
+    f"neighbours {a.cc_neighbors or 'all'}",
 )
 term(
     pc,

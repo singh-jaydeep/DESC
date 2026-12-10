@@ -1870,6 +1870,9 @@ class CoilSetDistanceRows(_Objective):
         Safety factor on the computed gap. Default 1.5.
     scan_block_size : int, optional
         Node pairs per block of the candidate scan. Default 2**22.
+    n_neighbors : int, optional
+        Candidate pairs: each independent coil against its ``n_neighbors`` nearest
+        physical coils by centroid (at build). Default: every other coil.
 
     """
 
@@ -1886,6 +1889,7 @@ class CoilSetDistanceRows(_Objective):
         "_select_distance",
         "_num_candidates",
         "_block_rows",
+        "_n_neighbors",
     ]
 
     _scalar = False
@@ -1910,10 +1914,12 @@ class CoilSetDistanceRows(_Objective):
         gap=None,
         gap_backoff=1.5,
         scan_block_size=2**22,
+        n_neighbors=None,
     ):
         if target is None and bounds is None:
             bounds = (1, np.inf)
         errorif(not select_distance > 0, ValueError, "select_distance must be > 0")
+        self._n_neighbors = n_neighbors
         self._select_distance = float(select_distance)
         self._max_active_rows = int(max_active_rows)
         self._grid = grid
@@ -1955,7 +1961,11 @@ class CoilSetDistanceRows(_Objective):
             _unique_neighbour_pairs(
                 pts.mean(axis=1),
                 np.arange(len(coilset)),
-                pts.shape[0] - 1,
+                (
+                    pts.shape[0] - 1
+                    if self._n_neighbors is None
+                    else min(int(self._n_neighbors), pts.shape[0] - 1)
+                ),
                 coilset.NFP,
                 coilset.sym,
             )
