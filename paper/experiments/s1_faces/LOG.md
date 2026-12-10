@@ -255,3 +255,21 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   Plasma-coil rows unchanged (user: no reason to go back to the hard minimum yet).
 - Test job 82213 (stellar gpu-short, 4 h): arc4/nocap/s0, 25-its reference on the sweep settings, then the full run
   with `--cc-k 30000 --cc-neighbors 5 --eval-mn 25,100` -> `runs/_tests_1209/`.
+- 82213 never ran: it waited 5.5 h in the queue, then both steps died in 1 s (`No module named 'desc'`; the test
+  sbatch skipped common.sh's `PYTHONPATH`). Fixed (PYTHONPATH + XLA_FLAGS as common.sh), resubmitted as **82292**:
+  queued 35 min, ran 04:06-04:52 (46 min wall).
+- **Result (82292, arc4/nocap/s0, records + renders in `runs/_tests_1209/`):**
+  reference, sweep settings: 25 its in 253 s incl. compile (~10 s/it on the B200).
+  New settings: **gtol in 324 inner its (4 outer), 2321 s, ~7 s/it steady** (outer 3: 257 its in 1711 s).
+  Old Modal run of the same cell: gtol in 722 its, 9003 s.
+  Dense B.n **3.27e-3 (max 1.42e-2)** vs old 6.71e-3 (max 1.13e-1): 2.1x better mean, 8x better max.
+  Area-weighted B.n, objective grid vs fine 128 x 256: old 1.37e-3 (25x25) / 6.44e-3 (4.7x); new 2.63e-3 (25x100) /
+  2.63e-3 (**1.00x**; even on 25x25 it reads 2.62e-3). The fine-grid map has no hot spots left, only even coil ripple.
+  Margins: L 1.0000 (active), kappa 0.45, dcc 2.89, dpc 1.95, linked 0, currents 0.78-1.40 of mean.
+  Renders: the old coils' kinks/wiggles at the strongly shaped ends are gone; smooth, evenly spaced, tidier.
+  Most of the time saving is fewer iterations (no longer chasing the aliased field), not per-iteration cost; the
+  plasma-coil pool (117M candidates) is unchanged and now the larger cost.
+- **Proposed rerun (not launched; needs the user's OK):** the 32-run matrix (4.1) with `--cc-k 30000
+  --cc-neighbors 5 --eval-mn 25,100`, everything else as the sweep, on stellar gpu-short. Expect ~0.5-1.5 h per run
+  (planar1 less, modular more; worst case 800 its x 7 s = 1.6 h), ~25-40 B200 GPU-h total. The chains' 45-min jobs
+  are too short: run_chain with `-t 02:00:00` (resume not needed at <= 1.6 h), up to 10 chains.
