@@ -242,3 +242,16 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   Same check on QA and QH (best of planar1, arc2, arc4, arc8, modular; objective grid vs fine 128 x 128 per period):
   ratio 1.00 everywhere (e.g. QH arc8 7.007e-4 / 6.993e-4, QA modular 2.562e-4 / 2.555e-4). The QA/QH sweeps are
   resolved; the problem is Jorge's alone (NFP 1, same 25 x 25 grid over the whole torus).
+
+### 2026-12-09 evening: JORGE rerun plan (user: no more Modal; rerun on stellar with cheaper settings)
+
+- Modal stopped 21:53 at 50.8 GPU-h for the 14-run launch (13 DONE, modular/s1 cut).
+- Why so slow vs the poster's Jorge (laptop RTX 5070, 4.5 s/it): the paper's plasma-coil top-k rows (117M-pair pool,
+  40000 slots) and coil-coil rows (all 144 pairs, 80000 slots) are re-selected on every Jacobian chunk (21 chunks of
+  16 at 336 DOFs); the poster had 24 hard-minimum pc rows and 30000 cc slots. Same 1326-node objective grid.
+- **Step 1 (user): coil-coil only.** New `--cc-neighbors` (CoilSetDistanceRows `n_neighbors`, commit 6997f7682):
+  within 2.5 d_cc every pair in 54 Jorge coilsets is among a coil's 3 nearest (4 in the failed arc6/s2), so 5.
+  Dry build arc4 s0: pairs 144 -> 35, cc pool 21.7M -> 5.3M, link guard 144 -> 35 rows, 877 active cc rows both.
+  Plasma-coil rows unchanged (user: no reason to go back to the hard minimum yet).
+- Test job 82213 (stellar gpu-short, 4 h): arc4/nocap/s0, 25-its reference on the sweep settings, then the full run
+  with `--cc-k 30000 --cc-neighbors 5 --eval-mn 25,100` -> `runs/_tests_1209/`.
