@@ -19,8 +19,8 @@ def job(name, section, cmd, what, env=None):
 
 # ---- s1: faces sweep, one container per run (EXPERIMENTS.md 1.8) ----
 CLASSES = ["planar1", "arc2", "arc3", "arc4", "arc5", "arc6", "arc7", "arc8", "modular"]
-# JORGE (EXPERIMENTS.md 4, 2026-12-08): the cut-down matrix, caps nocap and 60 (arc2/arc3 only since
-# 2026-12-09: 32 runs)
+# JORGE (EXPERIMENTS.md 4, 2026-12-08): the cut-down matrix, caps nocap and 60
+# (cap 60 on arc2/arc3 only since 2026-12-09: 32 runs)
 SWEEP = {
     "QA": (CLASSES, ["nocap", "90", "60", "30"], range(4)),
     "QH": (CLASSES, ["nocap", "90", "60", "30"], range(8)),
