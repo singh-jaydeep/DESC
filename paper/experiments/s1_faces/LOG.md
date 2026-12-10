@@ -239,3 +239,6 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   bound), stripes about one node column apart: aliasing. On NFP 1 the 25 x 25 grid spans the whole torus, 2x / 4x
   coarser per unit surface than on QA / QH. Reported B.n (dense check) is right; the optimization target is not.
   arc6/nocap/s2 ended at maxiter badly infeasible (dpc 0.028, L 1.16, kappa 1.38): excluded.
+  Same check on QA and QH (best of planar1, arc2, arc4, arc8, modular; objective grid vs fine 128 x 128 per period):
+  ratio 1.00 everywhere (e.g. QH arc8 7.007e-4 / 6.993e-4, QA modular 2.562e-4 / 2.555e-4). The QA/QH sweeps are
+  resolved; the problem is Jorge's alone (NFP 1, same 25 x 25 grid over the whole torus).
