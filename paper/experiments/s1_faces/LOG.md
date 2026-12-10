@@ -290,3 +290,13 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
 - Not changed: x_scale (section 0: basin sensitivity by multistart, not a new scaling). Proposed paper wording (to the
   user): one of 360 QA/QH runs (QH planar1, seed 0) stalls before convergence; best-of-seeds unaffected (s1-s7 within
   0.5%); the 1% claim covers every converged run.
+
+### 2026-12-10 evening: arc6 timeouts; plasma-coil resolution test (user)
+
+- arc6/nocap s0 (82553) and s1 (82536) TIMEOUT at the 2 h TLIM: outer 2 done at 27-30 min (B.n 3.24-3.25e-3,
+  L 1.0002, unlinked), then outer 3 ran ~95 min (~570 of 800 inner its) without finishing. Not DONE; the chain
+  does not retry them. The watcher did not see timeouts (fixed).
+- Cost: plasma-coil rows pool 117M candidates (9457 plasma points x 516 nodes/coil, k 40000), 0 active; dpc ends
+  ~1.96x the bound on every Jorge run so far. User: test a coarser pc grid.
+- Test 82711 (`runs/_tests_1210_pc/test_pc.sbatch`): arc6/nocap/s0, 25 its each, sweep command vs
+  `--pc-plasma-mn 24,48 --pc-k 5000`. Takes chain c0's slot (82691 held until the test ends).
