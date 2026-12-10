@@ -11,7 +11,14 @@ Data: per-run records in `runs/<CFG>/<class>/<cap>/s<seed>/` (run.log, score.jso
 coilsets in the data tarball, gitignored); all rows in `runs/faces.csv` (regenerate: `python table.py`).
 Narrative and best-of-seeds discussion: `LOG.md` 2026-12-08 (QA) and 2026-12-09 (QH).
 
-Open (with the user): QH renders review; QH planar1/s0 (infeasible) decision.
+Open (with the user): QH renders review; **to do (user, 2026-12-10): rerun QH planar1/s0.** It is not a bad seed (all
+8 planar1 starts violate d_cc/d_pc; s7's is worse): the AL stalled after outer 1 (0 inner iterations in outers 2-4,
+'subproblems repeatedly stalled', not KKT) and ended tangled (d_cc 0.033 of the bound). Seeds s1-s7 all reach
+2.27e-2 within 1%.
+
+Paper point (user, 2026-12-10): every reported coilset satisfies every stated bound to within 1% (L, kappa, d_cc,
+d_pc; the strict check's "FAILS" are kappa/L at 1.000-1.004 of the bound) - state this once the planar1/s0 rerun
+closes the last exception.
 
 ## Summary table (`python table.py`, bn_mean = mean |B.n| / mean |B| on the dense check; feasible = strict / within 1%)
 
