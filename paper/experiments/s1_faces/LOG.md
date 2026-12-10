@@ -228,3 +228,14 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   preemptions) and modular/s3 (733 inner, near the end). **User: let them finish rather than cut them at 50**; the
   monitor's stop moved to 60 GPU-h as a runaway guard only. Expected final ~51-54 GPU-h. (The laptop slept 18:28-20:11,
   so the monitor did not run then; nothing was over the cap.)
+- **Why more faces do worse on Jorge (2026-12-09, 12 of 14 harvested, before the last two modular):** best B.n
+  arc2 6.00e-3, arc3 5.91e-3, arc4 6.71e-3, arc6 8.20e-3, modular 9.13e-3 (s0 and s3 identical, both gtol): it gets
+  worse with freedom. The objective is under-resolved. B.n of the final coils on the objective's own grid
+  (LinearGrid(M=25, N=25, NFP=1, sym=True), 1326 nodes) vs a fine 128 x 256 grid:
+  planar1 2.65e-2 / 2.91e-2 (1.1x), arc2 2.52e-3 / 4.99e-3 (2.0x), arc3 1.55e-3 / 5.56e-3 (3.6x), arc4 1.36e-3 /
+  6.39e-3 (4.7x), arc6 1.23e-3 / 7.62e-3 (6.2x), modular 1.15e-3 / 9.03e-3 (7.8x). The objective improves monotonically
+  with faces as it should; the field between the nodes does not. Fine-grid B.n maps: the error sits in toroidally
+  striped patches at zeta ~1.3-2.2 and ~4.4-5.3 (the strongly shaped sections, where coils sit on the plasma-coil
+  bound), stripes about one node column apart: aliasing. On NFP 1 the 25 x 25 grid spans the whole torus, 2x / 4x
+  coarser per unit surface than on QA / QH. Reported B.n (dense check) is right; the optimization target is not.
+  arc6/nocap/s2 ended at maxiter badly infeasible (dpc 0.028, L 1.16, kappa 1.38): excluded.
