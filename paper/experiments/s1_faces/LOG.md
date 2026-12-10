@@ -224,3 +224,7 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   the 12-08 overnight run's 47.1 GPU-h) until 17:29; fixed (an open attempt ends at the job's last heartbeat) and the monitor
   now checks ledger running == app tasks <= 10 (Modal runs at most 10 at once). 23.3 GPU-h at 17:29, projection
   40-49: **cap raised to 50 GPU-h (user), auto-stop at 48**.
+- 2026-12-09 20:12: 46.1 GPU-h, 10/14 DONE; still running arc4/nocap/s1, modular s1 and s2 (restarted after the
+  preemptions) and modular/s3 (733 inner, near the end). **User: let them finish rather than cut them at 50**; the
+  monitor's stop moved to 60 GPU-h as a runaway guard only. Expected final ~51-54 GPU-h. (The laptop slept 18:28-20:11,
+  so the monitor did not run then; nothing was over the cap.)
