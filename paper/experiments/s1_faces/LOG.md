@@ -281,3 +281,12 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
 - The Modal results moved to `runs/_JORGE_modal_1209/` (superseded: aliased objective grid).
 - 2 chains (`cloud/stellar/s1_JORGE_1210.txt`, longest classes first), gpu-short, `TLIM=02:00:00` per job (new option
   in start_chains.sh / run_chain.sbatch; a run takes <= ~1.6 h at 800 its). Expect ~25-40 GPU-h, ~12-20 h wall.
+
+### 2026-12-10: QH planar1/s0 rerun, identical command (user: change nothing so the paper needs no caveat)
+
+- Laptop (RTX 5070, 12 G cap), same command and start as the stellar run (`runs/_tests_1210_p1s0/`): **the same stall**,
+  reproduced to 4 digits: outer 1 45 inner its (stellar 43), outers 2-4 0 its, opt 4.13e+00, violation 2.62e-01; final
+  B.n 2.3554e-02, d_cc 0.0328, L 1.028, kappa 1.040. Deterministic, not a hardware quirk. The QH record stays as is.
+- Not changed: x_scale (section 0: basin sensitivity by multistart, not a new scaling). Proposed paper wording (to the
+  user): one of 360 QA/QH runs (QH planar1, seed 0) stalls before convergence; best-of-seeds unaffected (s1-s7 within
+  0.5%); the 1% claim covers every converged run.
