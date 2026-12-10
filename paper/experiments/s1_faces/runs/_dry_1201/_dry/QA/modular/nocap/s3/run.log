@@ -1,0 +1,24 @@
+DESC /home/singh/Documents/DESC2-paper/desc/__init__.py at v0.4.2-13741-g71425dcf6-dirty; device gpu
+eq precise_QA NFP 2; start /home/singh/Documents/DESC2-paper/paper/experiments/inputs/starts/faces_pert/QA_s3/modular.h5: 4 FourierXYZCoil; vacuum
+BOUNDS {'L': 5.2, 'kappa': 12.0, 'dcc': 0.085, 'dpc': 0.17, 'a': 0.17177834443907436, 'f': 0.10104608496416138, 'scale': 'absolute', 'not_enforced': []}
+BUILD 10.6 s; cc gap 1.503 mm on 319 nodes/coil, active 1905 of 80000; pc rows: gap 3.000 mm on 513 nodes/coil x 4290 plasma points, active 1158 of 20000
+  coil arclength residual          rows 804
+  coil length                      rows 4
+  coil curvature                   rows 2404
+  coil-coil distance rows          rows 3663396
+  plasma-coil distance rows        rows 17606160
+  coil pair closest nodes          rows 36
+  coil current band                rows 4
+INFO {'kind': 'FourierXYZCoil', 'field_grid': 101, 'gauge': 'phase pinned, relative speed within +-0.5', 'curvature_nodes': 601, 'experimental': 'per-pair closest-node rows (signed)', 'cc_gap': 0.001502789953040109, 'pc_mode': 'rows', 'pc_plasma': '32,32 half', 'pc_gap': 0.003, 'cc_nodes': 319, 'pc_nodes': 513}
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=2, sym=True) | nodes 1326 | source LinearGrid(N=50) (101 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term gauge | bound phase (one n = 1 coef.) | rows 4 | kind linear (eliminated)
+PROBLEM term relative speed (CoilArclengthResidual) | bound |speed / mean - 1| <= 0.5 | grid LinearGrid(N=100) | rows 804 | kind nonlinear (AL)
+PROBLEM term coil length | bound <= 5.2 m | grid LinearGrid(N=400) (801 nodes) | rows 4 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 12 /m | grid LinearGrid(N=300) (601 nodes) | rows 2404 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.085 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 3663396 candidates, 1905 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (top-k rows) | bound >= 0.17 m | grid plasma LinearGrid(M=32, N=32) half surface (2145 nodes) x 513 coil nodes, rows within 1.2 d_pc, k = 20000 | rows 17606160 candidates, 1158 active at start | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 4 | kind nonlinear (AL)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16
+START  bn 1.1713e-01 max 2.594e-01  L 0.6794  kappa 0.2124  dcc 1.9646  dpc 0.9292  linked 0 -> FAILS dpc  {'I_over_avg': [1.0, 1.0, 1.0, 1.0]}
+maxiter 0: build check only

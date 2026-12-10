@@ -1,0 +1,34 @@
+E1201 16:05:20.022009   99154 cuda_executor.cc:1743] Could not get kernel mode driver version: ( INVALID_ARGUMENT: Version does not match the format X.Y.Z )
+E1201 16:05:20.034852   99063 cuda_executor.cc:1743] Could not get kernel mode driver version: ( INVALID_ARGUMENT: Version does not match the format X.Y.Z )
+DESC /home/singh/Documents/DESC2-paper/desc/__init__.py at v0.4.2-13741-g71425dcf6-dirty; device gpu
+eq precise_QH NFP 4; start /home/singh/Documents/DESC2-paper/paper/experiments/inputs/starts/faces_pert/QH_s7/modular.h5: 4 FourierXYZCoil; vacuum
+BOUNDS {'L': 2.9, 'kappa': 14.0, 'dcc': 0.059, 'dpc': 0.11, 'a': 0.1243342242006913, 'f': 0.07313777894158312, 'scale': 'absolute', 'not_enforced': []}
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 24792 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+BUILD 10.8 s; cc gap 1.051 mm on 269 nodes/coil, active 6270 of 80000; pc rows: gap 3.000 mm on 513 nodes/coil x 8580 plasma points, active 24792 of 20000
+  coil arclength residual          rows 804
+  coil length                      rows 4
+  coil curvature                   rows 2404
+  coil-coil distance rows          rows 5209992
+  plasma-coil distance rows        rows 35212320
+  coil pair closest nodes          rows 72
+  coil current band                rows 4
+INFO {'kind': 'FourierXYZCoil', 'field_grid': 101, 'gauge': 'phase pinned, relative speed within +-0.5', 'curvature_nodes': 601, 'experimental': 'per-pair closest-node rows (signed)', 'cc_gap': 0.0010512087306132948, 'pc_mode': 'rows', 'pc_plasma': '32,32 half', 'pc_gap': 0.003, 'cc_nodes': 269, 'pc_nodes': 513}
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 24792 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=4, sym=True) | nodes 1326 | source LinearGrid(N=50) (101 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term gauge | bound phase (one n = 1 coef.) | rows 4 | kind linear (eliminated)
+PROBLEM term relative speed (CoilArclengthResidual) | bound |speed / mean - 1| <= 0.5 | grid LinearGrid(N=100) | rows 804 | kind nonlinear (AL)
+PROBLEM term coil length | bound <= 2.9 m | grid LinearGrid(N=400) (801 nodes) | rows 4 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 14 /m | grid LinearGrid(N=300) (601 nodes) | rows 2404 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.059 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 5209992 candidates, 6270 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (top-k rows) | bound >= 0.11 m | grid plasma LinearGrid(M=32, N=32) half surface (2145 nodes) x 513 coil nodes, rows within 1.2 d_pc, k = 20000 | rows 35212320 candidates, 24792 active at start | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 4 | kind nonlinear (AL)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 4.
+  warnings.warn(msg, err)
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 4.
+  warnings.warn(msg, err)
+START  bn 1.1865e-01 max 4.825e-01  L 0.6770  kappa 0.4081  dcc 0.6723  dpc 0.3656  linked 0 -> FAILS dcc,dpc  {'I_over_avg': [1.0, 1.0, 1.0, 1.0]}
+maxiter 0: build check only

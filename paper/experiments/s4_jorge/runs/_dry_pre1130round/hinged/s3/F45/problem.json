@@ -1,0 +1,81 @@
+[
+ {
+  "term": "objective QuadraticFlux (weight 1)",
+  "what": "area-weighted B.n on rho = 1, normalized by B R0 a; coil field only",
+  "grid": "LinearGrid(M=25, N=25, NFP=1, sym=True)",
+  "nodes": 1326,
+  "source": "composite GL 24 per arc (48 nodes per coil)"
+ },
+ {
+  "term": "sum of coil currents",
+  "bound": "fixed at the start",
+  "grid": "",
+  "rows": 1,
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "coil length",
+  "bound": "<= 2.94072 m",
+  "grid": "composite GL 24 per arc (48 nodes)",
+  "rows": 12,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "|curvature|",
+  "bound": "<= 13.6021 /m",
+  "grid": "LinearGrid(N=300) (601 nodes)",
+  "rows": 7212,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "coil-coil distance (CoilSetDistanceRows, top-k node pairs)",
+  "bound": ">= 0.0588144 m",
+  "grid": "--cc-gap bounds, rows within 2.5 d_cc, k = 30000",
+  "rows": "151585344 candidates, 1891 active at start",
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum)",
+  "bound": ">= 0.110277 m",
+  "grid": "plasma LinearGrid(M=48, N=96) half surface (9457 nodes) x 258 coil nodes",
+  "rows": 24,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "hinges level per coil",
+  "bound": "equal heights",
+  "grid": "",
+  "rows": 12,
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "hinge mid-height vs axis",
+  "bound": "|z_mid - z_axis| <= 0.025 m",
+  "grid": "",
+  "rows": 12,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "fold (ArcFold)",
+  "bound": "<= 45.0 deg",
+  "grid": "sides from the start",
+  "rows": 12,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "current band",
+  "bound": "I / <I> in [0.5, 1.5]",
+  "grid": "",
+  "rows": 12,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "frozen arc frame (rotmat, shift, arc_ref)",
+  "bound": "fixed (Optimizer adds FixParameters)",
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "solver lsq-auglag-composite",
+  "what": "gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16"
+ }
+]

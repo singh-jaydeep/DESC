@@ -1,0 +1,1158 @@
+E1201 12:56:22.029975    2685 cuda_executor.cc:1743] Could not get kernel mode driver version: ( INVALID_ARGUMENT: Version does not match the format X.Y.Z )
+E1201 12:56:22.052155    2502 cuda_executor.cc:1743] Could not get kernel mode driver version: ( INVALID_ARGUMENT: Version does not match the format X.Y.Z )
+DESC /home/singh/Documents/DESC2-paper/desc/__init__.py at v0.4.2-13739-gf4b690594-dirty; device gpu
+eq precise_QA NFP 2; start /home/singh/Documents/DESC2-paper/paper/experiments/inputs/starts/faces_pert/QA_s0/planar1.h5: 4 FourierPlanarCoil; vacuum
+BOUNDS {'L': 5.2, 'kappa': 12.0, 'dcc': 0.085, 'dpc': 0.17, 'a': 0.17177834443907436, 'f': 0.10104608496416138, 'scale': 'absolute', 'not_enforced': []}
+BUILD 24.1 s; cc gap 1.497 mm on 277 nodes/coil, active 2760 of 80000; pc rows: gap 20.991 mm on 513 nodes/coil x 16770 plasma points, active 2652 of 20000
+  coil length                      rows 4
+  coil curvature                   rows 2404
+  coil-coil distance rows          rows 2762244
+  plasma-coil distance rows        rows 68824080
+  coil current band                rows 4
+WARNING: the plasma-coil gap exceeds 5% of d_pc, so the constraint is that much conservative; refine --pc-plasma-mn (the gap goes as cell size^2 x surface curvature)
+INFO {'kind': 'FourierPlanarCoil', 'field_grid': 101, 'gauge': 'largest normal component pinned', 'curvature_nodes': 601, 'cc_gap': 0.0014969228090301553, 'pc_mode': 'rows', 'pc_plasma': '64,64 half', 'pc_gap': 0.020991379453242344, 'cc_nodes': 277, 'pc_nodes': 513}
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=2, sym=True) | nodes 1326 | source LinearGrid(N=50) (101 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term gauge | bound largest normal comp. fixed | rows 4 | kind linear (eliminated)
+PROBLEM term coil length | bound <= 5.2 m | grid LinearGrid(N=400) (801 nodes) | rows 4 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 12 /m | grid LinearGrid(N=300) (601 nodes) | rows 2404 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.085 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 2762244 candidates, 2760 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (top-k rows) | bound >= 0.17 m | grid plasma LinearGrid(M=64, N=64) half surface (8385 nodes) x 513 coil nodes, rows within 1.2 d_pc, k = 20000 | rows 68824080 candidates, 2652 active at start | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 4 | kind nonlinear (AL)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 800 (inner, total), options {}, jac_chunk 16
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 2.
+  warnings.warn(msg, err)
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: Unequal number of field periods for grid 1 and basis 2.
+  warnings.warn(msg, err)
+START  bn 1.1912e-01 max 2.540e-01  L 0.6642  kappa 0.1516  dcc 1.2716  dpc 1.0521  linked 0 -> FEASIBLE  {'I_over_avg': [1.0, 1.0, 1.0, 1.0]}
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: At least 1 sub-objective has use_jit=False. Setting use_jit=False for the whole ObjectiveFunction. Sub-objectives with use_jit=False: ['FixSumCoilCurrent', 'FixParameters']
+  warnings.warn(msg, err)
+Building objective: fixed shift
+Building objective: fixed rotation
+ObjectiveFunction deriv_mode : blocked
+summed coil current jac_chunk_size: None
+fixed parameters jac_chunk_size: None
+fixed shift jac_chunk_size: None
+fixed rotation jac_chunk_size: None
+Timer: Objective build = 283 ms
+ObjectiveFunction deriv_mode : blocked
+coil length jac_chunk_size: 16
+coil curvature jac_chunk_size: 16
+coil-coil distance rows jac_chunk_size: 16
+plasma-coil distance rows jac_chunk_size: 16
+coil current band jac_chunk_size: None
+Timer: Objective build = 2.58 ms
+Timer: LinearConstraintProjection build = 7.04 sec
+Timer: LinearConstraintProjection build = 808 ms
+Number of parameters: 91
+Number of objectives: 1326
+Number of equality constraints: 0
+Number of inequality constraints: 102412
+Timer: Initializing the optimization = 8.94 sec
+
+Starting optimization
+Using method: lsq-auglag-composite
+Outer Inner its  Optimality     gtolk  Violation     ctolk   mu mean   max |y|
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          1.065e+02                                    2.996e+00   
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 345891 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 327278 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 361350 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 158412 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    step    0: tries  5 lam 1.02e+00 rho +0.982 pred 2.657e+01 actual 2.609e+01 |q| 4.446e+00 max|dx| 6.660e-02 S 0 ACCEPT
+       1              6          8.038e+01      2.609e+01      4.446e+00      1.757e+00   
+    step    1: tries  1 lam 3.41e-01 rho +0.999 pred 2.221e+01 actual 2.218e+01 |q| 7.229e+00 max|dx| 9.415e-02 S 0 ACCEPT
+       2              7          5.820e+01      2.218e+01      7.229e+00      7.166e-01   
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 45353 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 21251 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    step    2: tries  3 lam 9.10e-01 rho +1.001 pred 2.476e+00 actual 2.477e+00 |q| 1.605e+00 max|dx| 1.208e-02 S 0 ACCEPT
+       3             10          5.572e+01      2.477e+00      1.605e+00      3.907e-01   
+    step    3: tries  1 lam 3.03e-01 rho +1.003 pred 2.042e+00 actual 2.047e+00 |q| 2.516e+00 max|dx| 7.515e-03 S 0 ACCEPT
+       4             11          5.367e+01      2.047e+00      2.516e+00      3.375e-01   
+    step    4: tries  1 lam 1.01e-01 rho +1.003 pred 3.650e+00 actual 3.660e+00 |q| 5.698e+00 max|dx| 1.641e-02 S 0 ACCEPT
+       5             12          5.001e+01      3.660e+00      5.698e+00      2.554e-01   
+    step    5: tries  1 lam 3.37e-02 rho +0.994 pred 5.422e+00 actual 5.387e+00 |q| 1.182e+01 max|dx| 2.868e-02 S 0 ACCEPT
+       6             13          4.463e+01      5.387e+00      1.182e+01      1.680e-01   
+    step    6: tries  1 lam 1.12e-02 rho +0.995 pred 6.829e+00 actual 6.796e+00 |q| 2.293e+01 max|dx| 4.356e-02 S 0 ACCEPT
+       7             14          3.783e+01      6.796e+00      2.293e+01      1.124e-01   
+    step    7: tries  1 lam 3.75e-03 rho +0.987 pred 8.629e+00 actual 8.516e+00 |q| 4.349e+01 max|dx| 5.839e-02 S 0 ACCEPT
+       8             15          2.932e+01      8.516e+00      4.349e+01      8.432e-02   
+/home/singh/Documents/DESC2-paper/desc/utils.py:665: UserWarning: plasma-coil distance rows: 20006 rows are within select_distance but only 20000 slots; the rest are dropped. Raise max_active_rows.
+  warnings.warn(msg, err)
+    step    8: tries  3 lam 9.99e-03 rho +1.013 pred 2.071e+00 actual 2.097e+00 |q| 1.368e+01 max|dx| 1.605e-02 S 0 ACCEPT
+       9             18          2.722e+01      2.097e+00      1.368e+01      7.516e-02   
+    step    9: tries  2 lam 6.66e-03 rho +0.989 pred 2.043e+00 actual 2.021e+00 |q| 1.650e+01 max|dx| 2.025e-02 S 1 ACCEPT
+      10             20          2.520e+01      2.021e+00      1.650e+01      6.950e-02   
+    step   10: tries  1 lam 2.22e-03 rho +1.001 pred 2.684e+00 actual 2.686e+00 |q| 3.191e+01 max|dx| 2.147e-02 S 0 ACCEPT
+      11             21          2.251e+01      2.686e+00      3.191e+01      3.033e-02   
+    step   11: tries  1 lam 7.40e-04 rho +0.987 pred 4.077e+00 actual 4.024e+00 |q| 6.794e+01 max|dx| 4.614e-02 S 0 ACCEPT
+      12             22          1.849e+01      4.024e+00      6.794e+01      2.485e-02   
+    step   12: tries  1 lam 2.47e-04 rho +0.955 pred 4.941e+00 actual 4.719e+00 |q| 1.232e+02 max|dx| 8.807e-02 S 0 ACCEPT
+      13             23          1.377e+01      4.719e+00      1.232e+02      3.061e-02   
+    step   13: tries  1 lam 8.22e-05 rho +0.984 pred 2.122e+00 actual 2.087e+00 |q| 1.209e+02 max|dx| 6.877e-02 S 0 ACCEPT
+      14             24          1.168e+01      2.087e+00      1.209e+02      1.947e-02   
+    step   14: tries  1 lam 2.74e-05 rho +0.872 pred 6.869e-01 actual 5.989e-01 |q| 8.321e+01 max|dx| 4.663e-02 S 0 ACCEPT
+      15             25          1.108e+01      5.989e-01      8.321e+01      5.979e-02   
+    step   15: tries  4 lam 1.03e-03 rho +0.691 pred 1.362e-01 actual 9.408e-02 |q| 6.405e+00 max|dx| 4.451e-03 S 1 ACCEPT
+      16             29          1.099e+01      9.408e-02      6.405e+00      2.543e-02   
+    step   16: tries  1 lam 9.75e-04 rho +1.095 pred 1.720e-01 actual 1.884e-01 |q| 9.815e+00 max|dx| 1.460e-02 S 0 ACCEPT
+      17             30          1.080e+01      1.884e-01      9.815e+00      9.988e-03   
+    step   17: tries  1 lam 3.25e-04 rho +1.070 pred 1.630e-01 actual 1.745e-01 |q| 1.909e+01 max|dx| 1.281e-02 S 0 ACCEPT
+      18             31          1.062e+01      1.745e-01      1.909e+01      1.056e-02   
+    step   18: tries  1 lam 1.08e-04 rho +0.779 pred 2.691e-01 actual 2.096e-01 |q| 4.028e+01 max|dx| 3.138e-02 S 1 ACCEPT
+      19             32          1.042e+01      2.096e-01      4.028e+01      1.919e-02   
+    step   19: tries  1 lam 8.96e-05 rho +1.016 pred 2.937e-01 actual 2.985e-01 |q| 4.181e+01 max|dx| 2.463e-02 S 0 ACCEPT
+      20             33          1.012e+01      2.985e-01      4.181e+01      1.527e-02   
+    step   20: tries  1 lam 2.99e-05 rho +1.261 pred 3.068e-01 actual 3.868e-01 |q| 6.857e+01 max|dx| 4.960e-02 S 0 ACCEPT
+      21             34          9.730e+00      3.868e-01      6.857e+01      1.570e-02   
+    step   21: tries  1 lam 9.95e-06 rho +0.470 pred 4.059e-01 actual 1.907e-01 |q| 8.675e+01 max|dx| 4.937e-02 S 0 ACCEPT
+      22             35          9.539e+00      1.907e-01      8.675e+01      3.373e-02   
+    step   22: tries  2 lam 1.99e-05 rho +0.237 pred 5.980e-01 actual 1.418e-01 |q| 7.695e+01 max|dx| 4.660e-02 S 0 ACCEPT
+      23             37          9.398e+00      1.418e-01      7.695e+01      2.016e-02   
+    step   23: tries  4 lam 1.46e-03 rho +0.810 pred 3.614e-01 actual 2.926e-01 |q| 1.278e+01 max|dx| 1.346e-02 S 1 ACCEPT
+      24             41          9.105e+00      2.926e-01      1.278e+01      5.734e-03   
+    step   24: tries  1 lam 1.11e-03 rho +1.019 pred 1.220e-01 actual 1.243e-01 |q| 9.339e+00 max|dx| 9.215e-03 S 0 ACCEPT
+      25             42          8.981e+00      1.243e-01      9.339e+00      6.329e-03   
+    step   25: tries  1 lam 3.71e-04 rho +0.967 pred 1.439e-01 actual 1.391e-01 |q| 1.643e+01 max|dx| 1.460e-02 S 0 ACCEPT
+      26             43          8.842e+00      1.391e-01      1.643e+01      1.228e-02   
+    step   26: tries  1 lam 1.24e-04 rho +1.025 pred 1.010e-01 actual 1.036e-01 |q| 1.926e+01 max|dx| 1.747e-02 S 1 ACCEPT
+      27             44          8.738e+00      1.036e-01      1.926e+01      1.020e-02   
+    step   27: tries  1 lam 4.12e-05 rho +0.960 pred 7.173e-02 actual 6.890e-02 |q| 2.342e+01 max|dx| 1.371e-02 S 1 ACCEPT
+      28             45          8.669e+00      6.890e-02      2.342e+01      5.022e-03   
+    step   28: tries  1 lam 1.37e-05 rho +0.901 pred 4.093e-02 actual 3.689e-02 |q| 2.698e+01 max|dx| 2.181e-02 S 1 ACCEPT
+      29             46          8.632e+00      3.689e-02      2.698e+01      5.669e-03   
+    step   29: tries  1 lam 6.64e-06 rho +0.771 pred 3.762e-02 actual 2.901e-02 |q| 3.151e+01 max|dx| 2.873e-02 S 1 ACCEPT
+      30             47          8.603e+00      2.901e-02      3.151e+01      5.258e-03   
+    step   30: tries  1 lam 5.26e-05 rho +1.186 pred 2.642e-02 actual 3.134e-02 |q| 9.736e+00 max|dx| 5.549e-03 S 1 ACCEPT
+      31             48          8.572e+00      3.134e-02      9.736e+00      3.872e-03   
+    step   31: tries  2 lam 3.72e-06 rho +0.227 pred 1.854e-02 actual 4.217e-03 |q| 2.908e+01 max|dx| 1.618e-02 S 0 ACCEPT
+      32             50          8.568e+00      4.217e-03      2.908e+01      3.681e-03   
+    step   32: tries  1 lam 4.32e-06 rho +1.024 pred 2.204e-02 actual 2.257e-02 |q| 1.966e+01 max|dx| 1.433e-02 S 1 ACCEPT
+      33             51          8.545e+00      2.257e-02      1.966e+01      4.618e-03   
+    step   33: tries  4 lam 9.22e-05 rho +0.409 pred 2.147e-02 actual 8.775e-03 |q| 1.128e+01 max|dx| 9.851e-03 S 1 ACCEPT
+      34             55          8.536e+00      8.775e-03      1.128e+01      3.915e-03   
+    step   34: tries  2 lam 1.86e-04 rho +0.480 pred 2.589e-02 actual 1.243e-02 |q| 8.923e+00 max|dx| 5.616e-03 S 0 ACCEPT
+      35             57          8.524e+00      1.243e-02      8.923e+00      3.659e-03   
+    step   35: tries  1 lam 2.01e-03 rho +1.141 pred 6.466e-03 actual 7.380e-03 |q| 1.359e+00 max|dx| 1.381e-03 S 1 ACCEPT
+      36             58          8.517e+00      7.380e-03      1.359e+00      3.431e-03   
+    step   36: tries  1 lam 6.18e-05 rho +0.477 pred 1.918e-02 actual 9.143e-03 |q| 1.011e+01 max|dx| 8.516e-03 S 0 ACCEPT
+      37             59          8.507e+00      9.143e-03      1.011e+01      3.766e-03   
+    step   37: tries  1 lam 6.19e-05 rho +1.393 pred 1.416e-02 actual 1.971e-02 |q| 7.987e+00 max|dx| 6.857e-03 S 1 ACCEPT
+      38             60          8.488e+00      1.971e-02      7.987e+00      3.199e-03   
+    step   38: tries  1 lam 4.95e-03 rho +0.722 pred 9.159e-03 actual 6.610e-03 |q| 1.451e+00 max|dx| 1.323e-03 S 1 ACCEPT
+      39             61          8.481e+00      6.610e-03      1.451e+00      3.164e-03   
+    step   39: tries  1 lam 1.88e-05 rho +0.823 pred 1.409e-02 actual 1.160e-02 |q| 1.432e+01 max|dx| 1.208e-02 S 0 ACCEPT
+      40             62          8.469e+00      1.160e-02      1.432e+01      4.173e-03   
+    step   40: tries  3 lam 1.10e-04 rho +0.562 pred 1.992e-02 actual 1.120e-02 |q| 8.529e+00 max|dx| 8.665e-03 S 0 ACCEPT
+      41             65          8.458e+00      1.120e-02      8.529e+00      2.673e-03   
+    step   41: tries  1 lam 1.10e-04 rho +0.440 pred 2.579e-02 actual 1.134e-02 |q| 1.049e+01 max|dx| 6.693e-03 S 0 ACCEPT
+      42             66          8.447e+00      1.134e-02      1.049e+01      4.215e-03   
+    step   42: tries  1 lam 1.10e-04 rho +0.246 pred 3.297e-02 actual 8.107e-03 |q| 1.136e+01 max|dx| 1.149e-02 S 0 ACCEPT
+      43             67          8.439e+00      8.107e-03      1.136e+01      3.527e-03   
+    step   43: tries  1 lam 1.24e-04 rho +1.237 pred 1.572e-02 actual 1.943e-02 |q| 5.528e+00 max|dx| 5.324e-03 S 1 ACCEPT
+      44             68          8.419e+00      1.943e-02      5.528e+00      3.913e-03   
+    step   44: tries  1 lam 4.14e-05 rho +0.515 pred 1.785e-02 actual 9.203e-03 |q| 1.225e+01 max|dx| 7.593e-03 S 0 ACCEPT
+      45             69          8.410e+00      9.203e-03      1.225e+01      5.867e-03   
+    step   45: tries  1 lam 4.14e-05 rho +1.428 pred 1.454e-02 actual 2.075e-02 |q| 5.548e+00 max|dx| 5.572e-03 S 1 ACCEPT
+      46             70          8.389e+00      2.075e-02      5.548e+00      5.271e-03   
+    step   46: tries  3 lam 1.11e-04 rho +0.496 pred 1.937e-02 actual 9.596e-03 |q| 8.675e+00 max|dx| 1.078e-02 S 0 ACCEPT
+      47             73          8.380e+00      9.596e-03      8.675e+00      3.949e-03   
+    step   47: tries  1 lam 5.65e-03 rho +1.048 pred 6.422e-03 actual 6.732e-03 |q| 9.817e-01 max|dx| 1.473e-03 S 1 ACCEPT
+      48             74          8.373e+00      6.732e-03      9.817e-01      2.408e-03   
+    step   48: tries  1 lam 3.68e-05 rho +1.277 pred 2.091e-02 actual 2.669e-02 |q| 8.541e+00 max|dx| 1.016e-02 S 1 ACCEPT
+      49             75          8.346e+00      2.669e-02      8.541e+00      1.211e-02   
+    step   49: tries  1 lam 1.23e-05 rho +2.037 pred 2.446e-03 actual 4.983e-03 |q| 2.980e+00 max|dx| 2.656e-03 S 1 ACCEPT
+      50             76          8.341e+00      4.983e-03      2.980e+00      1.356e-02   
+    step   50: tries  1 lam 4.09e-06 rho +1.084 pred 1.799e-02 actual 1.950e-02 |q| 2.068e+01 max|dx| 1.180e-02 S 1 ACCEPT
+      51             77          8.322e+00      1.950e-02      2.068e+01      7.809e-03   
+    step   51: tries  1 lam 9.28e-06 rho +1.434 pred 1.721e-02 actual 2.468e-02 |q| 9.598e+00 max|dx| 8.114e-03 S 1 ACCEPT
+      52             78          8.297e+00      2.468e-02      9.598e+00      8.019e-03   
+    step   52: tries  5 lam 4.66e-04 rho +0.894 pred 3.191e-02 actual 2.853e-02 |q| 6.497e+00 max|dx| 1.062e-02 S 0 ACCEPT
+      53             83          8.269e+00      2.853e-02      6.497e+00      4.492e-03   
+    step   53: tries  1 lam 2.38e-04 rho +1.688 pred 1.554e-02 actual 2.623e-02 |q| 4.635e+00 max|dx| 7.459e-03 S 0 ACCEPT
+      54             84          8.242e+00      2.623e-02      4.635e+00      8.744e-03   
+    step   54: tries  1 lam 7.92e-05 rho +1.270 pred 2.270e-02 actual 2.884e-02 |q| 7.754e+00 max|dx| 6.740e-03 S 0 ACCEPT
+      55             85          8.214e+00      2.884e-02      7.754e+00      6.970e-03   
+    step   55: tries  2 lam 5.28e-05 rho +2.338 pred 1.321e-02 actual 3.088e-02 |q| 8.671e+00 max|dx| 9.817e-03 S 1 ACCEPT
+      56             87          8.183e+00      3.088e-02      8.671e+00      7.724e-03   
+    step   56: tries  1 lam 1.98e-03 rho +0.727 pred 2.113e-02 actual 1.537e-02 |q| 2.332e+00 max|dx| 1.176e-03 S 1 ACCEPT
+      57             88          8.167e+00      1.537e-02      2.332e+00      1.364e-02   
+    step   57: tries  1 lam 1.59e-05 rho +1.471 pred 1.759e-02 actual 2.587e-02 |q| 1.415e+01 max|dx| 7.527e-03 S 1 ACCEPT
+      58             89          8.142e+00      2.587e-02      1.415e+01      1.520e-02   
+    step   58: tries  3 lam 4.25e-05 rho +0.195 pred 7.930e-02 actual 1.550e-02 |q| 1.966e+01 max|dx| 1.635e-02 S 0 ACCEPT
+      59             92          8.126e+00      1.550e-02      1.966e+01      1.913e-02   
+    step   59: tries  3 lam 4.17e-04 rho +0.534 pred 1.278e-01 actual 6.821e-02 |q| 1.397e+01 max|dx| 1.454e-02 S 0 ACCEPT
+      60             95          8.058e+00      6.821e-02      1.397e+01      6.453e-03   
+    step   60: tries  1 lam 4.17e-04 rho +0.910 pred 4.492e-02 actual 4.088e-02 |q| 7.193e+00 max|dx| 8.852e-03 S 0 ACCEPT
+      61             96          8.017e+00      4.088e-02      7.193e+00      1.083e-02   
+    step   61: tries  1 lam 1.87e-04 rho +1.076 pred 3.985e-02 actual 4.289e-02 |q| 9.008e+00 max|dx| 8.423e-03 S 0 ACCEPT
+      62             97          7.974e+00      4.289e-02      9.008e+00      8.058e-03   
+    step   62: tries  1 lam 6.23e-05 rho +0.575 pred 5.094e-02 actual 2.931e-02 |q| 1.629e+01 max|dx| 1.011e-02 S 0 ACCEPT
+      63             98          7.945e+00      2.931e-02      1.629e+01      1.349e-02   
+    step   63: tries  1 lam 6.21e-05 rho +0.045 pred 1.080e-01 actual 4.816e-03 |q| 2.150e+01 max|dx| 2.394e-02 S 0 ACCEPT
+      64             99          7.940e+00      4.816e-03      2.150e+01      8.951e-03   
+    step   64: tries  1 lam 1.09e-04 rho +0.098 pred 2.227e-01 actual 2.188e-02 |q| 2.656e+01 max|dx| 2.008e-02 S 0 ACCEPT
+      65             100         7.918e+00      2.188e-02      2.656e+01      1.853e-02   
+    step   65: tries  1 lam 1.66e-04 rho +2.107 pred 3.698e-02 actual 7.793e-02 |q| 6.580e+00 max|dx| 3.572e-03 S 1 ACCEPT
+      66             101         7.840e+00      7.793e-02      6.580e+00      1.305e-02   
+    step   66: tries  2 lam 1.10e-04 rho +0.049 pred 1.320e-01 actual 6.449e-03 |q| 2.083e+01 max|dx| 2.131e-02 S 0 ACCEPT
+      67             103         7.834e+00      6.449e-03      2.083e+01      8.544e-03   
+    step   67: tries  1 lam 1.91e-04 rho +0.998 pred 8.122e-02 actual 8.109e-02 |q| 1.141e+01 max|dx| 9.345e-03 S 1 ACCEPT
+      68             104         7.753e+00      8.109e-02      1.141e+01      1.115e-02   
+    step   68: tries  1 lam 1.16e-04 rho +1.444 pred 3.397e-02 actual 4.906e-02 |q| 8.660e+00 max|dx| 8.224e-03 S 1 ACCEPT
+      69             105         7.704e+00      4.906e-02      8.660e+00      1.061e-02   
+    step   69: tries  1 lam 2.13e-05 rho +1.353 pred 3.781e-02 actual 5.115e-02 |q| 1.501e+01 max|dx| 1.291e-02 S 0 ACCEPT
+      70             106         7.652e+00      5.115e-02      1.501e+01      1.050e-02   
+    step   70: tries  1 lam 7.09e-06 rho +0.817 pred 4.073e-02 actual 3.327e-02 |q| 2.503e+01 max|dx| 1.248e-02 S 0 ACCEPT
+      71             107         7.619e+00      3.327e-02      2.503e+01      9.579e-03   
+    step   71: tries  3 lam 4.23e-05 rho +0.333 pred 9.865e-02 actual 3.287e-02 |q| 3.084e+01 max|dx| 1.422e-02 S 0 ACCEPT
+      72             110         7.586e+00      3.287e-02      3.084e+01      1.092e-02   
+    step   72: tries  2 lam 8.77e-05 rho +0.371 pred 1.163e-01 actual 4.309e-02 |q| 2.416e+01 max|dx| 1.019e-02 S 0 ACCEPT
+      73             112         7.543e+00      4.309e-02      2.416e+01      9.039e-03   
+    step   73: tries  1 lam 8.92e-05 rho +1.155 pred 5.402e-02 actual 6.239e-02 |q| 8.922e+00 max|dx| 6.420e-03 S 1 ACCEPT
+      74             113         7.481e+00      6.239e-02      8.922e+00      9.589e-03   
+    step   74: tries  1 lam 2.97e-05 rho +1.303 pred 3.462e-02 actual 4.512e-02 |q| 1.288e+01 max|dx| 7.315e-03 S 1 ACCEPT
+      75             114         7.436e+00      4.512e-02      1.288e+01      1.352e-02   
+    step   75: tries  1 lam 9.91e-06 rho +1.389 pred 2.720e-02 actual 3.777e-02 |q| 1.264e+01 max|dx| 8.714e-03 S 1 ACCEPT
+      76             115         7.398e+00      3.777e-02      1.264e+01      1.148e-02   
+    step   76: tries  1 lam 3.30e-06 rho +1.181 pred 3.089e-02 actual 3.650e-02 |q| 1.886e+01 max|dx| 1.525e-02 S 1 ACCEPT
+      77             116         7.361e+00      3.650e-02      1.886e+01      8.844e-03   
+    step   77: tries  1 lam 5.44e-05 rho +1.266 pred 3.158e-02 actual 3.997e-02 |q| 9.680e+00 max|dx| 1.139e-02 S 1 ACCEPT
+      78             117         7.321e+00      3.997e-02      9.680e+00      7.663e-03   
+    step   78: tries  1 lam 1.83e-04 rho +0.987 pred 3.583e-02 actual 3.538e-02 |q| 9.007e+00 max|dx| 1.153e-02 S 1 ACCEPT
+      79             118         7.286e+00      3.538e-02      9.007e+00      1.230e-02   
+    step   79: tries  1 lam 1.45e-05 rho +1.031 pred 3.776e-02 actual 3.892e-02 |q| 1.580e+01 max|dx| 8.790e-03 S 1 ACCEPT
+      80             119         7.247e+00      3.892e-02      1.580e+01      5.354e-03   
+    step   80: tries  4 lam 2.61e-06 rho +0.077 pred 3.488e-02 actual 2.685e-03 |q| 3.412e+01 max|dx| 1.899e-02 S 0 ACCEPT
+      81             123         7.244e+00      2.685e-03      3.412e+01      5.930e-03   
+    step   81: tries  1 lam 4.19e-06 rho +0.916 pred 4.105e-02 actual 3.759e-02 |q| 2.456e+01 max|dx| 1.181e-02 S 1 ACCEPT
+      82             124         7.207e+00      3.759e-02      2.456e+01      4.045e-03   
+    step   82: tries  1 lam 3.54e-06 rho +0.634 pred 2.625e-02 actual 1.663e-02 |q| 2.509e+01 max|dx| 1.161e-02 S 1 ACCEPT
+      83             125         7.190e+00      1.663e-02      2.509e+01      3.823e-03   
+    step   83: tries  1 lam 1.75e-06 rho +0.881 pred 2.058e-02 actual 1.812e-02 |q| 2.288e+01 max|dx| 1.594e-02 S 1 ACCEPT
+      84             126         7.172e+00      1.812e-02      2.288e+01      3.170e-03   
+    step   84: tries  1 lam 5.93e-06 rho +1.122 pred 1.550e-02 actual 1.739e-02 |q| 1.472e+01 max|dx| 7.461e-03 S 1 ACCEPT
+      85             127         7.155e+00      1.739e-02      1.472e+01      4.100e-03   
+    step   85: tries  4 lam 2.09e-05 rho +0.571 pred 1.501e-02 actual 8.571e-03 |q| 1.469e+01 max|dx| 7.404e-03 S 0 ACCEPT
+      86             131         7.146e+00      8.571e-03      1.469e+01      3.550e-03   
+    step   86: tries  2 lam 4.16e-05 rho +0.301 pred 2.373e-02 actual 7.141e-03 |q| 1.422e+01 max|dx| 6.152e-03 S 0 ACCEPT
+      87             133         7.139e+00      7.141e-03      1.422e+01      3.642e-03   
+    step   87: tries  1 lam 4.42e-05 rho +1.098 pred 1.482e-02 actual 1.628e-02 |q| 6.734e+00 max|dx| 3.438e-03 S 1 ACCEPT
+      88             134         7.123e+00      1.628e-02      6.734e+00      2.488e-03   
+    step   88: tries  1 lam 1.47e-05 rho +1.265 pred 9.820e-03 actual 1.242e-02 |q| 1.085e+01 max|dx| 6.250e-03 S 1 ACCEPT
+      89             135         7.110e+00      1.242e-02      1.085e+01      2.639e-03   
+    step   89: tries  1 lam 4.91e-06 rho +0.582 pred 1.137e-02 actual 6.616e-03 |q| 1.417e+01 max|dx| 5.637e-03 S 0 ACCEPT
+      90             136         7.104e+00      6.616e-03      1.417e+01      3.587e-03   
+    step   90: tries  3 lam 3.91e-05 rho +0.092 pred 2.615e-02 actual 2.396e-03 |q| 1.698e+01 max|dx| 6.697e-03 S 0 ACCEPT
+      91             139         7.101e+00      2.396e-03      1.698e+01      3.206e-03   
+    step   91: tries  1 lam 6.04e-05 rho +1.154 pred 1.442e-02 actual 1.664e-02 |q| 6.093e+00 max|dx| 4.258e-03 S 1 ACCEPT
+      92             140         7.085e+00      1.664e-02      6.093e+00      3.338e-03   
+    step   92: tries  1 lam 2.01e-05 rho +1.043 pred 1.054e-02 actual 1.100e-02 |q| 9.343e+00 max|dx| 4.511e-03 S 1 ACCEPT
+      93             141         7.074e+00      1.100e-02      9.343e+00      3.931e-03   
+    step   93: tries  1 lam 6.72e-06 rho +0.575 pred 9.390e-03 actual 5.403e-03 |q| 1.661e+01 max|dx| 9.804e-03 S 0 ACCEPT
+      94             142         7.068e+00      5.403e-03      1.661e+01      4.036e-03   
+    step   94: tries  3 lam 5.35e-05 rho +0.302 pred 1.878e-02 actual 5.677e-03 |q| 1.233e+01 max|dx| 7.560e-03 S 0 ACCEPT
+      95             145         7.063e+00      5.677e-03      1.233e+01      2.766e-03   
+    step   95: tries  1 lam 5.69e-05 rho +1.113 pred 1.101e-02 actual 1.226e-02 |q| 6.193e+00 max|dx| 3.059e-03 S 1 ACCEPT
+      96             146         7.050e+00      1.226e-02      6.193e+00      2.080e-03   
+    step   96: tries  1 lam 1.90e-05 rho +1.209 pred 7.567e-03 actual 9.151e-03 |q| 9.185e+00 max|dx| 6.640e-03 S 1 ACCEPT
+      97             147         7.041e+00      9.151e-03      9.185e+00      1.752e-03   
+    step   97: tries  1 lam 6.32e-06 rho +0.580 pred 7.972e-03 actual 4.625e-03 |q| 1.186e+01 max|dx| 8.046e-03 S 0 ACCEPT
+      98             148         7.036e+00      4.625e-03      1.186e+01      3.072e-03   
+    step   98: tries  4 lam 4.03e-04 rho +0.775 pred 9.879e-03 actual 7.653e-03 |q| 4.089e+00 max|dx| 2.350e-03 S 0 ACCEPT
+      99             152         7.029e+00      7.653e-03      4.089e+00      1.127e-03   
+    step   99: tries  1 lam 3.36e-04 rho +1.219 pred 3.690e-03 actual 4.497e-03 |q| 2.395e+00 max|dx| 1.850e-03 S 0 ACCEPT
+      100            153         7.024e+00      4.497e-03      2.395e+00      1.343e-03   
+    step  100: tries  1 lam 1.12e-04 rho +1.373 pred 4.349e-03 actual 5.970e-03 |q| 4.102e+00 max|dx| 2.080e-03 S 0 ACCEPT
+      101            154         7.018e+00      5.970e-03      4.102e+00      1.654e-03   
+    step  101: tries  1 lam 3.73e-05 rho +1.389 pred 5.419e-03 actual 7.529e-03 |q| 6.716e+00 max|dx| 4.592e-03 S 0 ACCEPT
+      102            155         7.011e+00      7.529e-03      6.716e+00      2.185e-03   
+    step  102: tries  1 lam 1.24e-05 rho +1.083 pred 6.357e-03 actual 6.883e-03 |q| 9.974e+00 max|dx| 6.459e-03 S 0 ACCEPT
+      103            156         7.004e+00      6.883e-03      9.974e+00      3.064e-03   
+    step  103: tries  3 lam 3.32e-05 rho +0.194 pred 9.859e-03 actual 1.913e-03 |q| 9.417e+00 max|dx| 5.342e-03 S 0 ACCEPT
+      104            159         7.002e+00      1.913e-03      9.417e+00      2.143e-03   
+    step  104: tries  2 lam 8.15e-05 rho +0.067 pred 2.286e-02 actual 1.528e-03 |q| 1.179e+01 max|dx| 8.174e-03 S 0 ACCEPT
+      105            161         7.001e+00      1.528e-03      1.179e+01      2.109e-03   
+    step  105: tries  1 lam 1.35e-04 rho +1.211 pred 1.120e-02 actual 1.356e-02 |q| 4.546e+00 max|dx| 3.128e-03 S 1 ACCEPT
+      106            162         6.987e+00      1.356e-02      4.546e+00      3.221e-03   
+    step  106: tries  1 lam 4.48e-05 rho +1.105 pred 6.901e-03 actual 7.628e-03 |q| 5.790e+00 max|dx| 3.885e-03 S 1 ACCEPT
+      107            163         6.979e+00      7.628e-03      5.790e+00      3.592e-03   
+    step  107: tries  1 lam 1.49e-05 rho +0.147 pred 5.827e-03 actual 8.584e-04 |q| 9.890e+00 max|dx| 6.554e-03 S 0 ACCEPT
+      108            164         6.978e+00      8.584e-04      9.890e+00      1.897e-03   
+    step  108: tries  3 lam 1.62e-04 rho +0.309 pred 1.455e-02 actual 4.499e-03 |q| 7.442e+00 max|dx| 6.047e-03 S 0 ACCEPT
+      109            167         6.974e+00      4.499e-03      7.442e+00      2.441e-03   
+    step  109: tries  1 lam 1.71e-04 rho +1.216 pred 4.738e-03 actual 5.759e-03 |q| 2.936e+00 max|dx| 1.861e-03 S 1 ACCEPT
+      110            168         6.968e+00      5.759e-03      2.936e+00      1.097e-03   
+    step  110: tries  1 lam 5.68e-05 rho +0.343 pred 5.199e-03 actual 1.784e-03 |q| 6.147e+00 max|dx| 3.450e-03 S 0 ACCEPT
+      111            169         6.966e+00      1.784e-03      6.147e+00      1.460e-03   
+    step  111: tries  1 lam 5.86e-05 rho +1.167 pred 3.790e-03 actual 4.423e-03 |q| 4.179e+00 max|dx| 2.654e-03 S 1 ACCEPT
+      112            170         6.962e+00      4.423e-03      4.179e+00      1.457e-03   
+    step  112: tries  3 lam 1.56e-04 rho +0.435 pred 5.984e-03 actual 2.604e-03 |q| 4.540e+00 max|dx| 4.229e-03 S 0 ACCEPT
+      113            173         6.959e+00      2.604e-03      4.540e+00      1.453e-03   
+    step  113: tries  1 lam 1.57e-04 rho +1.215 pred 2.872e-03 actual 3.489e-03 |q| 2.591e+00 max|dx| 2.644e-03 S 1 ACCEPT
+      114            174         6.956e+00      3.489e-03      2.591e+00      7.869e-04   
+`gtol` condition satisfied. (gtol=1.00e-03)
+         Current function value: 6.956e+00
+         Max scaled gradient: 7.869e-04
+         Total delta_x: 1.294e+00
+         Iterations: 114
+         Function evaluations: 174
+         Jacobian evaluations: 114
+    1       114   7.869e-04  1.00e-03  2.584e-01  7.94e-03  1.00e+01  0.00e+00
+[outer 1] 114 inner its, opt 7.87e-04 (gtolk 1.0e-03, met), violation 2.58e-01 (ctolk 7.9e-03), 621 s
+   coil length                    rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 2.58e-01
+   coil curvature                 rows   2404 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 7.62e-05
+   coil-coil distance rows        rows   3409 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 2.19e-02
+   plasma-coil distance rows      rows   7146 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 1.61e-02
+   coil current band              rows      4 mu 1.0e+01/1.0e+01/1.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.7573e-02  L 1.0273  kappa 1.0007  dcc 0.8680  dpc 1.1040  linked 0  {'I_over_avg': [1.1282, 1.014, 0.929, 0.9288]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          1.043e+01                                    4.579e-01   
+    step    0: tries  1 lam 1.40e-04 rho +0.977 pred 3.056e+00 actual 2.984e+00 |q| 1.646e+01 max|dx| 1.522e-02 S 0 ACCEPT
+       1              2          7.441e+00      2.984e+00      1.646e+01      1.646e-02   
+    step    1: tries  1 lam 4.66e-05 rho +0.123 pred 8.414e-02 actual 1.034e-02 |q| 2.533e+01 max|dx| 2.285e-02 S 0 ACCEPT
+       2              3          7.430e+00      1.034e-02      2.533e+01      3.901e-02   
+    step    2: tries  1 lam 6.65e-05 rho +0.165 pred 7.344e-02 actual 1.212e-02 |q| 1.202e+01 max|dx| 1.137e-02 S 1 ACCEPT
+       3              4          7.418e+00      1.212e-02      1.202e+01      2.786e-02   
+    step    3: tries  1 lam 8.65e-05 rho +0.280 pred 7.125e-02 actual 1.992e-02 |q| 1.454e+01 max|dx| 1.305e-02 S 0 ACCEPT
+       4              5          7.398e+00      1.992e-02      1.454e+01      1.844e-02   
+    step    4: tries  1 lam 9.39e-05 rho +0.849 pred 3.517e-02 actual 2.987e-02 |q| 9.050e+00 max|dx| 1.038e-02 S 1 ACCEPT
+       5              6          7.369e+00      2.987e-02      9.050e+00      5.450e-03   
+    step    5: tries  1 lam 6.19e-05 rho +0.971 pred 7.554e-03 actual 7.338e-03 |q| 6.967e+00 max|dx| 7.323e-03 S 1 ACCEPT
+       6              7          7.361e+00      7.338e-03      6.967e+00      3.084e-03   
+    step    6: tries  1 lam 1.54e-03 rho +1.069 pred 2.111e-03 actual 2.256e-03 |q| 9.225e-01 max|dx| 9.118e-04 S 1 ACCEPT
+       7              8          7.359e+00      2.256e-03      9.225e-01      9.992e-04   
+    step    7: tries  1 lam 6.88e-06 rho +0.526 pred 8.323e-03 actual 4.376e-03 |q| 1.944e+01 max|dx| 9.686e-03 S 0 ACCEPT
+       8              9          7.355e+00      4.376e-03      1.944e+01      5.056e-03   
+    step    8: tries  1 lam 4.90e-04 rho +1.006 pred 4.779e-03 actual 4.810e-03 |q| 1.716e+00 max|dx| 1.993e-03 S 1 ACCEPT
+       9             10          7.350e+00      4.810e-03      1.716e+00      1.882e-03   
+    step    9: tries  3 lam 1.83e-05 rho +0.375 pred 7.879e-03 actual 2.954e-03 |q| 1.150e+01 max|dx| 1.032e-02 S 1 ACCEPT
+      10             13          7.347e+00      2.954e-03      1.150e+01      8.840e-03   
+    step   10: tries  1 lam 1.86e-05 rho +0.506 pred 7.191e-03 actual 3.641e-03 |q| 9.677e+00 max|dx| 6.550e-03 S 1 ACCEPT
+      11             14          7.343e+00      3.641e-03      9.677e+00      2.372e-03   
+    step   11: tries  2 lam 3.73e-05 rho +0.122 pred 1.251e-02 actual 1.523e-03 |q| 1.188e+01 max|dx| 1.131e-02 S 0 ACCEPT
+      12             16          7.342e+00      1.523e-03      1.188e+01      2.502e-02   
+    step   12: tries  1 lam 5.34e-05 rho +0.338 pred 1.981e-02 actual 6.702e-03 |q| 5.926e+00 max|dx| 4.809e-03 S 1 ACCEPT
+      13             17          7.335e+00      6.702e-03      5.926e+00      6.595e-03   
+    step   13: tries  1 lam 5.52e-05 rho +0.504 pred 1.100e-02 actual 5.544e-03 |q| 9.160e+00 max|dx| 8.208e-03 S 0 ACCEPT
+      14             18          7.329e+00      5.544e-03      9.160e+00      1.506e-02   
+    step   14: tries  1 lam 5.52e-05 rho +0.327 pred 1.262e-02 actual 4.127e-03 |q| 8.379e+00 max|dx| 8.119e-03 S 0 ACCEPT
+      15             19          7.325e+00      4.127e-03      8.379e+00      8.117e-03   
+    step   15: tries  2 lam 1.15e-04 rho +0.274 pred 1.336e-02 actual 3.659e-03 |q| 6.944e+00 max|dx| 5.618e-03 S 1 ACCEPT
+      16             21          7.322e+00      3.659e-03      6.944e+00      6.571e-03   
+    step   16: tries  1 lam 1.26e-04 rho +0.511 pred 1.170e-02 actual 5.981e-03 |q| 7.330e+00 max|dx| 6.022e-03 S 0 ACCEPT
+      17             22          7.316e+00      5.981e-03      7.330e+00      1.058e-02   
+    step   17: tries  1 lam 1.26e-04 rho +1.089 pred 6.421e-03 actual 6.992e-03 |q| 3.877e+00 max|dx| 5.393e-03 S 1 ACCEPT
+      18             23          7.309e+00      6.992e-03      3.877e+00      1.638e-03   
+    step   18: tries  1 lam 4.19e-05 rho +1.235 pred 5.097e-03 actual 6.294e-03 |q| 7.007e+00 max|dx| 1.172e-02 S 1 ACCEPT
+      19             24          7.302e+00      6.294e-03      7.007e+00      3.795e-03   
+    step   19: tries  1 lam 1.40e-05 rho +0.046 pred 1.074e-02 actual 4.981e-04 |q| 1.886e+01 max|dx| 3.392e-02 S 1 ACCEPT
+      20             25          7.302e+00      4.981e-04      1.886e+01      1.240e-02   
+    step   20: tries  1 lam 2.44e-05 rho +0.026 pred 2.475e-02 actual 6.543e-04 |q| 1.327e+01 max|dx| 1.617e-02 S 0 ACCEPT
+      21             26          7.301e+00      6.543e-04      1.327e+01      3.587e-02   
+    step   21: tries  1 lam 4.51e-05 rho +0.302 pred 3.578e-02 actual 1.079e-02 |q| 8.914e+00 max|dx| 1.099e-02 S 1 ACCEPT
+      22             27          7.290e+00      1.079e-02      8.914e+00      7.992e-03   
+    step   22: tries  1 lam 4.79e-05 rho +0.745 pred 1.406e-02 actual 1.047e-02 |q| 7.006e+00 max|dx| 7.365e-03 S 0 ACCEPT
+      23             28          7.280e+00      1.047e-02      7.006e+00      9.438e-03   
+    step   23: tries  1 lam 4.23e-05 rho +0.019 pred 1.147e-02 actual 2.139e-04 |q| 8.318e+00 max|dx| 6.903e-03 S 0 ACCEPT
+      24             29          7.280e+00      2.139e-04      8.318e+00      4.922e-03   
+    step   24: tries  1 lam 8.35e-05 rho +0.326 pred 1.064e-02 actual 3.469e-03 |q| 6.358e+00 max|dx| 4.944e-03 S 1 ACCEPT
+      25             30          7.276e+00      3.469e-03      6.358e+00      5.943e-03   
+    step   25: tries  1 lam 8.34e-05 rho +0.506 pred 8.350e-03 actual 4.222e-03 |q| 6.278e+00 max|dx| 6.347e-03 S 0 ACCEPT
+      26             31          7.272e+00      4.222e-03      6.278e+00      7.543e-03   
+    step   26: tries  1 lam 8.34e-05 rho +0.538 pred 4.272e-03 actual 2.299e-03 |q| 3.987e+00 max|dx| 5.645e-03 S 1 ACCEPT
+      27             32          7.270e+00      2.299e-03      3.987e+00      1.834e-03   
+    step   27: tries  1 lam 8.33e-05 rho +0.570 pred 3.193e-03 actual 1.820e-03 |q| 3.722e+00 max|dx| 4.865e-03 S 1 ACCEPT
+      28             33          7.268e+00      1.820e-03      3.722e+00      1.677e-03   
+    step   28: tries  1 lam 8.31e-05 rho +0.874 pred 2.333e-03 actual 2.040e-03 |q| 2.912e+00 max|dx| 4.332e-03 S 1 ACCEPT
+      29             34          7.266e+00      2.040e-03      2.912e+00      1.359e-03   
+    step   29: tries  1 lam 4.83e-05 rho +1.327 pred 1.627e-03 actual 2.159e-03 |q| 3.682e+00 max|dx| 6.673e-03 S 1 ACCEPT
+      30             35          7.264e+00      2.159e-03      3.682e+00      6.027e-04   
+    step   30: tries  3 lam 1.29e-04 rho +0.303 pred 1.930e-03 actual 5.841e-04 |q| 2.857e+00 max|dx| 3.915e-03 S 0 ACCEPT
+      31             38          7.263e+00      5.841e-04      2.857e+00      1.496e-03   
+    step   31: tries  1 lam 1.37e-04 rho +1.095 pred 1.833e-03 actual 2.006e-03 |q| 2.523e+00 max|dx| 4.324e-03 S 1 ACCEPT
+      32             39          7.261e+00      2.006e-03      2.523e+00      1.882e-03   
+    step   32: tries  1 lam 4.55e-05 rho +0.332 pred 2.523e-03 actual 8.384e-04 |q| 4.546e+00 max|dx| 7.514e-03 S 0 ACCEPT
+      33             40          7.260e+00      8.384e-04      4.546e+00      1.483e-03   
+    step   33: tries  1 lam 4.72e-05 rho +0.884 pred 2.638e-03 actual 2.333e-03 |q| 5.106e+00 max|dx| 8.832e-03 S 1 ACCEPT
+      34             41          7.258e+00      2.333e-03      5.106e+00      3.526e-03   
+    step   34: tries  3 lam 2.06e-04 rho +0.351 pred 3.599e-03 actual 1.262e-03 |q| 2.916e+00 max|dx| 2.432e-03 S 0 ACCEPT
+      35             44          7.257e+00      1.262e-03      2.916e+00      2.338e-03   
+    step   35: tries  1 lam 2.12e-04 rho +0.453 pred 3.108e-03 actual 1.409e-03 |q| 2.697e+00 max|dx| 2.769e-03 S 1 ACCEPT
+      36             45          7.255e+00      1.409e-03      2.697e+00      1.278e-03   
+    step   36: tries  1 lam 2.12e-04 rho +1.225 pred 1.068e-03 actual 1.308e-03 |q| 1.512e+00 max|dx| 2.515e-03 S 1 ACCEPT
+      37             46          7.254e+00      1.308e-03      1.512e+00      9.308e-04   
+    step   37: tries  1 lam 7.06e-05 rho +0.403 pred 2.333e-03 actual 9.399e-04 |q| 3.384e+00 max|dx| 5.546e-03 S 0 ACCEPT
+      38             47          7.253e+00      9.399e-04      3.384e+00      1.292e-03   
+    step   38: tries  1 lam 7.11e-05 rho +0.517 pred 1.893e-03 actual 9.794e-04 |q| 3.365e+00 max|dx| 5.411e-03 S 1 ACCEPT
+      39             48          7.252e+00      9.794e-04      3.365e+00      1.384e-03   
+    step   39: tries  2 lam 1.42e-04 rho +0.046 pred 2.615e-03 actual 1.201e-04 |q| 3.064e+00 max|dx| 3.012e-03 S 0 ACCEPT
+      40             50          7.252e+00      1.201e-04      3.064e+00      1.618e-03   
+    step   40: tries  1 lam 2.49e-04 rho +1.127 pred 1.708e-03 actual 1.924e-03 |q| 1.526e+00 max|dx| 1.696e-03 S 1 ACCEPT
+      41             51          7.250e+00      1.924e-03      1.526e+00      1.196e-03   
+    step   41: tries  1 lam 8.29e-05 rho +0.849 pred 1.930e-03 actual 1.639e-03 |q| 2.856e+00 max|dx| 4.392e-03 S 1 ACCEPT
+      42             52          7.248e+00      1.639e-03      2.856e+00      1.576e-03   
+    step   42: tries  1 lam 5.47e-05 rho +0.786 pred 1.114e-03 actual 8.754e-04 |q| 2.930e+00 max|dx| 5.115e-03 S 1 ACCEPT
+      43             53          7.248e+00      8.754e-04      2.930e+00      1.902e-03   
+    step   43: tries  1 lam 4.44e-05 rho +1.127 pred 9.974e-04 actual 1.124e-03 |q| 3.333e+00 max|dx| 6.126e-03 S 1 ACCEPT
+      44             54          7.246e+00      1.124e-03      3.333e+00      1.789e-03   
+    step   44: tries  3 lam 1.19e-04 rho +0.388 pred 1.824e-03 actual 7.084e-04 |q| 2.491e+00 max|dx| 3.142e-03 S 0 ACCEPT
+      45             57          7.246e+00      7.084e-04      2.491e+00      8.798e-04   
+    step   45: tries  1 lam 1.20e-04 rho +0.026 pred 1.612e-03 actual 4.129e-05 |q| 2.812e+00 max|dx| 2.823e-03 S 0 ACCEPT
+      46             58          7.246e+00      4.129e-05      2.812e+00      9.236e-04   
+    step   46: tries  1 lam 2.22e-04 rho +1.023 pred 1.293e-03 actual 1.323e-03 |q| 1.394e+00 max|dx| 1.713e-03 S 1 ACCEPT
+      47             59          7.244e+00      1.323e-03      1.394e+00      3.670e-04   
+    step   47: tries  1 lam 7.41e-05 rho +1.028 pred 8.358e-04 actual 8.595e-04 |q| 2.309e+00 max|dx| 4.350e-03 S 1 ACCEPT
+      48             60          7.243e+00      8.595e-04      2.309e+00      5.891e-04   
+    step   48: tries  1 lam 2.47e-05 rho +0.034 pred 1.240e-03 actual 4.212e-05 |q| 4.101e+00 max|dx| 6.952e-03 S 0 ACCEPT
+      49             61          7.243e+00      4.212e-05      4.101e+00      1.353e-03   
+    step   49: tries  3 lam 3.57e-04 rho +0.310 pred 3.489e-03 actual 1.082e-03 |q| 2.600e+00 max|dx| 1.500e-03 S 0 ACCEPT
+      50             64          7.242e+00      1.082e-03      2.600e+00      1.030e-03   
+    step   50: tries  1 lam 3.77e-04 rho +1.023 pred 8.790e-04 actual 8.990e-04 |q| 1.038e+00 max|dx| 1.065e-03 S 1 ACCEPT
+      51             65          7.241e+00      8.990e-04      1.038e+00      5.828e-04   
+    step   51: tries  1 lam 1.26e-04 rho +1.015 pred 7.855e-04 actual 7.970e-04 |q| 1.758e+00 max|dx| 2.694e-03 S 1 ACCEPT
+      52             66          7.241e+00      7.970e-04      1.758e+00      1.158e-03   
+    step   52: tries  1 lam 4.19e-05 rho +0.860 pred 9.446e-04 actual 8.120e-04 |q| 3.482e+00 max|dx| 6.180e-03 S 1 ACCEPT
+      53             67          7.240e+00      8.120e-04      3.482e+00      1.816e-03   
+    step   53: tries  2 lam 5.26e-05 rho +0.913 pred 7.236e-04 actual 6.606e-04 |q| 2.560e+00 max|dx| 4.644e-03 S 1 ACCEPT
+      54             69          7.239e+00      6.606e-04      2.560e+00      1.685e-03   
+    step   54: tries  1 lam 2.30e-05 rho +1.359 pred 7.806e-04 actual 1.061e-03 |q| 3.252e+00 max|dx| 5.807e-03 S 1 ACCEPT
+      55             70          7.238e+00      1.061e-03      3.252e+00      1.486e-03   
+    step   55: tries  4 lam 4.90e-04 rho +0.521 pred 1.168e-03 actual 6.084e-04 |q| 1.190e+00 max|dx| 8.153e-04 S 0 ACCEPT
+      56             74          7.238e+00      6.084e-04      1.190e+00      5.746e-04   
+    step   56: tries  1 lam 4.90e-04 rho +0.382 pred 5.945e-04 actual 2.271e-04 |q| 9.371e-01 max|dx| 8.365e-04 S 0 ACCEPT
+      57             75          7.237e+00      2.271e-04      9.371e-01      4.983e-04   
+    step   57: tries  1 lam 4.97e-04 rho +1.016 pred 2.815e-04 actual 2.861e-04 |q| 5.933e-01 max|dx| 7.152e-04 S 1 ACCEPT
+      58             76          7.237e+00      2.861e-04      5.933e-01      2.169e-04   
+`gtol` condition satisfied. (gtol=2.60e-04)
+         Current function value: 7.237e+00
+         Max scaled gradient: 2.169e-04
+         Total delta_x: 4.097e-01
+         Iterations: 58
+         Function evaluations: 76
+         Jacobian evaluations: 58
+    2        58   2.169e-04  2.60e-04  2.947e-02  6.94e-03  2.56e+01  7.70e-02
+[outer 2] 58 inner its, opt 2.17e-04 (gtolk 2.6e-04, met), violation 2.95e-02 (ctolk 6.9e-03), 895 s
+   coil length                    rows      4 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 0.00e+00 (nonzero 0) max viol 2.95e-02
+   coil curvature                 rows   2404 mu 2.6e+01/2.6e+01/2.6e+01 max|y| 7.62e-04 (nonzero 1) max viol 3.72e-04
+   coil-coil distance rows        rows   4657 mu 2.6e+01/2.6e+01/1.0e+02 max|y| 7.55e-02 (nonzero 56) max viol 1.08e-02
+   plasma-coil distance rows      rows   5791 mu 2.6e+01/2.6e+01/1.0e+02 max|y| 7.70e-02 (nonzero 105) max viol 1.01e-02
+   coil current band              rows      4 mu 2.6e+01/2.6e+01/2.6e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.8973e-02  L 1.0031  kappa 1.0030  dcc 0.9473  dpc 1.1108  linked 0  {'I_over_avg': [1.1309, 1.0416, 0.8929, 0.9346]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.761e+00                                    2.989e-01   
+    step    0: tries  1 lam 1.37e-04 rho +0.998 pred 4.511e-01 actual 4.502e-01 |q| 3.537e+00 max|dx| 2.855e-03 S 0 ACCEPT
+       1              2          7.311e+00      4.502e-01      3.537e+00      2.316e-03   
+    step    1: tries  2 lam 9.11e-05 rho +0.187 pred 2.092e-03 actual 3.919e-04 |q| 4.023e+00 max|dx| 2.470e-03 S 0 ACCEPT
+       2              4          7.310e+00      3.919e-04      4.023e+00      4.295e-03   
+    step    2: tries  1 lam 1.13e-04 rho +0.853 pred 1.430e-03 actual 1.220e-03 |q| 2.449e+00 max|dx| 2.764e-03 S 1 ACCEPT
+       3              5          7.309e+00      1.220e-03      2.449e+00      7.326e-04   
+    step    3: tries  1 lam 7.36e-05 rho +0.861 pred 8.018e-04 actual 6.901e-04 |q| 2.625e+00 max|dx| 3.492e-03 S 1 ACCEPT
+       4              6          7.308e+00      6.901e-04      2.625e+00      1.431e-03   
+    step    4: tries  1 lam 4.60e-05 rho +0.651 pred 7.515e-04 actual 4.896e-04 |q| 3.363e+00 max|dx| 4.897e-03 S 1 ACCEPT
+       5              7          7.308e+00      4.896e-04      3.363e+00      5.672e-04   
+    step    5: tries  1 lam 4.47e-05 rho +1.212 pred 6.688e-04 actual 8.105e-04 |q| 2.828e+00 max|dx| 4.341e-03 S 1 ACCEPT
+       6              8          7.307e+00      8.105e-04      2.828e+00      1.333e-03   
+    step    6: tries  3 lam 1.19e-04 rho +0.576 pred 1.248e-03 actual 7.196e-04 |q| 2.339e+00 max|dx| 1.961e-03 S 0 ACCEPT
+       7             11          7.306e+00      7.196e-04      2.339e+00      1.898e-03   
+    step    7: tries  1 lam 1.19e-04 rho +0.850 pred 6.909e-04 actual 5.870e-04 |q| 1.826e+00 max|dx| 2.327e-03 S 1 ACCEPT
+       8             12          7.306e+00      5.870e-04      1.826e+00      3.834e-04   
+    step    8: tries  1 lam 7.82e-05 rho +1.041 pred 6.287e-04 actual 6.544e-04 |q| 2.169e+00 max|dx| 2.937e-03 S 1 ACCEPT
+       9             13          7.305e+00      6.544e-04      2.169e+00      9.097e-04   
+    step    9: tries  1 lam 2.61e-05 rho +0.780 pred 1.279e-03 actual 9.980e-04 |q| 6.000e+00 max|dx| 8.991e-03 S 1 ACCEPT
+      10             14          7.304e+00      9.980e-04      6.000e+00      2.551e-03   
+    step   10: tries  1 lam 2.15e-05 rho +1.256 pred 1.355e-03 actual 1.702e-03 |q| 5.591e+00 max|dx| 8.284e-03 S 1 ACCEPT
+      11             15          7.302e+00      1.702e-03      5.591e+00      3.284e-03   
+    step   11: tries  1 lam 7.15e-06 rho +0.299 pred 3.301e-03 actual 9.858e-04 |q| 7.805e+00 max|dx| 5.799e-03 S 0 ACCEPT
+      12             16          7.301e+00      9.858e-04      7.805e+00      6.124e-03   
+    step   12: tries  3 lam 6.10e-05 rho +0.118 pred 6.064e-03 actual 7.130e-04 |q| 7.173e+00 max|dx| 3.461e-03 S 0 ACCEPT
+      13             19          7.301e+00      7.130e-04      7.173e+00      1.143e-02   
+    step   13: tries  1 lam 8.82e-05 rho +0.734 pred 3.913e-03 actual 2.872e-03 |q| 3.431e+00 max|dx| 1.325e-03 S 1 ACCEPT
+      14             20          7.298e+00      2.872e-03      3.431e+00      3.606e-03   
+    step   14: tries  1 lam 7.92e-05 rho +0.950 pred 1.363e-03 actual 1.295e-03 |q| 2.323e+00 max|dx| 2.211e-03 S 1 ACCEPT
+      15             21          7.296e+00      1.295e-03      2.323e+00      1.010e-03   
+    step   15: tries  1 lam 2.64e-05 rho +0.566 pred 1.178e-03 actual 6.668e-04 |q| 3.621e+00 max|dx| 3.017e-03 S 1 ACCEPT
+      16             22          7.296e+00      6.668e-04      3.621e+00      1.832e-03   
+    step   16: tries  1 lam 2.63e-05 rho +0.878 pred 8.008e-04 actual 7.028e-04 |q| 2.714e+00 max|dx| 3.182e-03 S 1 ACCEPT
+      17             23          7.295e+00      7.028e-04      2.714e+00      1.949e-03   
+    step   17: tries  1 lam 1.50e-05 rho +1.189 pred 5.220e-04 actual 6.205e-04 |q| 3.165e+00 max|dx| 3.496e-03 S 1 ACCEPT
+      18             24          7.294e+00      6.205e-04      3.165e+00      1.372e-03   
+    step   18: tries  1 lam 5.00e-06 rho +0.849 pred 7.382e-04 actual 6.268e-04 |q| 6.605e+00 max|dx| 6.846e-03 S 1 ACCEPT
+      19             25          7.294e+00      6.268e-04      6.605e+00      2.317e-03   
+    step   19: tries  1 lam 3.30e-06 rho +0.991 pred 7.047e-04 actual 6.985e-04 |q| 6.306e+00 max|dx| 5.578e-03 S 1 ACCEPT
+      20             26          7.293e+00      6.985e-04      6.306e+00      1.242e-03   
+    step   20: tries  1 lam 1.10e-06 rho +0.239 pred 7.199e-04 actual 1.721e-04 |q| 1.159e+01 max|dx| 9.684e-03 S 1 ACCEPT
+      21             27          7.293e+00      1.721e-04      1.159e+01      3.080e-03   
+    step   21: tries  4 lam 8.04e-05 rho +0.588 pred 1.741e-03 actual 1.023e-03 |q| 3.542e+00 max|dx| 2.397e-03 S 0 ACCEPT
+      22             31          7.292e+00      1.023e-03      3.542e+00      1.456e-03   
+    step   22: tries  1 lam 7.99e-05 rho +0.395 pred 8.201e-04 actual 3.239e-04 |q| 2.128e+00 max|dx| 8.874e-04 S 0 ACCEPT
+      23             32          7.292e+00      3.239e-04      2.128e+00      1.291e-03   
+    step   23: tries  1 lam 8.07e-05 rho +0.790 pred 4.434e-04 actual 3.504e-04 |q| 1.471e+00 max|dx| 9.310e-04 S 1 ACCEPT
+      24             33          7.291e+00      3.504e-04      1.471e+00      4.556e-04   
+    step   24: tries  1 lam 6.49e-05 rho +1.098 pred 1.760e-04 actual 1.932e-04 |q| 1.343e+00 max|dx| 1.231e-03 S 1 ACCEPT
+      25             34          7.291e+00      1.932e-04      1.343e+00      2.698e-04   
+    step   25: tries  1 lam 2.16e-05 rho +0.965 pred 3.002e-04 actual 2.897e-04 |q| 2.865e+00 max|dx| 2.091e-03 S 1 ACCEPT
+      26             35          7.291e+00      2.897e-04      2.865e+00      7.751e-04   
+    step   26: tries  1 lam 7.21e-06 rho +0.812 pred 3.463e-04 actual 2.812e-04 |q| 5.007e+00 max|dx| 3.987e-03 S 1 ACCEPT
+      27             36          7.291e+00      2.812e-04      5.007e+00      1.535e-03   
+    step   27: tries  1 lam 5.46e-06 rho +0.419 pred 3.334e-04 actual 1.398e-04 |q| 6.012e+00 max|dx| 4.615e-03 S 1 ACCEPT
+      28             37          7.290e+00      1.398e-04      6.012e+00      1.025e-03   
+    step   28: tries  4 lam 3.51e-04 rho +0.646 pred 6.136e-04 actual 3.964e-04 |q| 1.158e+00 max|dx| 4.427e-04 S 0 ACCEPT
+      29             41          7.290e+00      3.964e-04      1.158e+00      5.634e-04   
+    step   29: tries  1 lam 3.42e-04 rho +0.348 pred 2.581e-04 actual 8.991e-05 |q| 8.113e-01 max|dx| 4.175e-04 S 0 ACCEPT
+      30             42          7.290e+00      8.991e-05      8.113e-01      4.332e-04   
+    step   30: tries  1 lam 3.51e-04 rho +0.940 pred 8.906e-05 actual 8.373e-05 |q| 4.246e-01 max|dx| 1.526e-04 S 1 ACCEPT
+      31             43          7.290e+00      8.373e-05      4.246e-01      6.733e-05   
+`gtol` condition satisfied. (gtol=1.16e-04)
+         Current function value: 7.290e+00
+         Max scaled gradient: 6.733e-05
+         Total delta_x: 1.284e-01
+         Iterations: 31
+         Function evaluations: 43
+         Jacobian evaluations: 31
+    3        31   6.733e-05  1.16e-04  6.697e-03  6.40e-03  5.82e+01  6.18e-01
+[outer 3] 31 inner its, opt 6.73e-05 (gtolk 1.2e-04, met), violation 6.70e-03 (ctolk 6.4e-03), 1045 s
+   coil length                    rows      4 mu 1.0e+02/1.0e+02/1.0e+03 max|y| 6.18e-01 (nonzero 3) max viol 2.97e-03
+   coil curvature                 rows   2404 mu 5.8e+01/5.8e+01/5.8e+01 max|y| 1.03e-02 (nonzero 2) max viol 1.40e-04
+   coil-coil distance rows        rows   4965 mu 5.8e+01/5.8e+01/2.6e+02 max|y| 1.58e-01 (nonzero 44) max viol 2.72e-03
+   plasma-coil distance rows      rows   5397 mu 5.8e+01/5.8e+01/2.6e+02 max|y| 1.45e-01 (nonzero 62) max viol 6.70e-03
+   coil current band              rows      4 mu 5.8e+01/5.8e+01/5.8e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9194e-02  L 1.0003  kappa 1.0026  dcc 0.9918  dpc 1.1144  linked 0  {'I_over_avg': [1.1383, 1.0428, 0.8884, 0.9305]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.345e+00                                    6.187e-02   
+    step    0: tries  1 lam 9.17e-05 rho +0.999 pred 2.970e-02 actual 2.966e-02 |q| 2.049e+00 max|dx| 8.087e-04 S 0 ACCEPT
+       1              2          7.316e+00      2.966e-02      2.049e+00      4.201e-04   
+    step    1: tries  1 lam 3.06e-05 rho +0.713 pred 5.154e-04 actual 3.677e-04 |q| 3.299e+00 max|dx| 2.131e-03 S 0 ACCEPT
+       2              3          7.315e+00      3.677e-04      3.299e+00      5.906e-04   
+    step    2: tries  2 lam 5.64e-05 rho +0.107 pred 1.011e-03 actual 1.080e-04 |q| 3.534e+00 max|dx| 1.564e-03 S 0 ACCEPT
+       3              5          7.315e+00      1.080e-04      3.534e+00      1.944e-03   
+    step    3: tries  1 lam 8.37e-05 rho +1.144 pred 6.383e-04 actual 7.300e-04 |q| 1.743e+00 max|dx| 1.202e-03 S 1 ACCEPT
+       4              6          7.315e+00      7.300e-04      1.743e+00      3.801e-04   
+    step    4: tries  1 lam 2.79e-05 rho +0.918 pred 8.940e-04 actual 8.207e-04 |q| 3.850e+00 max|dx| 2.837e-03 S 1 ACCEPT
+       5              7          7.314e+00      8.207e-04      3.850e+00      8.705e-04   
+    step    5: tries  1 lam 1.16e-05 rho +1.431 pred 1.016e-03 actual 1.455e-03 |q| 6.111e+00 max|dx| 5.509e-03 S 1 ACCEPT
+       6              8          7.312e+00      1.455e-03      6.111e+00      1.493e-03   
+    step    6: tries  3 lam 3.10e-05 rho +0.014 pred 3.531e-03 actual 5.035e-05 |q| 6.867e+00 max|dx| 2.980e-03 S 0 ACCEPT
+       7             11          7.312e+00      5.035e-05      6.867e+00      6.281e-03   
+    step    7: tries  2 lam 1.19e-04 rho +0.326 pred 6.122e-03 actual 1.995e-03 |q| 6.257e+00 max|dx| 2.142e-03 S 0 ACCEPT
+       8             13          7.310e+00      1.995e-03      6.257e+00      8.076e-03   
+    step    8: tries  1 lam 1.24e-04 rho +0.760 pred 2.419e-03 actual 1.839e-03 |q| 2.564e+00 max|dx| 1.203e-03 S 1 ACCEPT
+       9             14          7.308e+00      1.839e-03      2.564e+00      3.622e-03   
+    step    9: tries  1 lam 1.06e-04 rho +0.641 pred 1.996e-03 actual 1.278e-03 |q| 3.334e+00 max|dx| 1.483e-03 S 0 ACCEPT
+      10             15          7.307e+00      1.278e-03      3.334e+00      1.847e-03   
+    step   10: tries  1 lam 1.04e-04 rho +1.191 pred 9.481e-04 actual 1.129e-03 |q| 2.195e+00 max|dx| 1.321e-03 S 1 ACCEPT
+      11             16          7.306e+00      1.129e-03      2.195e+00      9.706e-04   
+    step   11: tries  1 lam 3.46e-05 rho +0.542 pred 2.185e-03 actual 1.183e-03 |q| 5.571e+00 max|dx| 3.380e-03 S 0 ACCEPT
+      12             17          7.305e+00      1.183e-03      5.571e+00      3.597e-03   
+    step   12: tries  3 lam 2.77e-04 rho +0.643 pred 2.386e-03 actual 1.534e-03 |q| 2.638e+00 max|dx| 9.225e-04 S 0 ACCEPT
+      13             20          7.303e+00      1.534e-03      2.638e+00      1.920e-03   
+    step   13: tries  1 lam 2.70e-04 rho +0.944 pred 5.917e-04 actual 5.588e-04 |q| 1.296e+00 max|dx| 6.687e-04 S 0 ACCEPT
+      14             21          7.303e+00      5.588e-04      1.296e+00      3.041e-04   
+    step   14: tries  1 lam 9.01e-05 rho +1.061 pred 8.479e-04 actual 9.000e-04 |q| 2.632e+00 max|dx| 1.866e-03 S 1 ACCEPT
+      15             22          7.302e+00      9.000e-04      2.632e+00      1.511e-03   
+    step   15: tries  1 lam 3.00e-05 rho +0.934 pred 1.439e-03 actual 1.344e-03 |q| 5.968e+00 max|dx| 3.975e-03 S 1 ACCEPT
+      16             23          7.301e+00      1.344e-03      5.968e+00      2.052e-03   
+    step   16: tries  1 lam 1.04e-05 rho +0.813 pred 1.313e-03 actual 1.067e-03 |q| 7.296e+00 max|dx| 4.516e-03 S 1 ACCEPT
+      17             24          7.299e+00      1.067e-03      7.296e+00      1.352e-03   
+    step   17: tries  1 lam 2.65e-05 rho +1.029 pred 9.788e-04 actual 1.007e-03 |q| 4.595e+00 max|dx| 2.244e-03 S 1 ACCEPT
+      18             25          7.298e+00      1.007e-03      4.595e+00      1.221e-03   
+    step   18: tries  1 lam 2.62e-06 rho +1.168 pred 9.926e-04 actual 1.159e-03 |q| 1.043e+01 max|dx| 4.922e-03 S 1 ACCEPT
+      19             26          7.297e+00      1.159e-03      1.043e+01      2.290e-03   
+    step   19: tries  1 lam 3.68e-03 rho +1.070 pred 1.662e-04 actual 1.778e-04 |q| 1.228e-01 max|dx| 4.866e-05 S 1 ACCEPT
+      20             27          7.297e+00      1.778e-04      1.228e-01      4.074e-04   
+    step   20: tries  5 lam 2.98e-04 rho +0.767 pred 4.878e-04 actual 3.742e-04 |q| 1.144e+00 max|dx| 4.405e-04 S 0 ACCEPT
+      21             32          7.297e+00      3.742e-04      1.144e+00      2.984e-04   
+    step   21: tries  1 lam 2.52e-04 rho +0.958 pred 1.591e-04 actual 1.524e-04 |q| 7.268e-01 max|dx| 3.077e-04 S 0 ACCEPT
+      22             33          7.297e+00      1.524e-04      7.268e-01      9.859e-05   
+    step   22: tries  1 lam 8.41e-05 rho +1.013 pred 2.458e-04 actual 2.491e-04 |q| 1.518e+00 max|dx| 6.941e-04 S 1 ACCEPT
+      23             34          7.296e+00      2.491e-04      1.518e+00      9.614e-05   
+    step   23: tries  1 lam 2.80e-05 rho +0.959 pred 3.564e-04 actual 3.417e-04 |q| 3.063e+00 max|dx| 1.456e-03 S 1 ACCEPT
+      24             35          7.296e+00      3.417e-04      3.063e+00      3.114e-04   
+    step   24: tries  1 lam 9.34e-06 rho +0.833 pred 3.437e-04 actual 2.864e-04 |q| 4.868e+00 max|dx| 1.757e-03 S 1 ACCEPT
+      25             36          7.296e+00      2.864e-04      4.868e+00      4.860e-04   
+    step   25: tries  1 lam 6.58e-06 rho +0.742 pred 2.543e-04 actual 1.888e-04 |q| 4.791e+00 max|dx| 1.511e-03 S 1 ACCEPT
+      26             37          7.296e+00      1.888e-04      4.791e+00      2.728e-04   
+    step   26: tries  1 lam 5.83e-06 rho +0.901 pred 2.061e-04 actual 1.858e-04 |q| 4.167e+00 max|dx| 1.375e-03 S 1 ACCEPT
+      27             38          7.295e+00      1.858e-04      4.167e+00      2.552e-04   
+    step   27: tries  1 lam 2.81e-06 rho +0.819 pred 2.576e-04 actual 2.109e-04 |q| 7.527e+00 max|dx| 2.744e-03 S 1 ACCEPT
+      28             39          7.295e+00      2.109e-04      7.527e+00      3.664e-04   
+    step   28: tries  4 lam 1.33e-04 rho +0.793 pred 9.509e-05 actual 7.544e-05 |q| 7.284e-01 max|dx| 3.256e-04 S 0 ACCEPT
+      29             43          7.295e+00      7.544e-05      7.284e-01      4.411e-05   
+`gtol` condition satisfied. (gtol=8.44e-05)
+         Current function value: 7.295e+00
+         Max scaled gradient: 4.411e-05
+         Total delta_x: 9.013e-02
+         Iterations: 29
+         Function evaluations: 43
+         Jacobian evaluations: 29
+    4        29   4.411e-05  8.44e-05  5.634e-03  6.20e-03  9.01e+01  2.97e+00
+[outer 4] 29 inner its, opt 4.41e-05 (gtolk 8.4e-05, met), violation 5.63e-03 (ctolk 6.2e-03), 1186 s
+   coil length                    rows      4 mu 1.0e+02/1.0e+02/1.0e+03 max|y| 2.97e+00 (nonzero 4) max viol 6.40e-05
+   coil curvature                 rows   2404 mu 9.0e+01/9.0e+01/9.0e+01 max|y| 1.02e-02 (nonzero 2) max viol 1.16e-04
+   coil-coil distance rows        rows   4982 mu 9.0e+01/9.0e+01/2.6e+02 max|y| 6.96e-01 (nonzero 43) max viol 4.56e-03
+   plasma-coil distance rows      rows   5368 mu 9.0e+01/9.0e+01/5.8e+02 max|y| 2.58e-01 (nonzero 40) max viol 5.63e-03
+   coil current band              rows      4 mu 9.0e+01/9.0e+01/9.0e+01 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9207e-02  L 1.0000  kappa 1.0021  dcc 0.9831  dpc 1.1159  linked 0  {'I_over_avg': [1.1415, 1.0382, 0.8905, 0.9297]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.325e+00                                    1.301e-02   
+    step    0: tries  1 lam 6.73e-05 rho +1.000 pred 8.532e-03 actual 8.535e-03 |q| 1.803e+00 max|dx| 1.685e-03 S 0 ACCEPT
+       1              2          7.316e+00      8.535e-03      1.803e+00      3.652e-04   
+    step    1: tries  1 lam 2.24e-05 rho +0.525 pred 5.254e-04 actual 2.759e-04 |q| 3.238e+00 max|dx| 1.017e-03 S 0 ACCEPT
+       2              3          7.316e+00      2.759e-04      3.238e+00      9.546e-04   
+    step    2: tries  1 lam 2.24e-05 rho +0.700 pred 3.761e-04 actual 2.634e-04 |q| 2.553e+00 max|dx| 9.129e-04 S 1 ACCEPT
+       3              4          7.316e+00      2.634e-04      2.553e+00      7.822e-04   
+    step    3: tries  1 lam 2.10e-05 rho +1.490 pred 2.878e-04 actual 4.289e-04 |q| 1.848e+00 max|dx| 6.539e-04 S 1 ACCEPT
+       4              5          7.315e+00      4.289e-04      1.848e+00      9.782e-04   
+    step    4: tries  1 lam 6.99e-06 rho +0.747 pred 9.782e-04 actual 7.307e-04 |q| 6.367e+00 max|dx| 2.623e-03 S 0 ACCEPT
+       5              6          7.314e+00      7.307e-04      6.367e+00      1.684e-03   
+    step    5: tries  1 lam 6.15e-06 rho +0.427 pred 1.812e-03 actual 7.739e-04 |q| 7.810e+00 max|dx| 2.613e-03 S 0 ACCEPT
+       6              7          7.314e+00      7.739e-04      7.810e+00      1.773e-03   
+    step    6: tries  2 lam 1.23e-05 rho +0.100 pred 2.879e-03 actual 2.882e-04 |q| 9.214e+00 max|dx| 3.942e-03 S 0 ACCEPT
+       7              9          7.313e+00      2.882e-04      9.214e+00      4.504e-03   
+    step    7: tries  1 lam 1.86e-05 rho +1.011 pred 2.226e-03 actual 2.250e-03 |q| 4.493e+00 max|dx| 1.690e-03 S 1 ACCEPT
+       8             10          7.311e+00      2.250e-03      4.493e+00      2.052e-03   
+    step    8: tries  1 lam 6.21e-06 rho +0.833 pred 1.883e-03 actual 1.569e-03 |q| 7.263e+00 max|dx| 3.040e-03 S 1 ACCEPT
+       9             11          7.310e+00      1.569e-03      7.263e+00      2.029e-03   
+    step    9: tries  1 lam 4.37e-06 rho +1.515 pred 1.521e-03 actual 2.305e-03 |q| 7.641e+00 max|dx| 2.894e-03 S 1 ACCEPT
+      10             12          7.307e+00      2.305e-03      7.641e+00      3.449e-03   
+    step   10: tries  4 lam 9.33e-05 rho +0.581 pred 2.937e-03 actual 1.706e-03 |q| 4.378e+00 max|dx| 1.546e-03 S 0 ACCEPT
+      11             16          7.306e+00      1.706e-03      4.378e+00      2.963e-03   
+    step   11: tries  1 lam 9.29e-05 rho +0.603 pred 1.344e-03 actual 8.106e-04 |q| 3.139e+00 max|dx| 1.219e-03 S 0 ACCEPT
+      12             17          7.305e+00      8.106e-04      3.139e+00      1.336e-03   
+    step   12: tries  1 lam 9.21e-05 rho +0.817 pred 6.043e-04 actual 4.937e-04 |q| 1.927e+00 max|dx| 8.357e-04 S 1 ACCEPT
+      13             18          7.304e+00      4.937e-04      1.927e+00      3.542e-04   
+    step   13: tries  1 lam 6.86e-05 rho +0.897 pred 4.033e-04 actual 3.617e-04 |q| 2.049e+00 max|dx| 1.088e-03 S 1 ACCEPT
+      14             19          7.304e+00      3.617e-04      2.049e+00      2.679e-04   
+    step   14: tries  1 lam 3.43e-05 rho +0.675 pred 3.969e-04 actual 2.680e-04 |q| 2.670e+00 max|dx| 1.165e-03 S 0 ACCEPT
+      15             20          7.304e+00      2.680e-04      2.670e+00      4.024e-04   
+    step   15: tries  1 lam 3.28e-05 rho +0.883 pred 3.984e-04 actual 3.519e-04 |q| 2.820e+00 max|dx| 1.499e-03 S 1 ACCEPT
+      16             21          7.303e+00      3.519e-04      2.820e+00      2.961e-04   
+    step   16: tries  1 lam 1.80e-05 rho +0.386 pred 3.718e-04 actual 1.436e-04 |q| 3.489e+00 max|dx| 1.284e-03 S 0 ACCEPT
+      17             22          7.303e+00      1.436e-04      3.489e+00      6.495e-04   
+    step   17: tries  1 lam 1.83e-05 rho +0.885 pred 3.663e-04 actual 3.243e-04 |q| 2.777e+00 max|dx| 1.084e-03 S 1 ACCEPT
+      18             23          7.303e+00      3.243e-04      2.777e+00      3.463e-04   
+    step   18: tries  1 lam 9.91e-06 rho +0.981 pred 2.933e-04 actual 2.877e-04 |q| 4.023e+00 max|dx| 1.459e-03 S 1 ACCEPT
+      19             24          7.303e+00      2.877e-04      4.023e+00      1.763e-04   
+    step   19: tries  1 lam 3.30e-06 rho +0.875 pred 2.025e-04 actual 1.771e-04 |q| 5.531e+00 max|dx| 1.958e-03 S 1 ACCEPT
+      20             25          7.302e+00      1.771e-04      5.531e+00      3.552e-04   
+    step   20: tries  4 lam 1.22e-04 rho +0.628 pred 1.419e-04 actual 8.909e-05 |q| 1.004e+00 max|dx| 4.464e-04 S 0 ACCEPT
+      21             29          7.302e+00      8.909e-05      1.004e+00      1.119e-04   
+    step   21: tries  1 lam 1.20e-04 rho +1.034 pred 6.996e-05 actual 7.231e-05 |q| 6.510e-01 max|dx| 1.991e-04 S 1 ACCEPT
+      22             30          7.302e+00      7.231e-05      6.510e-01      8.767e-05   
+    step   22: tries  1 lam 4.01e-05 rho +1.044 pred 1.217e-04 actual 1.271e-04 |q| 1.598e+00 max|dx| 5.356e-04 S 1 ACCEPT
+      23             31          7.302e+00      1.271e-04      1.598e+00      9.706e-05   
+    step   23: tries  1 lam 1.34e-05 rho +0.680 pred 1.679e-04 actual 1.141e-04 |q| 2.900e+00 max|dx| 8.090e-04 S 0 ACCEPT
+      24             32          7.302e+00      1.141e-04      2.900e+00      2.006e-04   
+    step   24: tries  3 lam 1.02e-04 rho +0.122 pred 1.851e-04 actual 2.255e-05 |q| 1.270e+00 max|dx| 3.921e-04 S 0 ACCEPT
+      25             35          7.302e+00      2.255e-05      1.270e+00      3.822e-04   
+    step   25: tries  1 lam 1.46e-04 rho +0.960 pred 9.356e-05 actual 8.978e-05 |q| 6.152e-01 max|dx| 2.339e-04 S 1 ACCEPT
+      26             36          7.302e+00      8.978e-05      6.152e-01      4.770e-05   
+    step   26: tries  1 lam 4.87e-05 rho +1.004 pred 5.350e-05 actual 5.371e-05 |q| 8.921e-01 max|dx| 2.963e-04 S 1 ACCEPT
+      27             37          7.302e+00      5.371e-05      8.921e-01      2.778e-05   
+    step   27: tries  1 lam 1.62e-05 rho +0.687 pred 7.778e-05 actual 5.342e-05 |q| 1.901e+00 max|dx| 5.405e-04 S 1 ACCEPT
+      28             38          7.302e+00      5.342e-05      1.901e+00      1.344e-04   
+    step   28: tries  3 lam 1.23e-04 rho +0.061 pred 4.607e-05 actual 2.809e-06 |q| 5.700e-01 max|dx| 1.608e-04 S 0 ACCEPT
+      29             41          7.302e+00      2.809e-06      5.700e-01      1.046e-04   
+    step   29: tries  1 lam 2.07e-04 rho +0.941 pred 2.808e-05 actual 2.643e-05 |q| 2.795e-01 max|dx| 9.095e-05 S 1 ACCEPT
+      30             42          7.302e+00      2.643e-05      2.795e-01      4.006e-05   
+    step   30: tries  1 lam 6.89e-05 rho +0.997 pred 1.470e-05 actual 1.465e-05 |q| 4.069e-01 max|dx| 1.586e-04 S 1 ACCEPT
+      31             43          7.302e+00      1.465e-05      4.069e-01      1.436e-05   
+    step   31: tries  1 lam 2.30e-05 rho +0.976 pred 2.851e-05 actual 2.782e-05 |q| 1.070e+00 max|dx| 3.852e-04 S 1 ACCEPT
+      32             44          7.302e+00      2.782e-05      1.070e+00      4.033e-05   
+    step   32: tries  1 lam 7.65e-06 rho +0.892 pred 5.334e-05 actual 4.759e-05 |q| 2.456e+00 max|dx| 7.288e-04 S 1 ACCEPT
+      33             45          7.302e+00      4.759e-05      2.456e+00      5.146e-05   
+    step   33: tries  1 lam 3.96e-06 rho +0.453 pred 5.222e-05 actual 2.364e-05 |q| 3.168e+00 max|dx| 8.557e-04 S 1 ACCEPT
+      34             46          7.302e+00      2.364e-05      3.168e+00      8.880e-05   
+    step   34: tries  4 lam 2.54e-04 rho +0.773 pred 1.398e-05 actual 1.080e-05 |q| 2.269e-01 max|dx| 8.118e-05 S 0 ACCEPT
+      35             50          7.302e+00      1.080e-05      2.269e-01      1.443e-05   
+    step   35: tries  1 lam 2.12e-04 rho +0.951 pred 5.588e-06 actual 5.316e-06 |q| 1.525e-01 max|dx| 3.828e-05 S 1 ACCEPT
+      36             51          7.302e+00      5.316e-06      1.525e-01      9.551e-06   
+    step   36: tries  1 lam 7.08e-05 rho +0.952 pred 7.614e-06 actual 7.245e-06 |q| 3.019e-01 max|dx| 1.068e-04 S 1 ACCEPT
+      37             52          7.302e+00      7.245e-06      3.019e-01      9.188e-06   
+    step   37: tries  1 lam 2.36e-05 rho +0.933 pred 9.180e-06 actual 8.569e-06 |q| 5.706e-01 max|dx| 2.712e-04 S 1 ACCEPT
+      38             53          7.302e+00      8.569e-06      5.706e-01      1.002e-05   
+    step   38: tries  3 lam 6.58e-05 rho +0.187 pred 4.046e-06 actual 7.575e-07 |q| 2.304e-01 max|dx| 6.972e-05 S 0 ACCEPT
+      39             56          7.302e+00      7.575e-07      2.304e-01      2.677e-05   
+    step   39: tries  1 lam 8.19e-05 rho +0.753 pred 3.510e-06 actual 2.642e-06 |q| 1.748e-01 max|dx| 5.395e-05 S 1 ACCEPT
+      40             57          7.302e+00      2.642e-06      1.748e-01      1.595e-05   
+    step   40: tries  1 lam 7.14e-05 rho +0.645 pred 3.942e-06 actual 2.541e-06 |q| 1.925e-01 max|dx| 6.512e-05 S 1 ACCEPT
+      41             58          7.302e+00      2.541e-06      1.925e-01      1.249e-05   
+    step   41: tries  1 lam 6.96e-05 rho +0.899 pred 2.761e-06 actual 2.482e-06 |q| 1.771e-01 max|dx| 6.581e-05 S 1 ACCEPT
+      42             59          7.302e+00      2.482e-06      1.771e-01      7.823e-06   
+    step   42: tries  1 lam 3.42e-05 rho +1.028 pred 3.719e-06 actual 3.822e-06 |q| 3.131e-01 max|dx| 9.931e-05 S 1 ACCEPT
+      43             60          7.302e+00      3.822e-06      3.131e-01      1.015e-05   
+    step   43: tries  1 lam 1.14e-05 rho +1.041 pred 9.351e-06 actual 9.733e-06 |q| 8.648e-01 max|dx| 2.505e-04 S 1 ACCEPT
+      44             61          7.302e+00      9.733e-06      8.648e-01      2.241e-05   
+    step   44: tries  1 lam 3.80e-06 rho +0.852 pred 1.926e-05 actual 1.640e-05 |q| 2.045e+00 max|dx| 5.503e-04 S 1 ACCEPT
+      45             62          7.301e+00      1.640e-05      2.045e+00      4.048e-05   
+    step   45: tries  1 lam 2.48e-06 rho +0.661 pred 1.719e-05 actual 1.137e-05 |q| 2.284e+00 max|dx| 6.425e-04 S 1 ACCEPT
+      46             63          7.301e+00      1.137e-05      2.284e+00      5.463e-05   
+    step   46: tries  4 lam 1.53e-04 rho +0.317 pred 1.231e-05 actual 3.896e-06 |q| 2.684e-01 max|dx| 8.517e-05 S 0 ACCEPT
+      47             67          7.301e+00      3.896e-06      2.684e-01      2.987e-05   
+    step   47: tries  1 lam 1.61e-04 rho +0.046 pred 1.269e-05 actual 5.839e-07 |q| 2.419e-01 max|dx| 8.793e-05 S 0 ACCEPT
+      48             68          7.301e+00      5.839e-07      2.419e-01      4.429e-05   
+    step   48: tries  1 lam 2.81e-04 rho +0.799 pred 3.144e-06 actual 2.513e-06 |q| 9.198e-02 max|dx| 3.087e-05 S 1 ACCEPT
+      49             69          7.301e+00      2.513e-06      9.198e-02      2.242e-05   
+    step   49: tries  1 lam 2.21e-04 rho +0.846 pred 2.716e-06 actual 2.297e-06 |q| 8.866e-02 max|dx| 2.849e-05 S 1 ACCEPT
+      50             70          7.301e+00      2.297e-06      8.866e-02      1.502e-05   
+    step   50: tries  1 lam 1.48e-04 rho +0.992 pred 8.834e-07 actual 8.767e-07 |q| 7.073e-02 max|dx| 4.793e-05 S 1 ACCEPT
+      51             71          7.301e+00      8.767e-07      7.073e-02      5.846e-06   
+    step   51: tries  1 lam 4.93e-05 rho +1.026 pred 1.677e-06 actual 1.720e-06 |q| 1.730e-01 max|dx| 1.157e-04 S 1 ACCEPT
+      52             72          7.301e+00      1.720e-06      1.730e-01      9.130e-06   
+    step   52: tries  1 lam 1.64e-05 rho +1.024 pred 3.414e-06 actual 3.496e-06 |q| 4.182e-01 max|dx| 2.751e-04 S 1 ACCEPT
+      53             73          7.301e+00      3.496e-06      4.182e-01      1.954e-05   
+    step   53: tries  1 lam 5.48e-06 rho +0.870 pred 6.613e-06 actual 5.756e-06 |q| 9.985e-01 max|dx| 5.781e-04 S 1 ACCEPT
+      54             74          7.301e+00      5.756e-06      9.985e-01      3.004e-05   
+    step   54: tries  1 lam 3.25e-06 rho +0.938 pred 6.057e-06 actual 5.682e-06 |q| 1.168e+00 max|dx| 3.558e-04 S 1 ACCEPT
+      55             75          7.301e+00      5.682e-06      1.168e+00      3.695e-05   
+    step   55: tries  1 lam 1.08e-06 rho +0.019 pred 8.145e-06 actual 1.521e-07 |q| 2.238e+00 max|dx| 5.927e-04 S 1 ACCEPT
+      56             76          7.301e+00      1.521e-07      2.238e+00      3.659e-05   
+    step   56: tries  4 lam 1.31e-04 rho +0.395 pred 1.183e-05 actual 4.674e-06 |q| 2.835e-01 max|dx| 1.086e-04 S 0 ACCEPT
+      57             80          7.301e+00      4.674e-06      2.835e-01      3.403e-05   
+    step   57: tries  2 lam 2.65e-04 rho +0.221 pred 1.204e-05 actual 2.663e-06 |q| 2.109e-01 max|dx| 7.625e-05 S 0 ACCEPT
+      58             82          7.301e+00      2.663e-06      2.109e-01      3.944e-05   
+    step   58: tries  1 lam 3.11e-04 rho +1.009 pred 2.719e-06 actual 2.743e-06 |q| 7.661e-02 max|dx| 3.405e-05 S 1 ACCEPT
+      59             83          7.301e+00      2.743e-06      7.661e-02      9.562e-06   
+    step   59: tries  1 lam 1.04e-04 rho +0.991 pred 2.318e-06 actual 2.297e-06 |q| 1.319e-01 max|dx| 8.063e-05 S 1 ACCEPT
+      60             84          7.301e+00      2.297e-06      1.319e-01      7.452e-06   
+    step   60: tries  1 lam 3.45e-05 rho +0.908 pred 3.025e-06 actual 2.746e-06 |q| 2.627e-01 max|dx| 1.903e-04 S 1 ACCEPT
+      61             85          7.301e+00      2.746e-06      2.627e-01      1.048e-05   
+    step   61: tries  4 lam 1.01e-03 rho +0.912 pred 3.505e-07 actual 3.196e-07 |q| 1.787e-02 max|dx| 1.138e-05 S 0 ACCEPT
+      62             89          7.301e+00      3.196e-07      1.787e-02      7.448e-06   
+    step   62: tries  1 lam 4.46e-04 rho +0.902 pred 3.905e-07 actual 3.523e-07 |q| 2.849e-02 max|dx| 2.495e-05 S 0 ACCEPT
+      63             90          7.301e+00      3.523e-07      2.849e-02      7.507e-06   
+    step   63: tries  1 lam 2.13e-04 rho +1.062 pred 5.026e-07 actual 5.340e-07 |q| 4.591e-02 max|dx| 4.937e-05 S 1 ACCEPT
+      64             91          7.301e+00      5.340e-07      4.591e-02      7.024e-06   
+    step   64: tries  1 lam 7.11e-05 rho +1.025 pred 1.381e-06 actual 1.416e-06 |q| 1.333e-01 max|dx| 1.448e-04 S 1 ACCEPT
+      65             92          7.301e+00      1.416e-06      1.333e-01      1.352e-05   
+    step   65: tries  1 lam 2.37e-05 rho +1.020 pred 3.116e-06 actual 3.178e-06 |q| 3.416e-01 max|dx| 3.636e-04 S 1 ACCEPT
+      66             93          7.301e+00      3.178e-06      3.416e-01      2.515e-05   
+    step   66: tries  1 lam 7.90e-06 rho +0.909 pred 6.104e-06 actual 5.545e-06 |q| 7.957e-01 max|dx| 8.311e-04 S 1 ACCEPT
+      67             94          7.301e+00      5.545e-06      7.957e-01      5.014e-05   
+    step   67: tries  1 lam 3.59e-06 rho +0.872 pred 6.047e-06 actual 5.273e-06 |q| 1.046e+00 max|dx| 9.351e-04 S 1 ACCEPT
+      68             95          7.301e+00      5.273e-06      1.046e+00      8.220e-05   
+    step   68: tries  1 lam 2.11e-06 rho +0.718 pred 4.691e-06 actual 3.367e-06 |q| 1.056e+00 max|dx| 7.994e-04 S 1 ACCEPT
+      69             96          7.301e+00      3.367e-06      1.056e+00      1.054e-04   
+    step   69: tries  1 lam 1.94e-06 rho +0.331 pred 3.237e-06 actual 1.070e-06 |q| 7.297e-01 max|dx| 2.523e-04 S 1 ACCEPT
+      70             97          7.301e+00      1.070e-06      7.297e-01      1.133e-04   
+    step   70: tries  1 lam 2.01e-06 rho +1.254 pred 3.165e-06 actual 3.968e-06 |q| 5.204e-01 max|dx| 1.657e-04 S 1 ACCEPT
+      71             98          7.301e+00      3.968e-06      5.204e-01      1.230e-04   
+    step   71: tries  1 lam 6.71e-07 rho +0.386 pred 4.321e-06 actual 1.666e-06 |q| 9.046e-01 max|dx| 2.599e-04 S 1 ACCEPT
+      72             99          7.301e+00      1.666e-06      9.046e-01      1.168e-04   
+    step   72: tries  1 lam 6.79e-07 rho +0.035 pred 4.702e-06 actual 1.623e-07 |q| 7.915e-01 max|dx| 2.043e-04 S 1 ACCEPT
+      73             100         7.301e+00      1.623e-07      7.915e-01      1.219e-04   
+    step   73: tries  1 lam 1.23e-06 rho +0.829 pred 5.997e-06 actual 4.973e-06 |q| 5.451e-01 max|dx| 2.009e-04 S 1 ACCEPT
+      74             101         7.301e+00      4.973e-06      5.451e-01      1.224e-04   
+    step   74: tries  1 lam 8.77e-07 rho +0.445 pred 4.877e-06 actual 2.170e-06 |q| 6.464e-01 max|dx| 2.489e-04 S 1 ACCEPT
+      75             102         7.301e+00      2.170e-06      6.464e-01      1.255e-04   
+    step   75: tries  2 lam 1.76e-06 rho +0.373 pred 4.204e-06 actual 1.568e-06 |q| 5.475e-01 max|dx| 1.420e-04 S 1 ACCEPT
+      76             104         7.301e+00      1.568e-06      5.475e-01      1.108e-04   
+    step   76: tries  1 lam 1.79e-06 rho +1.055 pred 4.159e-06 actual 4.387e-06 |q| 4.876e-01 max|dx| 1.189e-04 S 1 ACCEPT
+      77             105         7.301e+00      4.387e-06      4.876e-01      1.101e-04   
+    step   77: tries  1 lam 5.95e-07 rho +0.359 pred 3.420e-06 actual 1.229e-06 |q| 7.340e-01 max|dx| 1.712e-04 S 1 ACCEPT
+      78             106         7.301e+00      1.229e-06      7.340e-01      1.052e-04   
+    step   78: tries  1 lam 6.08e-07 rho +1.046 pred 3.676e-06 actual 3.846e-06 |q| 5.811e-01 max|dx| 1.195e-04 S 1 ACCEPT
+      79             107         7.301e+00      3.846e-06      5.811e-01      1.072e-04   
+    step   79: tries  2 lam 4.06e-07 rho +0.286 pred 3.324e-06 actual 9.509e-07 |q| 7.965e-01 max|dx| 1.518e-04 S 1 ACCEPT
+      80             109         7.301e+00      9.509e-07      7.965e-01      1.075e-04   
+    step   80: tries  1 lam 4.37e-07 rho +0.867 pred 3.799e-06 actual 3.293e-06 |q| 7.741e-01 max|dx| 1.193e-04 S 1 ACCEPT
+      81             110         7.301e+00      3.293e-06      7.741e-01      1.051e-04   
+    step   81: tries  1 lam 2.65e-07 rho +1.219 pred 3.172e-06 actual 3.867e-06 |q| 6.020e-01 max|dx| 1.573e-04 S 1 ACCEPT
+      82             111         7.301e+00      3.867e-06      6.020e-01      1.019e-04   
+    step   82: tries  3 lam 7.06e-07 rho +0.657 pred 3.783e-06 actual 2.484e-06 |q| 7.527e-01 max|dx| 2.168e-04 S 1 ACCEPT
+      83             114         7.301e+00      2.484e-06      7.527e-01      9.349e-05   
+    step   83: tries  1 lam 6.84e-07 rho +1.187 pred 3.306e-06 actual 3.926e-06 |q| 5.486e-01 max|dx| 1.930e-04 S 1 ACCEPT
+      84             115         7.301e+00      3.926e-06      5.486e-01      8.156e-05   
+    step   84: tries  1 lam 2.28e-07 rho +1.183 pred 3.546e-06 actual 4.194e-06 |q| 6.149e-01 max|dx| 2.132e-04 S 1 ACCEPT
+      85             116         7.301e+00      4.194e-06      6.149e-01      7.145e-05   
+    step   85: tries  1 lam 7.60e-08 rho +0.927 pred 4.018e-06 actual 3.726e-06 |q| 8.358e-01 max|dx| 2.409e-04 S 1 ACCEPT
+      86             117         7.301e+00      3.726e-06      8.358e-01      5.453e-05   
+    step   86: tries  3 lam 2.29e-07 rho +0.521 pred 3.348e-06 actual 1.744e-06 |q| 1.118e+00 max|dx| 2.545e-04 S 1 ACCEPT
+      87             120         7.301e+00      1.744e-06      1.118e+00      4.104e-05   
+    step   87: tries  1 lam 2.29e-07 rho +0.963 pred 3.406e-06 actual 3.281e-06 |q| 7.362e-01 max|dx| 1.504e-04 S 1 ACCEPT
+      88             121         7.301e+00      3.281e-06      7.362e-01      3.497e-05   
+    step   88: tries  1 lam 7.63e-08 rho +0.942 pred 2.906e-06 actual 2.737e-06 |q| 7.232e-01 max|dx| 1.928e-04 S 1 ACCEPT
+      89             122         7.301e+00      2.737e-06      7.232e-01      2.231e-05   
+    step   89: tries  3 lam 2.04e-07 rho +0.253 pred 2.539e-06 actual 6.428e-07 |q| 9.837e-01 max|dx| 2.008e-04 S 1 ACCEPT
+      90             125         7.301e+00      6.428e-07      9.837e-01      1.268e-05   
+    step   90: tries  1 lam 2.28e-07 rho +0.867 pred 2.731e-06 actual 2.367e-06 |q| 6.842e-01 max|dx| 1.186e-04 S 1 ACCEPT
+      91             126         7.301e+00      2.367e-06      6.842e-01      1.582e-05   
+    step   91: tries  1 lam 1.38e-07 rho +0.331 pred 2.213e-06 actual 7.316e-07 |q| 8.127e-01 max|dx| 1.276e-04 S 1 ACCEPT
+      92             127         7.301e+00      7.316e-07      8.127e-01      1.468e-05   
+    step   92: tries  1 lam 1.44e-07 rho +0.557 pred 2.298e-06 actual 1.281e-06 |q| 7.967e-01 max|dx| 1.493e-04 S 1 ACCEPT
+      93             128         7.301e+00      1.281e-06      7.967e-01      1.321e-05   
+    step   93: tries  1 lam 1.43e-07 rho +0.624 pred 1.807e-06 actual 1.127e-06 |q| 6.182e-01 max|dx| 1.249e-04 S 1 ACCEPT
+      94             129         7.301e+00      1.127e-06      6.182e-01      1.287e-05   
+    step   94: tries  1 lam 1.41e-07 rho +0.260 pred 1.562e-06 actual 4.062e-07 |q| 7.916e-01 max|dx| 1.039e-04 S 1 ACCEPT
+      95             130         7.301e+00      4.062e-07      7.916e-01      1.303e-05   
+    step   95: tries  1 lam 1.57e-07 rho +0.232 pred 1.601e-06 actual 3.709e-07 |q| 8.128e-01 max|dx| 1.109e-04 S 1 ACCEPT
+      96             131         7.301e+00      3.709e-07      8.128e-01      1.136e-05   
+    step   96: tries  1 lam 1.81e-07 rho +0.954 pred 1.497e-06 actual 1.428e-06 |q| 4.312e-01 max|dx| 7.045e-05 S 1 ACCEPT
+      97             132         7.301e+00      1.428e-06      4.312e-01      8.284e-06   
+    step   97: tries  2 lam 1.21e-07 rho +0.230 pred 6.898e-07 actual 1.586e-07 |q| 6.114e-01 max|dx| 1.319e-04 S 1 ACCEPT
+      98             134         7.301e+00      1.586e-07      6.114e-01      6.607e-06   
+    step   98: tries  1 lam 1.40e-07 rho +0.497 pred 6.790e-07 actual 3.376e-07 |q| 5.912e-01 max|dx| 1.305e-04 S 1 ACCEPT
+      99             135         7.301e+00      3.376e-07      5.912e-01      6.740e-06   
+    step   99: tries  1 lam 1.40e-07 rho +1.019 pred 5.093e-07 actual 5.188e-07 |q| 3.112e-01 max|dx| 5.502e-05 S 1 ACCEPT
+      100            136         7.301e+00      5.188e-07      3.112e-01      6.426e-06   
+    step  100: tries  3 lam 3.72e-07 rho +0.294 pred 2.539e-07 actual 7.467e-08 |q| 2.397e-01 max|dx| 6.130e-05 S 1 ACCEPT
+      101            139         7.301e+00      7.467e-08      2.397e-01      4.372e-06   
+    step  101: tries  1 lam 3.98e-07 rho +0.990 pred 2.235e-07 actual 2.214e-07 |q| 1.897e-01 max|dx| 3.294e-05 S 1 ACCEPT
+      102            140         7.301e+00      2.214e-07      1.897e-01      3.347e-06   
+    step  102: tries  1 lam 1.33e-07 rho +0.766 pred 1.289e-07 actual 9.881e-08 |q| 1.621e-01 max|dx| 4.686e-05 S 1 ACCEPT
+      103            141         7.301e+00      9.881e-08      1.621e-01      3.313e-06   
+    step  103: tries  1 lam 1.13e-07 rho +0.795 pred 7.993e-08 actual 6.358e-08 |q| 1.310e-01 max|dx| 3.623e-05 S 1 ACCEPT
+      104            142         7.301e+00      6.358e-08      1.310e-01      1.947e-06   
+    step  104: tries  1 lam 8.94e-08 rho +0.991 pred 5.438e-08 actual 5.391e-08 |q| 1.242e-01 max|dx| 3.204e-05 S 1 ACCEPT
+      105            143         7.301e+00      5.391e-08      1.242e-01      1.440e-06   
+    step  105: tries  1 lam 2.98e-08 rho +0.644 pred 3.719e-08 actual 2.395e-08 |q| 9.527e-02 max|dx| 2.264e-05 S 1 ACCEPT
+      106            144         7.301e+00      2.395e-08      9.527e-02      8.748e-07   
+`gtol` condition satisfied. (gtol=1.00e-06)
+         Current function value: 7.301e+00
+         Max scaled gradient: 8.748e-07
+         Total delta_x: 5.857e-02
+         Iterations: 106
+         Function evaluations: 144
+         Jacobian evaluations: 106
+    5       106   8.748e-07  1.00e-06  4.264e-03  8.77e-05  1.02e+02  2.98e+00
+[outer 5] 106 inner its, opt 8.75e-07 (gtolk 1.0e-06, met), violation 4.26e-03 (ctolk 8.8e-05), 1671 s
+   coil length                    rows      4 mu 1.0e+02/1.0e+02/1.0e+03 max|y| 2.98e+00 (nonzero 4) max viol 4.86e-05
+   coil curvature                 rows   2404 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 1.04e-02 (nonzero 2) max viol 5.88e-05
+   coil-coil distance rows        rows   5000 mu 1.0e+02/1.0e+02/2.6e+02 max|y| 4.11e-01 (nonzero 35) max viol 3.30e-03
+   plasma-coil distance rows      rows   5303 mu 1.0e+02/1.0e+02/5.8e+02 max|y| 5.08e-01 (nonzero 38) max viol 4.26e-03
+   coil current band              rows      4 mu 1.0e+02/1.0e+02/1.0e+02 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9227e-02  L 1.0000  kappa 1.0023  dcc 0.9931  dpc 1.1178  linked 0  {'I_over_avg': [1.1414, 1.0397, 0.8917, 0.9272]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.353e+00                                    2.881e-02   
+    step    0: tries  1 lam 3.14e-05 rho +1.000 pred 4.378e-02 actual 4.380e-02 |q| 4.028e+00 max|dx| 7.727e-04 S 0 ACCEPT
+       1              2          7.309e+00      4.380e-02      4.028e+00      2.523e-04   
+    step    1: tries  1 lam 1.05e-05 rho +0.998 pred 4.552e-04 actual 4.544e-04 |q| 5.101e+00 max|dx| 1.196e-03 S 0 ACCEPT
+       2              3          7.308e+00      4.544e-04      5.101e+00      1.291e-04   
+    step    2: tries  1 lam 3.48e-06 rho +0.580 pred 4.527e-04 actual 2.625e-04 |q| 8.310e+00 max|dx| 1.767e-03 S 0 ACCEPT
+       3              4          7.308e+00      2.625e-04      8.310e+00      2.762e-04   
+    step    3: tries  2 lam 6.94e-06 rho +0.029 pred 4.427e-04 actual 1.280e-05 |q| 6.320e+00 max|dx| 9.344e-04 S 0 ACCEPT
+       4              6          7.308e+00      1.280e-05      6.320e+00      3.242e-04   
+    step    4: tries  1 lam 1.27e-05 rho +0.707 pred 2.197e-04 actual 1.554e-04 |q| 3.122e+00 max|dx| 6.139e-04 S 1 ACCEPT
+       5              7          7.308e+00      1.554e-04      3.122e+00      9.126e-05   
+    step    5: tries  1 lam 1.18e-05 rho +0.754 pred 2.062e-04 actual 1.555e-04 |q| 3.106e+00 max|dx| 4.125e-04 S 1 ACCEPT
+       6              8          7.308e+00      1.555e-04      3.106e+00      1.640e-04   
+    step    6: tries  1 lam 1.03e-05 rho +0.794 pred 9.005e-05 actual 7.147e-05 |q| 2.685e+00 max|dx| 6.477e-04 S 1 ACCEPT
+       7              9          7.308e+00      7.147e-05      2.685e+00      1.386e-04   
+    step    7: tries  1 lam 8.20e-06 rho +1.093 pred 8.344e-05 actual 9.119e-05 |q| 2.987e+00 max|dx| 8.049e-04 S 1 ACCEPT
+       8             10          7.308e+00      9.119e-05      2.987e+00      1.709e-04   
+    step    8: tries  1 lam 2.73e-06 rho +0.495 pred 1.493e-04 actual 7.393e-05 |q| 6.056e+00 max|dx| 1.469e-03 S 0 ACCEPT
+       9             11          7.307e+00      7.393e-05      6.056e+00      1.306e-04   
+    step    9: tries  1 lam 2.73e-06 rho +0.633 pred 1.057e-04 actual 6.687e-05 |q| 4.134e+00 max|dx| 8.498e-04 S 1 ACCEPT
+      10             12          7.307e+00      6.687e-05      4.134e+00      2.675e-04   
+    step   10: tries  1 lam 2.68e-06 rho +0.313 pred 8.374e-05 actual 2.620e-05 |q| 4.100e+00 max|dx| 7.056e-04 S 1 ACCEPT
+      11             13          7.307e+00      2.620e-05      4.100e+00      3.138e-04   
+    step   11: tries  1 lam 2.82e-06 rho +0.753 pred 5.319e-05 actual 4.003e-05 |q| 2.435e+00 max|dx| 2.255e-04 S 1 ACCEPT
+      12             14          7.307e+00      4.003e-05      2.435e+00      2.552e-04   
+    step   12: tries  1 lam 2.46e-06 rho +0.551 pred 2.240e-05 actual 1.235e-05 |q| 2.141e+00 max|dx| 3.178e-04 S 1 ACCEPT
+      13             15          7.307e+00      1.235e-05      2.141e+00      2.152e-04   
+    step   13: tries  1 lam 2.46e-06 rho +1.026 pred 1.148e-05 actual 1.178e-05 |q| 1.498e+00 max|dx| 1.743e-04 S 1 ACCEPT
+      14             16          7.307e+00      1.178e-05      1.498e+00      1.424e-04   
+    step   14: tries  1 lam 8.19e-07 rho +0.467 pred 1.275e-05 actual 5.948e-06 |q| 3.215e+00 max|dx| 3.395e-04 S 1 ACCEPT
+      15             17          7.307e+00      5.948e-06      3.215e+00      9.893e-05   
+    step   15: tries  1 lam 8.19e-07 rho +0.678 pred 1.098e-05 actual 7.438e-06 |q| 2.495e+00 max|dx| 3.173e-04 S 1 ACCEPT
+      16             18          7.307e+00      7.438e-06      2.495e+00      9.709e-05   
+    step   16: tries  1 lam 7.83e-07 rho +0.549 pred 7.762e-06 actual 4.263e-06 |q| 2.157e+00 max|dx| 2.407e-04 S 1 ACCEPT
+      17             19          7.307e+00      4.263e-06      2.157e+00      8.913e-05   
+    step   17: tries  1 lam 7.82e-07 rho +0.968 pred 4.119e-06 actual 3.989e-06 |q| 1.341e+00 max|dx| 1.538e-04 S 1 ACCEPT
+      18             20          7.307e+00      3.989e-06      1.341e+00      9.995e-05   
+    step   18: tries  3 lam 2.08e-06 rho +0.050 pred 4.806e-06 actual 2.418e-07 |q| 1.226e+00 max|dx| 1.327e-04 S 1 ACCEPT
+      19             23          7.307e+00      2.418e-07      1.226e+00      7.906e-05   
+    step   19: tries  1 lam 3.60e-06 rho +1.196 pred 3.291e-06 actual 3.936e-06 |q| 5.581e-01 max|dx| 9.167e-05 S 1 ACCEPT
+      20             24          7.307e+00      3.936e-06      5.581e-01      6.286e-05   
+    step   20: tries  1 lam 1.20e-06 rho +1.076 pred 3.017e-06 actual 3.246e-06 |q| 8.676e-01 max|dx| 9.396e-05 S 1 ACCEPT
+      21             25          7.307e+00      3.246e-06      8.676e-01      4.695e-05   
+    step   21: tries  1 lam 4.00e-07 rho +1.002 pred 2.479e-06 actual 2.485e-06 |q| 1.331e+00 max|dx| 2.060e-04 S 1 ACCEPT
+      22             26          7.307e+00      2.485e-06      1.331e+00      2.953e-05   
+    step   22: tries  2 lam 2.67e-07 rho +0.708 pred 1.851e-06 actual 1.311e-06 |q| 1.555e+00 max|dx| 1.998e-04 S 1 ACCEPT
+      23             28          7.307e+00      1.311e-06      1.555e+00      2.206e-05   
+    step   23: tries  2 lam 4.95e-07 rho +0.579 pred 1.376e-06 actual 7.964e-07 |q| 9.310e-01 max|dx| 7.003e-05 S 1 ACCEPT
+      24             30          7.307e+00      7.964e-07      9.310e-01      1.369e-05   
+    step   24: tries  1 lam 4.93e-07 rho +1.100 pred 1.054e-06 actual 1.160e-06 |q| 6.631e-01 max|dx| 5.443e-05 S 1 ACCEPT
+      25             31          7.307e+00      1.160e-06      6.631e-01      1.313e-05   
+    step   25: tries  1 lam 1.64e-07 rho +0.072 pred 6.967e-07 actual 5.033e-08 |q| 9.075e-01 max|dx| 9.410e-05 S 1 ACCEPT
+      26             32          7.307e+00      5.033e-08      9.075e-01      1.260e-05   
+    step   26: tries  1 lam 2.67e-07 rho +0.210 pred 6.731e-07 actual 1.416e-07 |q| 7.640e-01 max|dx| 8.671e-05 S 1 ACCEPT
+      27             33          7.307e+00      1.416e-07      7.640e-01      6.137e-06   
+`gtol` condition satisfied. (gtol=9.45e-06)
+         Current function value: 7.307e+00
+         Max scaled gradient: 6.137e-06
+         Total delta_x: 1.885e-02
+         Iterations: 27
+         Function evaluations: 33
+         Jacobian evaluations: 27
+    6        27   6.137e-06  9.45e-06  1.344e-03  4.98e-03  8.65e+02  2.98e+00
+[outer 6] 27 inner its, opt 6.14e-06 (gtolk 9.5e-06, met), violation 1.34e-03 (ctolk 5.0e-03), 1793 s
+   coil length                    rows      4 mu 8.6e+02/8.6e+02/1.0e+03 max|y| 2.98e+00 (nonzero 4) max viol 1.22e-05
+   coil curvature                 rows   2404 mu 8.6e+02/8.6e+02/8.6e+02 max|y| 7.07e-03 (nonzero 2) max viol 3.54e-06
+   coil-coil distance rows        rows   5054 mu 8.6e+02/8.6e+02/2.6e+03 max|y| 2.30e-01 (nonzero 10) max viol 9.25e-04
+   plasma-coil distance rows      rows   5185 mu 8.6e+02/8.6e+02/5.8e+03 max|y| 3.23e-01 (nonzero 12) max viol 1.34e-03
+   coil current band              rows      4 mu 8.6e+02/8.6e+02/8.6e+02 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9253e-02  L 1.0000  kappa 1.0022  dcc 0.9988  dpc 1.1206  linked 0  {'I_over_avg': [1.1425, 1.0377, 0.8933, 0.9265]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.313e+00                                    3.791e-03   
+    step    0: tries  1 lam 2.71e-05 rho +1.021 pred 1.614e-03 actual 1.648e-03 |q| 3.091e+00 max|dx| 3.354e-04 S 0 ACCEPT
+       1              2          7.311e+00      1.648e-03      3.091e+00      1.371e-04   
+    step    1: tries  1 lam 9.03e-06 rho +1.248 pred 4.011e-04 actual 5.006e-04 |q| 5.297e+00 max|dx| 9.612e-04 S 0 ACCEPT
+       2              3          7.310e+00      5.006e-04      5.297e+00      3.040e-04   
+    step    2: tries  1 lam 3.01e-06 rho +1.060 pred 5.319e-04 actual 5.637e-04 |q| 9.422e+00 max|dx| 2.450e-03 S 0 ACCEPT
+       3              4          7.310e+00      5.637e-04      9.422e+00      6.376e-04   
+    step    3: tries  1 lam 1.00e-06 rho +0.185 pred 6.337e-04 actual 1.171e-04 |q| 1.160e+01 max|dx| 2.608e-03 S 0 ACCEPT
+       4              5          7.310e+00      1.171e-04      1.160e+01      4.660e-04   
+    step    4: tries  1 lam 1.26e-06 rho +1.317 pred 1.126e-04 actual 1.484e-04 |q| 2.023e+00 max|dx| 1.562e-04 S 1 ACCEPT
+       5              6          7.310e+00      1.484e-04      2.023e+00      3.747e-04   
+    step    5: tries  4 lam 2.68e-05 rho +0.529 pred 4.266e-04 actual 2.256e-04 |q| 3.465e+00 max|dx| 4.356e-04 S 0 ACCEPT
+       6             10          7.309e+00      2.256e-04      3.465e+00      1.603e-04   
+    step    6: tries  1 lam 2.68e-05 rho +0.843 pred 4.221e-05 actual 3.557e-05 |q| 1.099e+00 max|dx| 1.927e-04 S 1 ACCEPT
+       7             11          7.309e+00      3.557e-05      1.099e+00      1.958e-05   
+    step    7: tries  1 lam 1.81e-05 rho +0.959 pred 1.504e-05 actual 1.442e-05 |q| 8.312e-01 max|dx| 1.993e-04 S 1 ACCEPT
+       8             12          7.309e+00      1.442e-05      8.312e-01      1.804e-05   
+    step    8: tries  1 lam 6.05e-06 rho +0.526 pred 1.883e-05 actual 9.899e-06 |q| 1.613e+00 max|dx| 4.130e-04 S 0 ACCEPT
+       9             13          7.309e+00      9.899e-06      1.613e+00      1.330e-05   
+    step    9: tries  1 lam 6.05e-06 rho +0.853 pred 1.485e-05 actual 1.267e-05 |q| 1.203e+00 max|dx| 3.377e-04 S 1 ACCEPT
+      10             14          7.309e+00      1.267e-05      1.203e+00      6.434e-06   
+    step   10: tries  1 lam 3.92e-06 rho +0.629 pred 7.439e-06 actual 4.679e-06 |q| 1.105e+00 max|dx| 2.959e-04 S 1 ACCEPT
+      11             15          7.309e+00      4.679e-06      1.105e+00      9.366e-06   
+    step   11: tries  3 lam 3.08e-05 rho +0.630 pred 3.247e-06 actual 2.046e-06 |q| 3.031e-01 max|dx| 4.846e-05 S 0 ACCEPT
+      12             18          7.309e+00      2.046e-06      3.031e-01      4.308e-06   
+    step   12: tries  1 lam 3.03e-05 rho +1.005 pred 7.531e-07 actual 7.571e-07 |q| 1.477e-01 max|dx| 4.191e-05 S 1 ACCEPT
+      13             19          7.309e+00      7.571e-07      1.477e-01      3.445e-06   
+    step   13: tries  1 lam 1.01e-05 rho +1.008 pred 1.441e-06 actual 1.453e-06 |q| 3.561e-01 max|dx| 1.097e-04 S 1 ACCEPT
+      14             20          7.309e+00      1.453e-06      3.561e-01      2.535e-06   
+    step   14: tries  1 lam 3.36e-06 rho +0.938 pred 2.508e-06 actual 2.351e-06 |q| 7.985e-01 max|dx| 2.263e-04 S 1 ACCEPT
+      15             21          7.309e+00      2.351e-06      7.985e-01      1.586e-06   
+    step   15: tries  1 lam 1.12e-06 rho +0.733 pred 3.336e-06 actual 2.445e-06 |q| 1.517e+00 max|dx| 2.979e-04 S 1 ACCEPT
+      16             22          7.309e+00      2.445e-06      1.517e+00      3.774e-06   
+    step   16: tries  4 lam 6.45e-05 rho +0.842 pred 3.054e-07 actual 2.571e-07 |q| 6.639e-02 max|dx| 9.107e-06 S 0 ACCEPT
+      17             26          7.309e+00      2.571e-07      6.639e-02      9.524e-07   
+`gtol` condition satisfied. (gtol=1.00e-06)
+         Current function value: 7.309e+00
+         Max scaled gradient: 9.524e-07
+         Total delta_x: 1.214e-02
+         Iterations: 17
+         Function evaluations: 26
+         Jacobian evaluations: 17
+    7        17   9.524e-07  1.00e-06  4.210e-04  7.84e-06  1.14e+03  2.99e+00
+[outer 7] 17 inner its, opt 9.52e-07 (gtolk 1.0e-06, met), violation 4.21e-04 (ctolk 7.8e-06), 1879 s
+   coil length                    rows      4 mu 1.1e+03/1.1e+03/1.1e+03 max|y| 2.99e+00 (nonzero 4) max viol 7.01e-06
+   coil curvature                 rows   2404 mu 1.1e+03/1.1e+03/1.1e+03 max|y| 9.10e-03 (nonzero 2) max viol 7.01e-07
+   coil-coil distance rows        rows   5038 mu 1.1e+03/1.1e+03/2.6e+03 max|y| 9.72e-01 (nonzero 19) max viol 2.37e-04
+   plasma-coil distance rows      rows   5174 mu 1.1e+03/1.1e+03/5.8e+03 max|y| 1.37e+00 (nonzero 13) max viol 4.21e-04
+   coil current band              rows      4 mu 1.1e+03/1.1e+03/1.1e+03 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9255e-02  L 1.0000  kappa 1.0022  dcc 0.9987  dpc 1.1210  linked 0  {'I_over_avg': [1.1424, 1.037, 0.8943, 0.9262]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.307e+00                                    4.130e-03   
+    step    0: tries  1 lam 5.18e-05 rho +1.005 pred 1.667e-03 actual 1.674e-03 |q| 2.667e+00 max|dx| 3.606e-04 S 0 ACCEPT
+       1              2          7.305e+00      1.674e-03      2.667e+00      1.125e-04   
+    step    1: tries  1 lam 1.73e-05 rho +1.044 pred 3.212e-04 actual 3.354e-04 |q| 3.583e+00 max|dx| 1.788e-04 S 0 ACCEPT
+       2              3          7.305e+00      3.354e-04      3.583e+00      9.815e-05   
+    step    2: tries  1 lam 5.76e-06 rho +0.842 pred 3.522e-04 actual 2.966e-04 |q| 6.842e+00 max|dx| 3.732e-04 S 1 ACCEPT
+       3              4          7.305e+00      2.966e-04      6.842e+00      3.434e-04   
+    step    3: tries  1 lam 3.91e-06 rho +0.987 pred 1.318e-04 actual 1.300e-04 |q| 3.855e+00 max|dx| 2.318e-04 S 0 ACCEPT
+       4              5          7.305e+00      1.300e-04      3.855e+00      2.291e-05   
+    step    4: tries  1 lam 1.30e-06 rho +0.526 pred 4.143e-05 actual 2.181e-05 |q| 4.755e+00 max|dx| 4.020e-04 S 0 ACCEPT
+       5              6          7.305e+00      2.181e-05      4.755e+00      3.861e-05   
+    step    5: tries  1 lam 1.30e-06 rho +0.420 pred 1.565e-05 actual 6.568e-06 |q| 2.636e+00 max|dx| 1.244e-04 S 1 ACCEPT
+       6              7          7.305e+00      6.568e-06      2.636e+00      1.995e-04   
+    step    6: tries  1 lam 1.31e-06 rho +0.005 pred 1.672e-05 actual 7.769e-08 |q| 2.994e+00 max|dx| 9.198e-05 S 0 ACCEPT
+       7              8          7.305e+00      7.769e-08      2.994e+00      3.333e-05   
+    step    7: tries  1 lam 2.58e-06 rho +0.746 pred 1.136e-05 actual 8.469e-06 |q| 1.584e+00 max|dx| 6.820e-05 S 1 ACCEPT
+       8              9          7.305e+00      8.469e-06      1.584e+00      5.658e-05   
+    step    8: tries  1 lam 2.28e-06 rho +0.816 pred 3.108e-06 actual 2.535e-06 |q| 9.603e-01 max|dx| 3.314e-05 S 1 ACCEPT
+       9             10          7.305e+00      2.535e-06      9.603e-01      1.227e-05   
+    step    9: tries  1 lam 1.70e-06 rho +0.778 pred 1.221e-06 actual 9.504e-07 |q| 8.091e-01 max|dx| 3.588e-05 S 1 ACCEPT
+      10             11          7.305e+00      9.504e-07      8.091e-01      4.533e-06   
+    step   10: tries  1 lam 1.41e-06 rho +0.439 pred 1.669e-06 actual 7.326e-07 |q| 9.868e-01 max|dx| 3.296e-05 S 0 ACCEPT
+      11             12          7.305e+00      7.326e-07      9.868e-01      2.483e-06   
+    step   11: tries  1 lam 1.41e-06 rho +0.964 pred 1.220e-06 actual 1.176e-06 |q| 8.117e-01 max|dx| 2.753e-05 S 1 ACCEPT
+      12             13          7.305e+00      1.176e-06      8.117e-01      2.001e-06   
+    step   12: tries  1 lam 4.71e-07 rho +0.921 pred 1.790e-06 actual 1.648e-06 |q| 1.854e+00 max|dx| 6.184e-05 S 1 ACCEPT
+      13             14          7.305e+00      1.648e-06      1.854e+00      5.731e-06   
+    step   13: tries  2 lam 3.81e-07 rho +0.189 pred 2.203e-06 actual 4.159e-07 |q| 2.234e+00 max|dx| 6.561e-05 S 0 ACCEPT
+      14             16          7.305e+00      4.159e-07      2.234e+00      3.226e-06   
+    step   14: tries  1 lam 4.73e-07 rho +0.942 pred 1.757e-06 actual 1.656e-06 |q| 1.490e+00 max|dx| 4.289e-05 S 1 ACCEPT
+      15             17          7.305e+00      1.656e-06      1.490e+00      4.053e-06   
+    step   15: tries  1 lam 1.58e-07 rho +0.479 pred 1.781e-06 actual 8.536e-07 |q| 2.710e+00 max|dx| 9.889e-05 S 1 ACCEPT
+      16             18          7.305e+00      8.536e-07      2.710e+00      1.855e-05   
+    step   16: tries  1 lam 1.58e-07 rho +0.543 pred 1.450e-06 actual 7.881e-07 |q| 2.217e+00 max|dx| 8.535e-05 S 1 ACCEPT
+      17             19          7.305e+00      7.881e-07      2.217e+00      3.067e-05   
+    step   17: tries  1 lam 1.58e-07 rho +0.438 pred 6.945e-07 actual 3.041e-07 |q| 1.515e+00 max|dx| 6.554e-05 S 1 ACCEPT
+      18             20          7.305e+00      3.041e-07      1.515e+00      4.873e-06   
+    step   18: tries  1 lam 1.58e-07 rho +0.902 pred 3.827e-07 actual 3.450e-07 |q| 9.550e-01 max|dx| 4.825e-05 S 1 ACCEPT
+      19             21          7.305e+00      3.450e-07      9.550e-01      1.257e-05   
+    step   19: tries  2 lam 1.52e-07 rho +0.306 pred 2.456e-07 actual 7.521e-08 |q| 1.009e+00 max|dx| 4.679e-05 S 1 ACCEPT
+      20             23          7.305e+00      7.521e-08      1.009e+00      5.381e-06   
+    step   20: tries  1 lam 1.61e-07 rho +1.032 pred 2.135e-07 actual 2.205e-07 |q| 7.451e-01 max|dx| 3.396e-05 S 1 ACCEPT
+      21             24          7.305e+00      2.205e-07      7.451e-01      4.020e-06   
+    step   21: tries  1 lam 5.37e-08 rho +0.713 pred 2.289e-07 actual 1.632e-07 |q| 1.570e+00 max|dx| 7.238e-05 S 1 ACCEPT
+      22             25          7.305e+00      1.632e-07      1.570e+00      4.502e-06   
+    step   22: tries  1 lam 4.95e-08 rho +0.843 pred 1.974e-07 actual 1.663e-07 |q| 1.368e+00 max|dx| 6.160e-05 S 1 ACCEPT
+      23             26          7.305e+00      1.663e-07      1.368e+00      4.758e-06   
+    step   23: tries  1 lam 3.36e-08 rho +0.952 pred 1.695e-07 actual 1.613e-07 |q| 1.445e+00 max|dx| 6.685e-05 S 1 ACCEPT
+      24             27          7.305e+00      1.613e-07      1.445e+00      6.500e-06   
+    step   24: tries  1 lam 1.12e-08 rho +0.419 pred 1.654e-07 actual 6.929e-08 |q| 2.124e+00 max|dx| 1.027e-04 S 1 ACCEPT
+      25             28          7.305e+00      6.929e-08      2.124e+00      8.645e-06   
+    step   25: tries  1 lam 1.12e-08 rho +0.520 pred 1.770e-07 actual 9.208e-08 |q| 1.459e+00 max|dx| 6.229e-05 S 1 ACCEPT
+      26             29          7.305e+00      9.208e-08      1.459e+00      8.474e-06   
+    step   26: tries  1 lam 1.12e-08 rho +0.762 pred 1.841e-07 actual 1.403e-07 |q| 1.177e+00 max|dx| 3.574e-05 S 1 ACCEPT
+      27             30          7.305e+00      1.403e-07      1.177e+00      7.811e-06   
+    step   27: tries  1 lam 9.62e-09 rho +0.265 pred 1.751e-07 actual 4.643e-08 |q| 1.393e+00 max|dx| 3.772e-05 S 1 ACCEPT
+      28             31          7.305e+00      4.643e-08      1.393e+00      6.762e-06   
+    step   28: tries  1 lam 1.06e-08 rho +0.406 pred 1.852e-07 actual 7.517e-08 |q| 1.432e+00 max|dx| 3.857e-05 S 1 ACCEPT
+      29             32          7.305e+00      7.517e-08      1.432e+00      5.275e-06   
+    step   29: tries  1 lam 1.07e-08 rho +0.571 pred 1.878e-07 actual 1.072e-07 |q| 1.478e+00 max|dx| 2.790e-05 S 1 ACCEPT
+      30             33          7.305e+00      1.072e-07      1.478e+00      7.837e-06   
+    step   30: tries  1 lam 3.46e-06 rho +1.292 pred 5.101e-08 actual 6.588e-08 |q| 7.915e-02 max|dx| 4.946e-06 S 1 ACCEPT
+      31             34          7.305e+00      6.588e-08      7.915e-02      3.534e-06   
+    step   31: tries  5 lam 3.64e-06 rho +0.878 pred 6.579e-08 actual 5.778e-08 |q| 1.219e-01 max|dx| 7.225e-06 S 0 ACCEPT
+      32             39          7.305e+00      5.778e-08      1.219e-01      1.291e-07   
+`gtol` condition satisfied. (gtol=1.00e-06)
+         Current function value: 7.305e+00
+         Max scaled gradient: 1.291e-07
+         Total delta_x: 3.420e-03
+         Iterations: 32
+         Function evaluations: 39
+         Jacobian evaluations: 32
+    8        32   1.291e-07  1.00e-06  3.472e-05  3.96e-03  7.08e+03  3.00e+00
+[outer 8] 32 inner its, opt 1.29e-07 (gtolk 1.0e-06, met), violation 3.47e-05 (ctolk 4.0e-03), 2024 s
+   coil length                    rows      4 mu 7.1e+03/7.1e+03/7.1e+03 max|y| 3.00e+00 (nonzero 4) max viol 2.53e-07
+   coil curvature                 rows   2404 mu 7.1e+03/7.1e+03/7.1e+03 max|y| 8.46e-03 (nonzero 2) max viol 6.47e-08
+   coil-coil distance rows        rows   5039 mu 7.1e+03/7.1e+03/2.6e+04 max|y| 6.20e-01 (nonzero 12) max viol 3.47e-05
+   plasma-coil distance rows      rows   5167 mu 7.1e+03/7.1e+03/5.8e+04 max|y| 9.76e-01 (nonzero 12) max viol 3.25e-05
+   coil current band              rows      4 mu 7.1e+03/7.1e+03/7.1e+03 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9254e-02  L 1.0000  kappa 1.0022  dcc 0.9987  dpc 1.1211  linked 0  {'I_over_avg': [1.1432, 1.0371, 0.8939, 0.9258]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.305e+00                                    4.278e-04   
+    step    0: tries  1 lam 5.24e-05 rho +1.000 pred 2.731e-05 actual 2.731e-05 |q| 2.929e-01 max|dx| 3.536e-05 S 0 ACCEPT
+       1              2          7.304e+00      2.731e-05      2.929e-01      6.954e-06   
+    step    1: tries  1 lam 1.75e-05 rho +1.015 pred 3.145e-06 actual 3.193e-06 |q| 3.301e-01 max|dx| 3.510e-05 S 0 ACCEPT
+       2              3          7.304e+00      3.193e-06      3.301e-01      3.038e-06   
+    step    2: tries  1 lam 5.82e-06 rho +0.931 pred 1.440e-06 actual 1.341e-06 |q| 4.086e-01 max|dx| 1.847e-05 S 0 ACCEPT
+       3              4          7.304e+00      1.341e-06      4.086e-01      1.094e-06   
+    step    3: tries  1 lam 2.10e-06 rho +0.936 pred 4.616e-07 actual 4.322e-07 |q| 3.817e-01 max|dx| 1.824e-05 S 1 ACCEPT
+       4              5          7.304e+00      4.322e-07      3.817e-01      3.354e-06   
+    step    4: tries  1 lam 7.05e-07 rho +0.452 pred 3.352e-07 actual 1.516e-07 |q| 6.168e-01 max|dx| 2.725e-05 S 1 ACCEPT
+       5              6          7.304e+00      1.516e-07      6.168e-01      4.338e-06   
+    step    5: tries  1 lam 7.05e-07 rho +0.746 pred 2.783e-07 actual 2.077e-07 |q| 5.015e-01 max|dx| 1.883e-05 S 1 ACCEPT
+       6              7          7.304e+00      2.077e-07      5.015e-01      1.849e-06   
+    step    6: tries  1 lam 6.21e-07 rho +0.288 pred 1.575e-07 actual 4.531e-08 |q| 4.423e-01 max|dx| 2.126e-05 S 1 ACCEPT
+       7              8          7.304e+00      4.531e-08      4.423e-01      2.476e-06   
+    step    7: tries  1 lam 6.69e-07 rho +0.875 pred 1.256e-07 actual 1.098e-07 |q| 3.217e-01 max|dx| 1.823e-05 S 1 ACCEPT
+       8              9          7.304e+00      1.098e-07      3.217e-01      2.113e-06   
+    step    8: tries  1 lam 3.88e-07 rho +0.380 pred 1.168e-07 actual 4.442e-08 |q| 4.583e-01 max|dx| 2.328e-05 S 1 ACCEPT
+       9             10          7.304e+00      4.442e-08      4.583e-01      6.936e-06   
+    step    9: tries  1 lam 3.93e-07 rho +0.903 pred 1.039e-07 actual 9.381e-08 |q| 3.818e-01 max|dx| 2.135e-05 S 1 ACCEPT
+      10             11          7.304e+00      9.381e-08      3.818e-01      3.555e-06   
+    step   10: tries  1 lam 1.88e-07 rho +0.737 pred 1.049e-07 actual 7.729e-08 |q| 6.335e-01 max|dx| 3.732e-05 S 1 ACCEPT
+      11             12          7.304e+00      7.729e-08      6.335e-01      2.771e-06   
+    step   11: tries  1 lam 1.68e-07 rho +0.896 pred 7.948e-08 actual 7.121e-08 |q| 5.606e-01 max|dx| 3.404e-05 S 1 ACCEPT
+      12             13          7.304e+00      7.121e-08      5.606e-01      3.745e-06   
+    step   12: tries  1 lam 8.45e-08 rho +0.790 pred 9.486e-08 actual 7.492e-08 |q| 8.658e-01 max|dx| 5.435e-05 S 1 ACCEPT
+      13             14          7.304e+00      7.492e-08      8.658e-01      5.505e-06   
+    step   13: tries  1 lam 6.80e-08 rho +0.756 pred 7.952e-08 actual 6.010e-08 |q| 8.353e-01 max|dx| 5.362e-05 S 1 ACCEPT
+      14             15          7.304e+00      6.010e-08      8.353e-01      6.354e-06   
+    step   14: tries  1 lam 5.89e-08 rho +0.518 pred 5.650e-08 actual 2.927e-08 |q| 6.393e-01 max|dx| 2.574e-05 S 1 ACCEPT
+      15             16          7.304e+00      2.927e-08      6.393e-01      4.186e-06   
+    step   15: tries  1 lam 5.89e-08 rho +0.485 pred 3.521e-08 actual 1.707e-08 |q| 4.188e-01 max|dx| 1.037e-05 S 1 ACCEPT
+      16             17          7.304e+00      1.707e-08      4.188e-01      1.870e-06   
+    step   16: tries  1 lam 1.69e-06 rho +1.057 pred 9.469e-09 actual 1.001e-08 |q| 5.155e-02 max|dx| 4.406e-06 S 1 ACCEPT
+      17             18          7.304e+00      1.001e-08      5.155e-02      1.995e-07   
+`gtol` condition satisfied. (gtol=1.00e-06)
+         Current function value: 7.304e+00
+         Max scaled gradient: 1.995e-07
+         Total delta_x: 5.318e-04
+         Iterations: 17
+         Function evaluations: 18
+         Jacobian evaluations: 17
+    9        17   1.995e-07  1.00e-06  2.917e-06  1.00e-06  1.05e+04  2.98e+00
+[outer 9] 17 inner its, opt 1.99e-07 (gtolk 1.0e-06, met), violation 2.92e-06 (ctolk 1.0e-06), 2100 s
+   coil length                    rows      4 mu 1.1e+04/1.1e+04/1.1e+04 max|y| 2.98e+00 (nonzero 4) max viol 1.86e-08
+   coil curvature                 rows   2404 mu 1.1e+04/1.1e+04/1.1e+04 max|y| 7.99e-03 (nonzero 2) max viol 1.71e-08
+   coil-coil distance rows        rows   5031 mu 1.1e+04/1.1e+04/2.6e+04 max|y| 6.59e-01 (nonzero 16) max viol 2.92e-06
+   plasma-coil distance rows      rows   5167 mu 1.1e+04/1.1e+04/5.8e+04 max|y| 1.78e+00 (nonzero 12) max viol 2.30e-06
+   coil current band              rows      4 mu 1.1e+04/1.1e+04/1.1e+04 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9254e-02  L 1.0000  kappa 1.0022  dcc 0.9987  dpc 1.1211  linked 0  {'I_over_avg': [1.1433, 1.0373, 0.8938, 0.9257]}
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+       0              1          7.304e+00                                    6.384e-05   
+    step    0: tries  1 lam 5.22e-05 rho +1.000 pred 1.229e-06 actual 1.230e-06 |q| 7.823e-02 max|dx| 6.643e-06 S 0 ACCEPT
+       1              2          7.304e+00      1.230e-06      7.823e-02      2.089e-06   
+    step    1: tries  1 lam 1.74e-05 rho +1.008 pred 2.056e-07 actual 2.073e-07 |q| 8.109e-02 max|dx| 4.864e-06 S 0 ACCEPT
+       2              3          7.304e+00      2.073e-07      8.109e-02      5.332e-07   
+`gtol` condition satisfied. (gtol=1.00e-06)
+         Current function value: 7.304e+00
+         Max scaled gradient: 5.332e-07
+         Total delta_x: 1.542e-05
+         Iterations: 2
+         Function evaluations: 3
+         Jacobian evaluations: 2
+   10         2   5.332e-07  1.00e-06  5.597e-07  3.47e-03  2.68e+04  2.98e+00
+[outer 10] 2 inner its, opt 5.33e-07 (gtolk 1.0e-06, met), violation 5.60e-07 (ctolk 3.5e-03), 2114 s
+   coil length                    rows      4 mu 2.7e+04/2.7e+04/2.7e+04 max|y| 2.98e+00 (nonzero 4) max viol 2.65e-09
+   coil curvature                 rows   2404 mu 2.7e+04/2.7e+04/2.7e+04 max|y| 7.83e-03 (nonzero 2) max viol 8.76e-09
+   coil-coil distance rows        rows   5031 mu 2.7e+04/2.7e+04/1.1e+05 max|y| 6.67e-01 (nonzero 16) max viol 5.60e-07
+   plasma-coil distance rows      rows   5167 mu 2.7e+04/2.7e+04/1.1e+05 max|y| 1.81e+00 (nonzero 12) max viol 4.76e-07
+   coil current band              rows      4 mu 2.7e+04/2.7e+04/2.7e+04 max|y| 0.00e+00 (nonzero 0) max viol 0.00e+00
+   dense: bn 2.9253e-02  L 1.0000  kappa 1.0022  dcc 0.9987  dpc 1.1211  linked 0  {'I_over_avg': [1.1433, 1.0373, 0.8938, 0.9257]}
+`gtol` condition satisfied.
+         Max scaled gradient: 5.332e-07
+         Max constraint violation: 5.597e-07
+         Outer iterations: 10
+         Iterations: 433
+         Function evaluations: 609
+         Jacobian evaluations: 435
+Timer: Solution time = 35.1 min
+Timer: Avg time per step = 4.85 sec
+==============================================================================================================
+                                                                 Start  -->   End
+Total (sum of squares):                                      1.043e+02  -->   7.304e+00, 
+Maximum absolute Boundary normal field error:                1.192e-01  -->   6.227e-02 (T m^2)
+Minimum absolute Boundary normal field error:                1.124e-04  -->   3.346e-06 (T m^2)
+Average absolute Boundary normal field error:                5.409e-02  -->   1.259e-02 (T m^2)
+Maximum absolute Boundary normal field error:                7.066e-01  -->   3.690e-01 (normalized)
+Minimum absolute Boundary normal field error:                6.661e-04  -->   1.983e-05 (normalized)
+Average absolute Boundary normal field error:                3.205e-01  -->   7.458e-02 (normalized)
+Summed coil current error:                                   0.000e+00  -->   0.000e+00 (A)
+Fixed parameters error:                                      0.000e+00  -->   4.007e-01 (~)
+Maximum Coil length:                                         3.454e+00  -->   5.200e+00 (m)
+Minimum Coil length:                                         3.454e+00  -->   5.200e+00 (m)
+Average Coil length:                                         3.454e+00  -->   5.200e+00 (m)
+Maximum Coil length:                                         6.283e+00  -->   9.460e+00 (normalized)
+Minimum Coil length:                                         6.283e+00  -->   9.460e+00 (normalized)
+Average Coil length:                                         6.283e+00  -->   9.460e+00 (normalized)
+Maximum Coil curvature:                                      1.819e+00  -->   1.200e+01 (m^-1)
+Minimum Coil curvature:                                      1.819e+00  -->   1.448e-03 (m^-1)
+Average Coil curvature:                                      1.819e+00  -->   2.133e+00 (m^-1)
+Maximum Coil curvature:                                      1.000e+00  -->   6.596e+00 (normalized)
+Minimum Coil curvature:                                      1.000e+00  -->   7.962e-04 (normalized)
+Average Coil curvature:                                      1.000e+00  -->   1.172e+00 (normalized)
+Maximum Coil-coil distance rows:                             1.292e+00  -->   2.125e-01 (m)
+Minimum Coil-coil distance rows:                             1.067e-01  -->   8.500e-02 (m)
+Average Coil-coil distance rows:                             2.111e-01  -->   2.092e-01 (m)
+Maximum Coil-coil distance rows:                             2.350e+00  -->   3.866e-01 (normalized)
+Minimum Coil-coil distance rows:                             1.941e-01  -->   1.546e-01 (normalized)
+Average Coil-coil distance rows:                             3.841e-01  -->   3.806e-01 (normalized)
+Maximum Plasma-coil distance rows:                           1.064e+00  -->   2.040e-01 (m)
+Minimum Plasma-coil distance rows:                           1.582e-01  -->   1.700e-01 (m)
+Average Plasma-coil distance rows:                           2.003e-01  -->   1.972e-01 (m)
+Maximum Plasma-coil distance rows:                           5.188e+00  -->   9.945e-01 (normalized)
+Minimum Plasma-coil distance rows:                           7.711e-01  -->   8.288e-01 (normalized)
+Average Plasma-coil distance rows:                           9.765e-01  -->   9.615e-01 (normalized)
+Maximum Coil current / average:                              1.000e+00  -->   1.143e+00 (dimensionless)
+Minimum Coil current / average:                              1.000e+00  -->   8.938e-01 (dimensionless)
+Average Coil current / average:                              1.000e+00  -->   1.000e+00 (dimensionless)
+==============================================================================================================
+
+SOLVER `gtol` condition satisfied. | 10 outer / 433 inner its, opt 5.33e-07, violation 5.60e-07, 2128 s
+START  bn 1.1912e-01  L 0.6642  kappa 0.1516  dcc 1.2716  dpc 1.0521  -> FEASIBLE
+RESULT bn 2.9253e-02 max 1.582e-01  L 1.0000  kappa 1.0022  dcc 0.9987  dpc 1.1211  linked 0 -> FAILS L,kappa,dcc  active ['L', 'kappa', 'dcc']  {'I_over_avg': [1.1433, 1.0373, 0.8938, 0.9257]}
+wrote /home/singh/Documents/DESC2-paper/paper/experiments/s1_faces/runs/_local/pc_rows64/QA/planar1/nocap/s0/result.h5, result.json, outer.json

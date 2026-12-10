@@ -1,0 +1,62 @@
+[
+ {
+  "term": "objective QuadraticFlux (weight 1)",
+  "what": "area-weighted B.n on rho = 1, normalized by B R0 a; coil field only",
+  "grid": "LinearGrid(M=25, N=25, NFP=1, sym=True)",
+  "nodes": 1326,
+  "source": "LinearGrid(N=50) (101 nodes per coil)"
+ },
+ {
+  "term": "sum of coil currents",
+  "bound": "fixed at the start",
+  "grid": "",
+  "rows": 1,
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "gauge",
+  "bound": "largest normal comp. fixed",
+  "grid": "",
+  "rows": 12,
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "coil length",
+  "bound": "<= 2.94072 m",
+  "grid": "LinearGrid(N=400) (801 nodes)",
+  "rows": 12,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "|curvature|",
+  "bound": "<= 13.6021 /m",
+  "grid": "LinearGrid(N=300) (601 nodes)",
+  "rows": 7212,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "coil-coil distance (CoilSetDistanceRows, top-k node pairs)",
+  "bound": ">= 0.0588144 m",
+  "grid": "--cc-gap bounds, rows within 2.5 d_cc, k = 30000",
+  "rows": "85155984 candidates, 4573 active at start",
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "plasma-coil distance (top-k rows)",
+  "bound": ">= 0.110277 m",
+  "grid": "plasma LinearGrid(M=128, N=512) half surface (132225 nodes) x 257 coil nodes, rows within 1.2 d_pc, k = 40000",
+  "rows": "815563800 candidates, 0 active at start",
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "current band",
+  "bound": "I / <I> in [0.5, 1.5]",
+  "grid": "",
+  "rows": 12,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "solver lsq-auglag-composite",
+  "what": "gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16"
+ }
+]

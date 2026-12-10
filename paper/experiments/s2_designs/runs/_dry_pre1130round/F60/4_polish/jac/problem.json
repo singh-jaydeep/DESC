@@ -1,0 +1,74 @@
+[
+ {
+  "term": "objective QuadraticFlux (weight 1)",
+  "what": "area-weighted B.n on rho = 1, normalized by B R0 a; coil field only",
+  "grid": "LinearGrid(M=25, N=25, NFP=2, sym=True)",
+  "nodes": 1326,
+  "source": "composite GL 24 per arc (48 nodes per coil)"
+ },
+ {
+  "term": "sum of coil currents",
+  "bound": "fixed at the start",
+  "grid": "",
+  "rows": 1,
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "coil length",
+  "bound": "<= 3.6 m",
+  "grid": "composite GL 24 per arc (48 nodes)",
+  "rows": 5,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "|curvature|",
+  "bound": "<= 16.6667 /m",
+  "grid": "LinearGrid(N=300) (601 nodes)",
+  "rows": 3005,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "coil-coil distance (CoilSetDistanceRows, top-k node pairs)",
+  "bound": ">= 0.05976 m",
+  "grid": "--cc-gap coils, rows within 2.5 d_cc, k = 80000",
+  "rows": "92950000 candidates, 57703 active at start",
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum)",
+  "bound": ">= 0.11952 m",
+  "grid": "plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 514 coil nodes",
+  "rows": 20,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "hinge height",
+  "bound": "z = 0.0",
+  "grid": "",
+  "rows": 10,
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "fold (ArcFold)",
+  "bound": "<= 60.0 deg",
+  "grid": "sides from the start",
+  "rows": 5,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "current band",
+  "bound": "I / <I> in [0.5, 1.5]",
+  "grid": "",
+  "rows": 5,
+  "kind": "nonlinear (AL)"
+ },
+ {
+  "term": "frozen arc frame (rotmat, shift, arc_ref)",
+  "bound": "fixed (Optimizer adds FixParameters)",
+  "kind": "linear (eliminated)"
+ },
+ {
+  "term": "solver lsq-auglag-composite",
+  "what": "gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16"
+ }
+]

@@ -1,0 +1,25 @@
+DESC /home/singh/Documents/DESC2-paper/desc/__init__.py at v0.4.2-13695-gdbff04716-dirty; device gpu
+eq /home/singh/Documents/DESC2-paper/paper/inputs/references/designF/eq.h5 NFP 2; start /home/singh/Documents/DESC2-paper/paper/experiments/s2_designs/runs/_dry/F60/4_polish/pert/start_pert.h5: 5 PiecewisePlanarArcCoil; vacuum
+BOUNDS {'L': 3.5999999999999996, 'kappa': 16.666666666666668, 'dcc': 0.05976, 'dpc': 0.11952, 'a': 0.12216503619349733, 'f': 0.0718617859961749, 'scale': 'absolute', 'not_enforced': []}
+JOINT PLANE: hinges snapped (largest move 0.00e+00 m)
+BUILD 13.0 s; cc gap 1.083 mm on 1298 nodes/coil, active 57496 of 80000; pc hard min: 514 nodes/coil x 4225 plasma nodes (full), 20 rows
+  coil length                      rows 5
+  coil curvature                   rows 3005
+  coil-coil distance rows          rows 92664220
+  plasma-coil minimum distance     rows 20
+  arc fold                         rows 5
+  coil current band                rows 5
+INFO {'kind': 'PiecewisePlanarArcCoil', 'field_grid': 48, 'curvature_nodes': 601, 'joint_plane': 'every hinge at z = 0.0', 'fold_sides': [[1.0, 1.0], [1.0, 1.0], [1.0, 1.0], [1.0, 1.0], [1.0, 1.0]], 'cc_gap': 0.00108317665443496, 'pc_mode': 'min', 'pc_plasma': '32,32 full', 'pc_gap': 0.0, 'cc_nodes': 1298, 'pc_nodes': 514}
+PROBLEM term objective QuadraticFlux (weight 1) | what area-weighted B.n on rho = 1, normalized by B R0 a; coil field only | grid LinearGrid(M=25, N=25, NFP=2, sym=True) | nodes 1326 | source composite GL 24 per arc (48 nodes per coil)
+PROBLEM term sum of coil currents | bound fixed at the start | rows 1 | kind linear (eliminated)
+PROBLEM term coil length | bound <= 3.6 m | grid composite GL 24 per arc (48 nodes) | rows 5 | kind nonlinear (AL)
+PROBLEM term |curvature| | bound <= 16.6667 /m | grid LinearGrid(N=300) (601 nodes) | rows 3005 | kind nonlinear (AL)
+PROBLEM term coil-coil distance (CoilSetDistanceRows, top-k node pairs) | bound >= 0.05976 m | grid --cc-gap coils, rows within 2.5 d_cc, k = 80000 | rows 92664220 candidates, 57496 active at start | kind nonlinear (AL)
+PROBLEM term plasma-coil distance (PlasmaCoilSetMinDistance, hard minimum) | bound >= 0.11952 m | grid plasma LinearGrid(M=32, N=32) full surface (4225 nodes) x 514 coil nodes | rows 20 | kind nonlinear (AL)
+PROBLEM term hinge height | bound z = 0.0 | rows 10 | kind linear (eliminated)
+PROBLEM term fold (ArcFold) | bound <= 60.0 deg | grid sides from the start | rows 5 | kind nonlinear (AL)
+PROBLEM term current band | bound I / <I> in [0.5, 1.5] | rows 5 | kind nonlinear (AL)
+PROBLEM term frozen arc frame (rotmat, shift, arc_ref) | bound fixed (Optimizer adds FixParameters) | kind linear (eliminated)
+PROBLEM term solver lsq-auglag-composite | what gtol 1e-06, ctol 1e-06, ftol = xtol = 0, maxiter 0 (inner, total), options {}, jac_chunk 16
+START  bn 2.0850e-04 max 1.088e-03  L 1.0949  kappa 0.6092  dcc 0.6691  dpc 1.4151  linked 0 -> FAILS L,dcc  {'I_over_avg': [0.941, 1.076, 0.9247, 0.8904, 1.168], 'fold_deg': [20.6, 50.59, 60.0, 59.99, 59.99], 'turn_deg': [50.28, 125.48, 121.24, 106.26, 77.01]}
+maxiter 0: build check only
