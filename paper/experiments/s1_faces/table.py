@@ -29,6 +29,8 @@ rows = []
 for f in sorted(glob.glob(os.path.join(runs, "*", "*", "*", "s*", "score.json"))):
     d = os.path.dirname(f)
     cfg, cls, cap, seed = os.path.relpath(d, runs).split(os.sep)
+    if cfg.startswith("_"):  # superseded / test folders (e.g. _JORGE_modal_1209)
+        continue
     seed = seed[1:]
     sc = json.load(open(f))
     rj = os.path.join(d, "result.json")
