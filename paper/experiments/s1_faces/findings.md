@@ -77,4 +77,3 @@ Open (with the user): QH renders review; QH planar1/s0 (infeasible) decision.
 | precise_QH | arc | 8 | turn60 | 8 | 3 | 0 / 8 | 7.742e-04 / 8.034e-04 / 9.225e-04 | 0.975 | 0.941 |
 | precise_QH | arc | 8 | turn30 | 8 | 6 | 0 / 8 | 8.326e-04 / 8.357e-04 / 8.733e-04 | 1.014 | 1.012 |
 | precise_QH | modular | - | nocap | 8 | 8 | 0 / 8 | 8.226e-04 / 8.243e-04 / 9.002e-04 | 1.000 | 1.000 |
-
