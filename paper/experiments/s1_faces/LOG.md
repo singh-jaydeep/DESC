@@ -306,3 +306,10 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   attempt failed on a missing PYTHONPATH, resubmitted at b6b8aaf5b); stellar 82711 cancelled before it started.
   Both pending chain jobs (82689 c1 = arc4/s0, 82691 c0) cancelled (user): nothing more on the old settings until
   the test is back. Plan (user): if positive, the remaining Jorge runs go as a few larger jobs, not 32 small ones.
+- **pc test result** (Modal, A100 80GB PCIe, attempt 2, 00:36-00:57 UTC, ~0.35 GPU-h): arc6/nocap/s0, 25 its each.
+  Reference (48,96, k 40000): 661 s = 26.4 s/it. Cut (24,48, k 5000; 2425 plasma points): 366 s = 14.6 s/it,
+  **1.8x faster per step**. Build 22 vs 20 s. 0 pc rows active in both; dense dpc 1.42 / 1.51 at it 25. The paths
+  already differ at 25 its (opt 4.4e-3 vs 4.9e-2; B.n 3.60e-3 vs 3.45e-3; dcc 3.01 vs 2.23), so the pc rows change
+  the trajectory even while inactive (x_scale jac includes them, presumably); not an endpoint comparison.
+  Worst case per run is maxiter 800: ~2.2 h at the B200's ~10 s/it (hence the arc6 timeouts), ~1.2 h if the
+  1.8x holds on the B200.
