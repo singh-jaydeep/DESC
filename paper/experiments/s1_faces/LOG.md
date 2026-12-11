@@ -300,3 +300,5 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   ~1.96x the bound on every Jorge run so far. User: test a coarser pc grid.
 - Test 82711 (`runs/_tests_1210_pc/test_pc.sbatch`): arc6/nocap/s0, 25 its each, sweep command vs
   `--pc-plasma-mn 24,48 --pc-k 5000`. Takes chain c0's slot (82691 held until the test ends).
+- 19:00: arc6/nocap s2 (82580) and s3 (82579) also TIMEOUT, same pattern (outer 2 at 24-44 min, B.n 3.23-3.24e-3,
+  L 1.0002, unlinked, dpc 1.96; outer 3 unfinished). All four arc6 seeds are unfinished. c1 moved on to arc4/s0.
