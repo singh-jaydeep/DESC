@@ -302,3 +302,7 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   `--pc-plasma-mn 24,48 --pc-k 5000`. Takes chain c0's slot (82691 held until the test ends).
 - 19:00: arc6/nocap s2 (82580) and s3 (82579) also TIMEOUT, same pattern (outer 2 at 24-44 min, B.n 3.23-3.24e-3,
   L 1.0002, unlinked, dpc 1.96; outer 3 unfinished). All four arc6 seeds are unfinished. c1 moved on to arc4/s0.
+- 19:35 (user): the pc test moved to Modal (job `s1_test_jorge_pc`, `runs/_tests_1210_pc/test_pc.sh`; the first
+  attempt failed on a missing PYTHONPATH, resubmitted at b6b8aaf5b); stellar 82711 cancelled before it started.
+  Both pending chain jobs (82689 c1 = arc4/s0, 82691 c0) cancelled (user): nothing more on the old settings until
+  the test is back. Plan (user): if positive, the remaining Jorge runs go as a few larger jobs, not 32 small ones.
