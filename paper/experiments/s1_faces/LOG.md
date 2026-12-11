@@ -313,3 +313,12 @@ Dry builds (`DRY=1 CAPS="nocap 30" run_sweep.sh QA`): 64 / 64 clean -> `PROBLEMS
   the trajectory even while inactive (x_scale jac includes them, presumably); not an endpoint comparison.
   Worst case per run is maxiter 800: ~2.2 h at the B200's ~10 s/it (hence the arc6 timeouts), ~1.2 h if the
   1.8x holds on the B200.
+
+### 2026-12-10 night: Jorge relaunch on the cut plasma-coil rows, packed jobs (user)
+
+- Settings (user): `--pc-plasma-mn 24,48 --pc-k 5000` for every Jorge run (run_sweep.sh, EXPERIMENTS 4.2, now
+  five stated differences). The old-setting stellar runs (4 modular DONE, 4 arc6 timed out) move to
+  `runs/_JORGE_stellar_1210/` (superseded; the rows change the path, so all 32 are rerun).
+- Packed jobs (user, option A): `cloud/stellar/run_pack.sbatch <list> <first> <count>`, 3 runs per 4 h gpu-short
+  job, at most 2 jobs at once; a run starts only if >= 80 min are left (no run cut by the limit). List
+  `s1_JORGE_1210b.txt` (arc6 first). First job alone (user): lines 0-2 = arc6/nocap s0-s2, to check it works.

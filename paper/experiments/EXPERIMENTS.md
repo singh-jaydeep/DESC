@@ -489,13 +489,16 @@ period (24 in all). Driver: `s1_faces/run_sweep.sh JORGE`; starts `s1_faces/buil
   (0.5 a, `starts/jorge/s2..s4`); `planar1` and `modular` are s4's checked starts, the arcs are fitted like QA/QH's
   (free hinges, phase rule).
 
-### 4.2 Settings: section 1's, with four stated differences
+### 4.2 Settings: section 1's, with five stated differences
 - **Bounds** `inputs/bounds/gil_jorge_L40.json`: Gil's QH set at Jorge's a = 0.12498 m (kappa 14 /m, d_cc 0.059 m,
   d_pc 0.11 m) with one exception, the length: 2.9 m per coil (Gil's per-coil 40 m x f; the convention's split over
   12 coils, 0.98 m, cannot enclose the plasma). Decided 2026-11-17 / 2026-11-19 (user). There is no settled bound set
   for QI coils, and no published Jorge coil set to compare with (the authors' data has none).
-- **Plasma-coil rows on 48 x 96** (half surface) instead of 32 x 32: NFP 1 and boundary curvature up to ~100 /m.
-  pc-k from the dry builds.
+- **Plasma-coil rows on 24 x 48** (half surface), **pc-k 5000** (decided 2026-12-10, user). First 48 x 96, k 40000
+  (NFP 1, boundary curvature up to ~100 /m): a 117M-row pool, never active on Jorge (every run ended at ~1.96 d_pc),
+  rebuilt on every Jacobian chunk; all four arc6 seeds hit maxiter-scale times (> 2 h). Test arc6/nocap/s0, 25 its
+  (s1 LOG 2026-12-10): 1.8x faster per step. The rows change the path even while inactive, so every Jorge run uses
+  the one setting. The dense check (fine grid) reports d_pc as before.
 - **Row slots** (cc-k, pc-k) from the dry builds (top-k rule of section 1).
 - **Objective on LinearGrid(M=25, N=100)** (5226 nodes) instead of 25 x 25, and **coil-coil rows among each coil's 5
   nearest coils, cc-k 30000** (decided 2026-12-10, user). On NFP 1 the 25 x 25 grid spans the whole torus and was

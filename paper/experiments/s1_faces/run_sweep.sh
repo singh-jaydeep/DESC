@@ -21,7 +21,7 @@ declare -A SEEDLIST=([QA]="0 1 2 3" [QH]="0 1 2 3 4 5 6 7" [JORGE]="0 1 2 3")
 declare -A MAXITER=([QA]=800 [QH]=800 [JORGE]=800)   # QH 1600 -> 800, decided 2026-11-30 (user): unconverged runs accepted, reported
 # row slots (top-k rule: hold every in-band row at the start with margin; worst-case dry builds 2026-12-01, user):
 # QH s7 starts at d_pc 0.37 of the bound, 25045 plasma-coil rows in band; QH arc2 s7 111841 coil-coil rows
-declare -A PCK=([QA]=20000 [QH]=40000 [JORGE]=40000)
+declare -A PCK=([QA]=20000 [QH]=40000 [JORGE]=5000)   # JORGE 40000 -> 5000 with the 24 x 48 grid (2026-12-10, user)
 # JORGE (added 2026-12-08, EXPERIMENTS.md 4): the Jorge 2022 QI, NFP 1, 12 coils per half period; the cut-down matrix
 # (6 classes, caps nocap and 60); plasma-coil rows on 48 x 96 (half surface): 32 x 32 is too coarse at NFP 1 with
 # boundary curvature up to ~100 /m (k: dry builds)
@@ -33,10 +33,12 @@ for CFG in ${*:-QA QH}; do
   if [ "$CFG" = JORGE ]; then
     EQ=$INPUTS/equilibria/jorge_vac.h5               # vacuum, fixed boundary (s4's)
     BOUNDS=$INPUTS/bounds/gil_jorge_L40.json         # Gil's QH set at Jorge's a, L 2.9 m per coil (4.2)
-    CLASSES=${USER_CLASSES:-planar1 arc2 arc3 arc4 arc6 modular}; ARC_CAPS=${USER_CAPS:-nocap 60}; PCMN=48,96
+    CLASSES=${USER_CLASSES:-planar1 arc2 arc3 arc4 arc6 modular}; ARC_CAPS=${USER_CAPS:-nocap 60}; PCMN=24,48
     # objective on 25 x 100 (NFP 1: 25 x 25 over the whole torus was aliased, 4.7x on arc4), coil-coil rows
     # among each coil's 5 nearest coils, 30000 slots (decided 2026-12-10, user; test 82292, s1 LOG)
     EVALMN=25,100; CFGX=(--cc-neighbors 5)
+    # plasma-coil rows on 24 x 48, k 5000 (was 48 x 96, k 40000; never active on Jorge, dpc ~1.96x at the end):
+    # 1.8x per step (Modal test s1_test_jorge_pc; decided 2026-12-10, user). The dense check is unchanged.
   fi
   for CLS in $CLASSES; do
     [[ $CLS == arc* ]] && caps=$ARC_CAPS || caps=nocap
