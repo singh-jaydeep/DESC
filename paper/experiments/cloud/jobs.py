@@ -119,6 +119,15 @@ for r, d, v in (("B", "B", "base"), ("F60", "F", "from_k4")):
     )
 GROUPS["s2_metrics"] = ["s2_metrics_B", "s2_metrics_F60"]
 
+# ---- s1 test (2026-12-10, user): Jorge arc6/s0, plasma-coil grid
+# 48,96 k 40000 vs 24,48 k 5000
+job(
+    "s1_test_jorge_pc",
+    "s1_faces",
+    "bash paper/experiments/s1_faces/runs/_tests_1210_pc/test_pc.sh",
+    "test: Jorge arc6/s0, 25 its, pc grid 48,96 k 40000 vs 24,48 k 5000",
+)
+
 # ---- plumbing tests: build-only (DRY=1), minutes ----
 job(
     "smoke_dry",
